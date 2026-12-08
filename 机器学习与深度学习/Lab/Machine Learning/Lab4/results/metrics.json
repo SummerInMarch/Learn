@@ -1,0 +1,90 @@
+{
+  "train_samples": 10000,
+  "test_samples": 2960,
+  "feature_cardinalities": [
+    3,
+    5,
+    4,
+    4,
+    3,
+    2,
+    3,
+    3
+  ],
+  "class_counts_train": [
+    3339,
+    1,
+    255,
+    3297,
+    3108
+  ],
+  "class_counts_test": [
+    981,
+    1,
+    73,
+    969,
+    936
+  ],
+  "full_train_accuracy": 0.9048,
+  "full_test_accuracy": 0.9033783783783784,
+  "subset_repeats": 10,
+  "random_seed": 20261020,
+  "subset_results": [
+    {
+      "size": 50,
+      "mean_accuracy": 0.79625,
+      "std_accuracy": 0.026103936386812982,
+      "min_accuracy": 0.7692567567567568,
+      "max_accuracy": 0.845945945945946
+    },
+    {
+      "size": 100,
+      "mean_accuracy": 0.8494594594594596,
+      "std_accuracy": 0.019758286442056905,
+      "min_accuracy": 0.7976351351351352,
+      "max_accuracy": 0.8679054054054054
+    },
+    {
+      "size": 200,
+      "mean_accuracy": 0.8642567567567567,
+      "std_accuracy": 0.009638508184839509,
+      "min_accuracy": 0.8435810810810811,
+      "max_accuracy": 0.8804054054054054
+    },
+    {
+      "size": 500,
+      "mean_accuracy": 0.8874662162162161,
+      "std_accuracy": 0.007439262831950076,
+      "min_accuracy": 0.8760135135135135,
+      "max_accuracy": 0.9003378378378378
+    },
+    {
+      "size": 1000,
+      "mean_accuracy": 0.8952027027027027,
+      "std_accuracy": 0.0051674834608105066,
+      "min_accuracy": 0.8820945945945946,
+      "max_accuracy": 0.9016891891891892
+    },
+    {
+      "size": 2000,
+      "mean_accuracy": 0.8990202702702703,
+      "std_accuracy": 0.0033047724858672983,
+      "min_accuracy": 0.8945945945945946,
+      "max_accuracy": 0.9070945945945946
+    },
+    {
+      "size": 5000,
+      "mean_accuracy": 0.9037499999999998,
+      "std_accuracy": 0.0042423878032532775,
+      "min_accuracy": 0.8966216216216216,
+      "max_accuracy": 0.910472972972973
+    },
+    {
+      "size": 10000,
+      "mean_accuracy": 0.9033783783783782,
+      "std_accuracy": 2.220446049250313e-16,
+      "min_accuracy": 0.9033783783783784,
+      "max_accuracy": 0.9033783783783784
+    }
+  ]
+}

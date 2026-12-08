@@ -1,0 +1,62 @@
+[
+  {
+    "file": "01_山东大学_2009-2010_A卷_数据库系统.pdf",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/zhouying20/sdu-sc-resources/0759a4b22e578661d6df49354b74c4251717d5f9/%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F%28%E5%8F%8C%E8%AF%AD%29/%E5%A4%8D%E4%B9%A0/%E5%8E%86%E5%B9%B4%E9%A2%98/%E6%95%B0%E6%8D%AE%E5%BA%93-%E8%AF%95%E9%A2%98-09-10-A%E8%AF%95%E5%8D%B7.pdf",
+    "notes": "山大原卷；关系代数、SQL、ER、规范化、并发控制与恢复；旧卷优先参考题型。",
+    "sha256": "1b6750f3be8a5cb85a2b08b96d9a1184cfb014f4bf6bd61efd6c25c1f1ce69b8",
+    "size": 160481,
+    "pages": 4
+  },
+  {
+    "file": "02_山东大学_2009-2010_B卷_数据库系统.pdf",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/zhouying20/sdu-sc-resources/0759a4b22e578661d6df49354b74c4251717d5f9/%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F%28%E5%8F%8C%E8%AF%AD%29/%E5%A4%8D%E4%B9%A0/%E5%8E%86%E5%B9%B4%E9%A2%98/%E6%95%B0%E6%8D%AE%E5%BA%93-%E8%AF%95%E9%A2%98-09-10-B%E8%AF%95%E5%8D%B7.pdf",
+    "notes": "山大B卷，与A卷为不同题目；含SQL、设计、函数依赖与事务。",
+    "sha256": "676367be31e5e60c58a5343887b3a4aa8c8ccd125f6ffadd50563a6a6e8aad29",
+    "size": 131112,
+    "pages": 4
+  },
+  {
+    "file": "04_山东大学_2014_数据库系统.docx",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/zhouying20/sdu-sc-resources/0759a4b22e578661d6df49354b74c4251717d5f9/%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F%28%E5%8F%8C%E8%AF%AD%29/%E5%A4%8D%E4%B9%A0/%E5%8E%86%E5%B9%B4%E9%A2%98/%E6%95%B0%E6%8D%AE%E5%BA%93-%E8%AF%95%E9%A2%98-14%E8%AF%95%E5%8D%B7.docx",
+    "notes": "学生库收录，含具体查询优化、调度、SQL、函数依赖与ER题；保留原格式。",
+    "sha256": "782665d446b5012debd2b7e3c249709bda83ae9740a21672d56399a3e35339ef",
+    "size": 29946
+  },
+  {
+    "file": "06_哈尔滨工业大学_2020春_数据库系统_A卷.pdf",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/faxiangcs/SDUCS123/223fb4573ac0c4ce6a8e2e582b19acfa4367fbea/databaseHIT/2020%E6%98%A5-%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F-%E6%9C%9F%E6%9C%AB%E8%AF%95%E9%A2%98A.pdf",
+    "notes": "卷面核实为哈尔滨工业大学2020春；SQL/关系代数、规范化、存储索引、事务；文字提取乱码但已检查页面可读。",
+    "sha256": "6d7b39d0065fc9cd1530d4d1dbc8ed06515e0c68f76fd9d42012c8ef798af6a2",
+    "size": 178276,
+    "pages": 5
+  },
+  {
+    "file": "07_合肥工业大学宣城校区_2023-2024第二学期_数据库系统_B卷.doc",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/Tuning-Luna/HFUT_XC_Study_Things/main/%E3%80%90%E5%A4%A7%E4%B8%89%E3%80%91%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F/%E6%9C%9F%E6%9C%AB/%E5%90%88%E8%82%A5%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A62023-2024%E5%AD%A6%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9F%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F%E6%9C%9F%E6%9C%AB%E8%AF%95%E5%8D%B7B%E5%8D%B7%28%E5%AE%A3%E5%9F%8E%E6%A0%A1%E5%8C%BA%29.doc",
+    "notes": "2023—2024第二学期B卷；SQL、关系模型与数据库原理，中文。",
+    "sha256": "f170f3d8f710ee80f7eb7d7db02ccf17ee9798ee4f3f476805b271ff03a65086",
+    "size": 46080
+  },
+  {
+    "file": "补充回忆/山东大学_2013_数据库系统_回忆版.docx",
+    "group": "补充回忆",
+    "url": "https://raw.githubusercontent.com/zhouying20/sdu-sc-resources/0759a4b22e578661d6df49354b74c4251717d5f9/%E6%95%B0%E6%8D%AE%E5%BA%93%E7%B3%BB%E7%BB%9F%28%E5%8F%8C%E8%AF%AD%29/%E5%A4%8D%E4%B9%A0/%E5%8E%86%E5%B9%B4%E9%A2%98/%E6%95%B0%E6%8D%AE%E5%BA%93-%E8%AF%95%E9%A2%98-13%E8%AF%95%E5%8D%B7.docx",
+    "notes": "考后回忆，部分ER题与表数据缺失；仅供重点参考，不计整套。",
+    "sha256": "3204669e96b722eb0a1e80422d70309bcb1bf0efddaef2793653d68f795457e5",
+    "size": 13546
+  },
+  {
+    "file": "补充回忆/山东大学_2024-06-26_数据库系统_回忆版_网页存档.pdf",
+    "group": "补充回忆",
+    "url": "https://damodev.csdn.net/6880a5b5bb9d8e0ecec2b183.html",
+    "notes": "公开回忆；部分题干、图示和数据缺失，仅供重点参考，不计整套。",
+    "sha256": "c16799ca84795778dfb60037a04e59f798d124d2208d0f786b9b77eeaf56f7db",
+    "size": 35128,
+    "pages": 1
+  }
+]

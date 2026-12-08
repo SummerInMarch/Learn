@@ -1,0 +1,65 @@
+[
+  {
+    "repo": "flashinfer-ai/flashinfer",
+    "commit": "0c1a3acbab71f8831bef3dcd64352a095a9db3c7",
+    "path": "LICENSE",
+    "url": "https://github.com/flashinfer-ai/flashinfer/blob/0c1a3acbab71f8831bef3dcd64352a095a9db3c7/LICENSE",
+    "sha256": "dc0db549d8bce24355964e74f56f4709819ffc3549618af3f2595ae2833f5a9c"
+  },
+  {
+    "repo": "flashinfer-ai/flashinfer",
+    "commit": "0c1a3acbab71f8831bef3dcd64352a095a9db3c7",
+    "path": "include/flashinfer/attention/decode.cuh",
+    "url": "https://github.com/flashinfer-ai/flashinfer/blob/0c1a3acbab71f8831bef3dcd64352a095a9db3c7/include/flashinfer/attention/decode.cuh",
+    "sha256": "bd89cc409e8a476beb1f1448f698012d01dc58a7b4422d9accbe6d8af456bfb0"
+  },
+  {
+    "repo": "Dao-AILab/flash-attention",
+    "commit": "a135446e42dc6af8c8e9047d55ec7632dc09dfe9",
+    "path": "LICENSE",
+    "url": "https://github.com/Dao-AILab/flash-attention/blob/a135446e42dc6af8c8e9047d55ec7632dc09dfe9/LICENSE",
+    "sha256": "8c9ccb96c065e706135b6cbad279b721da6156e51f3a5f27c6b3329af9416d73"
+  },
+  {
+    "repo": "Dao-AILab/flash-attention",
+    "commit": "a135446e42dc6af8c8e9047d55ec7632dc09dfe9",
+    "path": "csrc/flash_attn/src/flash_fwd_launch_template.h",
+    "url": "https://github.com/Dao-AILab/flash-attention/blob/a135446e42dc6af8c8e9047d55ec7632dc09dfe9/csrc/flash_attn/src/flash_fwd_launch_template.h",
+    "sha256": "e17a63e06310fd4ba7ee9d2276d09514eadc6ed64b3e9870cbf94f3e62363f5d"
+  },
+  {
+    "repo": "GeeeekExplorer/nano-vllm",
+    "commit": "bb823b3e06983d71485a8e1f23715ebd87d98ef8",
+    "path": "LICENSE",
+    "url": "https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/LICENSE",
+    "sha256": "97648cbc67d6ed6a68ebc6a31b06c0741ff73a2abb13cc18abffd81f26cd5dd4"
+  },
+  {
+    "repo": "GeeeekExplorer/nano-vllm",
+    "commit": "bb823b3e06983d71485a8e1f23715ebd87d98ef8",
+    "path": "nanovllm/engine/model_runner.py",
+    "url": "https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/nanovllm/engine/model_runner.py",
+    "sha256": "2373c9daad7de3956905c9a0ec9d6b2e0a8d355a209162de8570507c5f419fd7"
+  },
+  {
+    "repo": "ggml-org/llama.cpp",
+    "commit": "f727eab9afb29fbf6a8a0f1aed30c369a1949bbc",
+    "path": "LICENSE",
+    "url": "https://github.com/ggml-org/llama.cpp/blob/f727eab9afb29fbf6a8a0f1aed30c369a1949bbc/LICENSE",
+    "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+  },
+  {
+    "repo": "ggml-org/llama.cpp",
+    "commit": "f727eab9afb29fbf6a8a0f1aed30c369a1949bbc",
+    "path": "docs/speculative.md",
+    "url": "https://github.com/ggml-org/llama.cpp/blob/f727eab9afb29fbf6a8a0f1aed30c369a1949bbc/docs/speculative.md",
+    "sha256": "461e92a6d194a65bb84f448c6200da7fa149e28f49206f76f66955bf8eb85216"
+  },
+  {
+    "repo": "ggml-org/llama.cpp",
+    "commit": "f727eab9afb29fbf6a8a0f1aed30c369a1949bbc",
+    "path": "common/speculative.cpp",
+    "url": "https://github.com/ggml-org/llama.cpp/blob/f727eab9afb29fbf6a8a0f1aed30c369a1949bbc/common/speculative.cpp",
+    "sha256": "2aa4b3b954c9658b276a3e4476b167fc8643bfb49e45e36b251cf333ed681e8e"
+  }
+]

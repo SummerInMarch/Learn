@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "measurements": 192,
+  "method_case_pairs": 64,
+  "source_files": 8,
+  "token_ids_consistent": true,
+  "cache_invariants": true,
+  "token_ready_timestamps": true,
+  "target_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "powershell_demo_check": true,
+  "measurement_snapshot_files_matched": [
+    "demo.py",
+    "evaluate.py",
+    "policies.py",
+    "prepare_model.py",
+    "speculative.py",
+    "test_speculative.py",
+    "workloads.py"
+  ],
+  "postprocessing_source_sha256": {
+    "report.py": "e856c5861c8ae20d8040de245ee41aef057043c8369b8587fc23f9034f1025b4"
+  }
+}

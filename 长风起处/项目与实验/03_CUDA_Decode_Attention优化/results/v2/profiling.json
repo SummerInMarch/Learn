@@ -1,0 +1,565 @@
+{
+  "environment": {
+    "utc": "2026-12-03T16:35:55.472413+00:00",
+    "python": "3.12.3",
+    "torch": "2.14.1+cu126",
+    "cuda_runtime": "12.6",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "total_memory_bytes": 8585216000,
+    "sm_count": 24,
+    "capability": [
+      8,
+      9
+    ],
+    "nvidia_smi": "name, driver_version, memory.used [MiB], temperature.gpu, clocks.current.sm [MHz], power.draw [W]\nNVIDIA GeForce RTX 4060 Laptop GPU, 591.86, 2344 MiB, 46, 2250 MHz, 14.59 W\n",
+    "sources": {
+      "attention.py": "74293c770e955a88147b2beb83e7778c9e205268d5755cd91a9113733f4f2d22",
+      "collect_cleanup.py": "20a301e660269ec1c68773d15b666f14c054ec2a7cc948cb946f35a8596500ae",
+      "common.py": "12a7d38460678d7a7efcffc90b78d75fddf3163afb617daec77cb6340ed68645",
+      "csrc/decode.cu": "1b3ef1e5cf09b3bbe032900e3913d860fd7603092783cf2756857a5949f1faee",
+      "debug_graph.py": "afe95c7fd0a066a577cfb8323f506a805e63b882858abe6d952433d414be16a9",
+      "demo.py": "2bd3b6d2b7b5288a5e072c5ecbb64458465d6ce35b1fb2a8d225e5bf57a8234d",
+      "evaluate.py": "5634cf7c6794ffbb7895c7069a67dc96ee29228e65934ff53eee33b4f70c0a60",
+      "evaluate_v2.py": "3f4d6af36975118412bce775e05f8fd3a28681caa994eea2a170067707d2b7ad",
+      "model_adapter.py": "6782009fada186af6e7d77746a880dc127aa6cbbca43f7cf0a1a0ce8a4513ce7",
+      "model_evaluate.py": "559ca894bce93ad5a678974e53a93e18feff339df264ffab08c627b1a7856b6d",
+      "model_evaluate_v2.py": "b05f2a15ade7ff46403ecb65a51ae34626d54e69243d1ca625bee535de04de87",
+      "probe_graph.py": "9cc00dc5f4bd7a3cafc4f2405a37ef06fccc401d22c9c830993006d4b33e2d59",
+      "probe_triton.py": "9be2dccf3cd5830f691a5f95268df896828ab2094da095df9a0850310d86e997",
+      "probe_v2.py": "3d36887403aa6c4cb2e8fde36c07c8e31c34458119dd5bd34f53e07ee561bd8d",
+      "profile_attention.py": "e07b975b2775fe3222e64f7de94bcd463398e66e344daf85bbd520f8269e91cb",
+      "profile_tools.py": "0963a4e94f13c978977d181bdb4f82d00da0bbb7ce7732f63a9266adcdac32bf",
+      "profile_v2.py": "6cb7d2992c0f7e0c96ad4733718fcbcb548cedfcc746a39b69f37ee7300ef645",
+      "report.py": "a75324eea0f1783c3007dcb1c2477b9a20a61e7ec47f7bae833b252fcba37080",
+      "report_v2.py": "4851ae4edb272cdf47db5a241c3de08dbe8c726640f78306c2514f3ffcf3941e",
+      "research_github.py": "53c3f39b4459c0be6273ba163b10a0068d3785769167b98a5d4ad0a966533885",
+      "run_attention.ps1": "7152c71f9f1d8742f7f107e2c10fe6a43ccc9b4d9ec4f2fb0141896061df28dc",
+      "setup_cuda.py": "186864c39312db7446acca50d4a6440521d92a3d8c5788ca07bf872fe4473b7d",
+      "setup_profile.py": "871385497e28976d551ab23647e453fbe3befd5369fbe554b41bc2e0b7ec8de6",
+      "test_attention.py": "f964a9a1fa1a68ed4416de9978cda2fa5bd0181ce8f1bbff72c54897d0bc232b",
+      "test_attention_v2.py": "61272e20b83d82177e3142edfba4030db2638abbb3c59027c4b3cb61e2b3a0d5",
+      "triton_attention.py": "6e6d7c596c226bfbcb850a082125b35fd916a42285753f6f12de687e7cdf3c26",
+      "validate_delivery.py": "0788c933508142db9507b3472839b94b47b1bf5a50319db29b783219984a0bd5",
+      "validate_v2.py": "e544e86a40067160a4a58cbdf2c1b3c44e97e55f86caff455ced3318def444ce"
+    }
+  },
+  "records": [
+    {
+      "method": "auto_v1",
+      "length": 63,
+      "trace": "timeline_auto_v1_63.json",
+      "kernel_events": 20,
+      "launches": {
+        "void (anonymous namespace)::attention_partial<c10::Half, 64>(c10::Half const*, c10::Half const*, c10::Half const*, c10::Half*, float*, int, int, int, int, int, float, long, long, long, long, long, long, long, long)": {
+          "External id": 39,
+          "queued": 0,
+          "device": 0,
+          "context": 1,
+          "stream": 7,
+          "correlation": 237,
+          "registers per thread": 56,
+          "shared memory": 1292,
+          "blocks per SM": 0.5833333134651184,
+          "warps per SM": 2.3333332538604736,
+          "grid": [
+            14,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "est. achieved occupancy %": 5,
+          "occupancy": {
+            "activeBlocksPerMultiprocessor": 9,
+            "limitingFactors": "REGS",
+            "blockLimitRegs": 9,
+            "blockLimitSharedMem": 42,
+            "blockLimitWarps": 12,
+            "blockLimitBlocks": 24,
+            "blockLimitBarriers": 2147483647,
+            "allocatedRegistersPerBlock": 7168,
+            "allocatedSharedMemPerBlock": 2432
+          },
+          "graph id": 0,
+          "graph node id": 0,
+          "channel": 0,
+          "channel_type": 1
+        }
+      }
+    },
+    {
+      "method": "vector256",
+      "length": 63,
+      "trace": "timeline_vector256_63.json",
+      "kernel_events": 20,
+      "launches": {
+        "void (anonymous namespace)::vector_partial<c10::Half, 64>(c10::Half const*, c10::Half const*, c10::Half const*, c10::Half*, float*, long const*, int, int, int, int, int, float, long, long, long, long, long, long, long, long)": {
+          "External id": 551,
+          "queued": 0,
+          "device": 0,
+          "context": 1,
+          "stream": 7,
+          "correlation": 611,
+          "registers per thread": 56,
+          "shared memory": 8592,
+          "blocks per SM": 0.5833333134651184,
+          "warps per SM": 4.666666507720947,
+          "grid": [
+            14,
+            1,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "est. achieved occupancy %": 10,
+          "occupancy": {
+            "activeBlocksPerMultiprocessor": 4,
+            "limitingFactors": "REGS",
+            "blockLimitRegs": 4,
+            "blockLimitSharedMem": 10,
+            "blockLimitWarps": 6,
+            "blockLimitBlocks": 24,
+            "blockLimitBarriers": 2147483647,
+            "allocatedRegistersPerBlock": 14336,
+            "allocatedSharedMemPerBlock": 9728
+          },
+          "graph id": 0,
+          "graph node id": 0,
+          "channel": 0,
+          "channel_type": 1
+        }
+      }
+    },
+    {
+      "method": "auto_v2",
+      "length": 63,
+      "trace": "timeline_auto_v2_63.json",
+      "kernel_events": 20,
+      "launches": {
+        "_tensor": {
+          "queued": 0,
+          "device": 0,
+          "context": 1,
+          "stream": 7,
+          "correlation": 1185,
+          "registers per thread": 48,
+          "shared memory": 20480,
+          "blocks per SM": 0.0833333358168602,
+          "warps per SM": 0.3333333432674408,
+          "grid": [
+            2,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "est. achieved occupancy %": 1,
+          "occupancy": {
+            "activeBlocksPerMultiprocessor": 4,
+            "limitingFactors": "SMEM",
+            "blockLimitRegs": 10,
+            "blockLimitSharedMem": 4,
+            "blockLimitWarps": 12,
+            "blockLimitBlocks": 24,
+            "blockLimitBarriers": 2147483647,
+            "allocatedRegistersPerBlock": 6144,
+            "allocatedSharedMemPerBlock": 21504
+          },
+          "graph id": 0,
+          "graph node id": 0,
+          "channel": 0,
+          "channel_type": 1
+        }
+      }
+    },
+    {
+      "method": "sdpa_auto",
+      "length": 63,
+      "trace": "timeline_sdpa_auto_63.json",
+      "kernel_events": 20,
+      "launches": {
+        "void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<64, 128, 128, 4, false, false, cutlass::half_t, Flash_kernel_traits<64, 128, 128, 4, cutlass::half_t> >, false, false, false, false, false, true, false, false>(pytorch_flash::Flash_fwd_params)": {
+          "External id": 2134,
+          "queued": 0,
+          "device": 0,
+          "context": 1,
+          "stream": 7,
+          "correlation": 2775,
+          "registers per thread": 255,
+          "shared memory": 49152,
+          "blocks per SM": 0.0833333358168602,
+          "warps per SM": 0.3333333432674408,
+          "grid": [
+            1,
+            1,
+            2
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "est. achieved occupancy %": 1,
+          "occupancy": {
+            "activeBlocksPerMultiprocessor": 2,
+            "limitingFactors": "REGS|SMEM",
+            "blockLimitRegs": 2,
+            "blockLimitSharedMem": 2,
+            "blockLimitWarps": 12,
+            "blockLimitBlocks": 24,
+            "blockLimitBarriers": 2147483647,
+            "allocatedRegistersPerBlock": 32768,
+            "allocatedSharedMemPerBlock": 50176
+          },
+          "graph id": 0,
+          "graph node id": 0,
+          "channel": 0,
+          "channel_type": 1
+        }
+      }
+    },
+    {
+      "method": "auto_v1",
+      "length": 1536,
+      "trace": "timeline_auto_v1_1536.json",
+      "kernel_events": 40,
+      "launches": {
+        "void (anonymous namespace)::attention_partial<c10::Half, 64>(c10::Half const*, c10::Half const*, c10::Half const*, c10::Half*, float*, int, int, int, int, int, float, long, long, long, long, long, long, long, long)": {
+          "External id": 2618,
+          "queued": 0,
+          "device": 0,
+          "context": 1,
+          "stream": 7,
+          "correlation": 3498,
+          "registers per thread": 56,
+          "shared memory": 1552,
+          "blocks per SM": 7,
+          "warps per SM": 28,
+          "grid": [
+            14,
+            12,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "est. achieved occupancy %": 58,
+          "occupancy": {
+            "activeBlocksPerMultiprocessor": 9,
+            "limitingFactors": "REGS",
+            "blockLimitRegs": 9,
+            "blockLimitSharedMem": 38,
+            "blockLimitWarps": 12,
+            "blockLimitBlocks": 24,
+            "blockLimitBarriers": 2147483647,
+            "allocatedRegistersPerBlock": 7168,
+            "allocatedSharedMemPerBlock": 2688
+          },
+          "graph id": 0,
+          "graph node id": 0,
+          "channel": 0,
+          "channel_type": 1
+        },
+        "void (anonymous namespace)::attention_merge<c10::Half, 64>(float const*, c10::Half*, int)": {
+          "External id": 2618,
+          "queued": 0,
+          "device": 0,
+          "context": 1,
+          "stream": 7,
+          "correlation": 3500,
+          "registers per thread": 37,
+          "shared memory": 0,
+          "blocks per SM": 0.5833333134651184,
+          "warps per SM": 1.1666666269302368,
+          "grid": [
+            14,
+            1,
+            1
+          ],
+          "block": [
+            64,
+            1,
+            1
+          ],
+          "est. achieved occupancy %": 2,
+          "occupancy": {
+            "activeBlocksPerMultiprocessor": 24,
+            "limitingFactors": "WARPS|REGS|BLOCKS",
+            "blockLimitRegs": 24,
+            "blockLimitSharedMem": 100,
+            "blockLimitWarps": 24,
+            "blockLimitBlocks": 24,
+            "blockLimitBarriers": 2147483647,
+            "allocatedRegistersPerBlock": 2560,
+            "allocatedSharedMemPerBlock": 1024
+          },
+          "graph id": 0,
+          "graph node id": 0,
+          "channel": 0,
+          "channel_type": 1
+        }
+      }
+    },
+    {
+      "method": "vector256",
+      "length": 1536,
+      "trace": "timeline_vector256_1536.json",
+      "kernel_events": 40,
+      "launches": {
+        "void (anonymous namespace)::vector_partial<c10::Half, 64>(c10::Half const*, c10::Half const*, c10::Half const*, c10::Half*, float*, long const*, int, int, int, int, int, float, long, long, long, long, long, long, long, long)": {
+          "External id": 3130,
+          "queued": 0,
+          "device": 0,
+          "context": 1,
+          "stream": 7,
+          "correlation": 4140,
+          "registers per thread": 56,
+          "shared memory": 8592,
+          "blocks per SM": 3.5,
+          "warps per SM": 28,
+          "grid": [
+            14,
+            6,
+            1
+          ],
+          "block": [
+            256,
+            1,
+            1
+          ],
+          "est. achieved occupancy %": 58,
+          "occupancy": {
+            "activeBlocksPerMultiprocessor": 4,
+            "limitingFactors": "REGS",
+            "blockLimitRegs": 4,
+            "blockLimitSharedMem": 10,
+            "blockLimitWarps": 6,
+            "blockLimitBlocks": 24,
+            "blockLimitBarriers": 2147483647,
+            "allocatedRegistersPerBlock": 14336,
+            "allocatedSharedMemPerBlock": 9728
+          },
+          "graph id": 0,
+          "graph node id": 0,
+          "channel": 0,
+          "channel_type": 1
+        },
+        "void (anonymous namespace)::attention_merge<c10::Half, 64>(float const*, c10::Half*, int)": {
+          "External id": 3130,
+          "queued": 0,
+          "device": 0,
+          "context": 1,
+          "stream": 7,
+          "correlation": 4142,
+          "registers per thread": 37,
+          "shared memory": 0,
+          "blocks per SM": 0.5833333134651184,
+          "warps per SM": 1.1666666269302368,
+          "grid": [
+            14,
+            1,
+            1
+          ],
+          "block": [
+            64,
+            1,
+            1
+          ],
+          "est. achieved occupancy %": 2,
+          "occupancy": {
+            "activeBlocksPerMultiprocessor": 24,
+            "limitingFactors": "WARPS|REGS|BLOCKS",
+            "blockLimitRegs": 24,
+            "blockLimitSharedMem": 100,
+            "blockLimitWarps": 24,
+            "blockLimitBlocks": 24,
+            "blockLimitBarriers": 2147483647,
+            "allocatedRegistersPerBlock": 2560,
+            "allocatedSharedMemPerBlock": 1024
+          },
+          "graph id": 0,
+          "graph node id": 0,
+          "channel": 0,
+          "channel_type": 1
+        }
+      }
+    },
+    {
+      "method": "auto_v2",
+      "length": 1536,
+      "trace": "timeline_auto_v2_1536.json",
+      "kernel_events": 40,
+      "launches": {
+        "_tensor": {
+          "queued": 0,
+          "device": 0,
+          "context": 1,
+          "stream": 7,
+          "correlation": 5070,
+          "registers per thread": 70,
+          "shared memory": 20480,
+          "blocks per SM": 1,
+          "warps per SM": 4,
+          "grid": [
+            2,
+            12,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "est. achieved occupancy %": 8,
+          "occupancy": {
+            "activeBlocksPerMultiprocessor": 4,
+            "limitingFactors": "SMEM",
+            "blockLimitRegs": 7,
+            "blockLimitSharedMem": 4,
+            "blockLimitWarps": 12,
+            "blockLimitBlocks": 24,
+            "blockLimitBarriers": 2147483647,
+            "allocatedRegistersPerBlock": 9216,
+            "allocatedSharedMemPerBlock": 21504
+          },
+          "graph id": 0,
+          "graph node id": 0,
+          "channel": 0,
+          "channel_type": 1
+        },
+        "_merge": {
+          "queued": 0,
+          "device": 0,
+          "context": 1,
+          "stream": 7,
+          "correlation": 5075,
+          "registers per thread": 27,
+          "shared memory": 1024,
+          "blocks per SM": 0.5833333134651184,
+          "warps per SM": 2.3333332538604736,
+          "grid": [
+            14,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "est. achieved occupancy %": 5,
+          "occupancy": {
+            "activeBlocksPerMultiprocessor": 12,
+            "limitingFactors": "WARPS",
+            "blockLimitRegs": 16,
+            "blockLimitSharedMem": 50,
+            "blockLimitWarps": 12,
+            "blockLimitBlocks": 24,
+            "blockLimitBarriers": 2147483647,
+            "allocatedRegistersPerBlock": 4096,
+            "allocatedSharedMemPerBlock": 2048
+          },
+          "graph id": 0,
+          "graph node id": 0,
+          "channel": 0,
+          "channel_type": 1
+        }
+      }
+    },
+    {
+      "method": "sdpa_auto",
+      "length": 1536,
+      "trace": "timeline_sdpa_auto_1536.json",
+      "kernel_events": 40,
+      "launches": {
+        "void pytorch_flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<64, 64, 256, 4, false, false, cutlass::half_t, Flash_kernel_traits<64, 64, 256, 4, cutlass::half_t> >, false, false, false, false, true, false, true, false>(pytorch_flash::Flash_fwd_params)": {
+          "External id": 4732,
+          "queued": 0,
+          "device": 0,
+          "context": 1,
+          "stream": 7,
+          "correlation": 7142,
+          "registers per thread": 255,
+          "shared memory": 73728,
+          "blocks per SM": 0.5,
+          "warps per SM": 2,
+          "grid": [
+            1,
+            6,
+            2
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "est. achieved occupancy %": 0,
+          "occupancy": {
+            "activeBlocksPerMultiprocessor": 0,
+            "limitingFactors": "SMEM",
+            "blockLimitRegs": 2,
+            "blockLimitSharedMem": 0,
+            "blockLimitWarps": 12,
+            "blockLimitBlocks": 24,
+            "blockLimitBarriers": 2147483647,
+            "allocatedRegistersPerBlock": 32768,
+            "allocatedSharedMemPerBlock": 74752
+          },
+          "graph id": 0,
+          "graph node id": 0,
+          "channel": 0,
+          "channel_type": 1
+        },
+        "void pytorch_flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<64, 64, 256, 4, false, false, cutlass::half_t, Flash_kernel_traits<64, 64, 256, 4, cutlass::half_t> >, 8, 3, true>(pytorch_flash::Flash_fwd_params)": {
+          "External id": 4732,
+          "queued": 0,
+          "device": 0,
+          "context": 1,
+          "stream": 7,
+          "correlation": 7144,
+          "registers per thread": 54,
+          "shared memory": 288,
+          "blocks per SM": 0.0833333358168602,
+          "warps per SM": 0.3333333432674408,
+          "grid": [
+            2,
+            1,
+            1
+          ],
+          "block": [
+            128,
+            1,
+            1
+          ],
+          "est. achieved occupancy %": 1,
+          "occupancy": {
+            "activeBlocksPerMultiprocessor": 9,
+            "limitingFactors": "REGS",
+            "blockLimitRegs": 9,
+            "blockLimitSharedMem": 72,
+            "blockLimitWarps": 12,
+            "blockLimitBlocks": 24,
+            "blockLimitBarriers": 2147483647,
+            "allocatedRegistersPerBlock": 7168,
+            "allocatedSharedMemPerBlock": 1408
+          },
+          "graph id": 0,
+          "graph node id": 0,
+          "channel": 0,
+          "channel_type": 1
+        }
+      }
+    }
+  ]
+}

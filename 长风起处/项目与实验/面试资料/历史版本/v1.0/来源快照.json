@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-05",
+  "files": {
+    "01_单卡LLM推理引擎/README.md": "e725d6db3f10033b7a33c20aac8aa305836b3cc8c162cc4653d9dba06ca8dbd4",
+    "01_单卡LLM推理引擎/架构与实现.md": "b3dfb846698ad33c9f797d358b96823ad6c7c499ffb793b560567a1306481238",
+    "01_单卡LLM推理引擎/实验报告.md": "e07ff3002a946d35c807884559a12c7122aeb11e20b037e73140ff0b31b96c84",
+    "01_单卡LLM推理引擎/engine.py": "2eb2babdb9ccc219f96b8100b72bb77129aa6f49243932adc45aa277f9b4dc7d",
+    "01_单卡LLM推理引擎/serve.py": "785bda3e2bd51b24516e1f7b749ab9235e5ba0055ec19994962be4f1c61debf7",
+    "02_成本感知投机解码/README.md": "07948c718b93a660ef9b52d0dbc6313efa6f822a5852baa9299ffd557fc68d74",
+    "02_成本感知投机解码/架构与实现.md": "66c1b5bcbc405e66a3a50bf0ab58b79f5bb4a3e09753316a55cc230f45b52b1e",
+    "02_成本感知投机解码/实验报告.md": "44a697668d8aef73359ed21fbb78816daa3fe74cee312494b121aa105809cd58",
+    "02_成本感知投机解码/性能优化报告.md": "f5395aa35b6507fbf520a1ae8a2240657cffa1f16dc0760060cb313869b987d0",
+    "02_成本感知投机解码/fast_policy.py": "30771b127fe71cf60cf5a82571f16356027f9c91c1f738c8034edc06d66e95b8",
+    "02_成本感知投机解码/fast_runtime.py": "6caa7149350c8e563a9502522f9af600ac3665b4baa164ce5fe5c6e400ce433b",
+    "01_单卡LLM推理引擎/results/full_evaluation.json": "f1ce049d23dca15e6e8229b94eacaa33382919f1b8e3f27b2f755fa27b6b76bd",
+    "02_成本感知投机解码/results/optimized_evaluation.json": "7facc82e8832fab3cddbcb68375bf6641c21e7933cdeab85d75789af59a5905a"
+  },
+  "external_references": [
+    [
+      "P1A",
+      "项目一：README.md",
+      "01_单卡LLM推理引擎/README.md"
+    ],
+    [
+      "P1B",
+      "项目一：架构与实现.md、engine.py、serve.py",
+      "01_单卡LLM推理引擎/架构与实现.md"
+    ],
+    [
+      "P1C",
+      "项目一：实验报告.md；full_evaluation.json",
+      "01_单卡LLM推理引擎/实验报告.md"
+    ],
+    [
+      "P2A",
+      "项目二：README.md、架构与实现.md",
+      "02_成本感知投机解码/架构与实现.md"
+    ],
+    [
+      "P2B",
+      "项目二：性能优化报告.md",
+      "02_成本感知投机解码/性能优化报告.md"
+    ],
+    [
+      "P2C",
+      "项目二：fast_policy.py、fast_runtime.py",
+      "02_成本感知投机解码/fast_policy.py"
+    ],
+    [
+      "P2D",
+      "项目二：实验报告.md；optimized_evaluation.json",
+      "02_成本感知投机解码/实验报告.md"
+    ],
+    [
+      "R1",
+      "Python 3.12：类与数据结构",
+      "https://docs.python.org/3.12/tutorial/classes.html"
+    ],
+    [
+      "R2",
+      "Python 3.12：浅拷贝与深拷贝",
+      "https://docs.python.org/3.12/library/copy.html"
+    ],
+    [
+      "R3",
+      "Python 3.12：线程与 GIL",
+      "https://docs.python.org/3.12/library/threading.html"
+    ],
+    [
+      "R4",
+      "C++ Core Guidelines：资源、生命周期与所有权",
+      "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines"
+    ],
+    [
+      "R5",
+      "Linux man-pages：pthreads",
+      "https://man7.org/linux/man-pages/man7/pthreads.7.html"
+    ],
+    [
+      "R6",
+      "Linux man-pages：mmap",
+      "https://man7.org/linux/man-pages/man2/mmap.2.html"
+    ],
+    [
+      "R7",
+      "PyTorch 2.14：CUDA semantics、分配器、计时与图",
+      "https://docs.pytorch.org/docs/2.14/notes/cuda.html"
+    ],
+    [
+      "R8",
+      "NVIDIA：CUDA Programming Guide",
+      "https://docs.nvidia.com/cuda/cuda-programming-guide/index.html"
+    ],
+    [
+      "R9",
+      "PyTorch：Accelerating PyTorch with CUDA Graphs",
+      "https://pytorch.org/blog/accelerating-pytorch-with-cuda-graphs/"
+    ],
+    [
+      "R10",
+      "PyTorch 2.14：Profiler",
+      "https://docs.pytorch.org/docs/2.14/profiler.html"
+    ],
+    [
+      "R11",
+      "PyTorch 2.14：Autograd mechanics",
+      "https://docs.pytorch.org/docs/2.14/notes/autograd.html"
+    ],
+    [
+      "R12",
+      "PyTorch 2.14：Tensor Views",
+      "https://docs.pytorch.org/docs/2.14/tensor_view.html"
+    ],
+    [
+      "R13",
+      "PyTorch 2.14：nn.Module",
+      "https://docs.pytorch.org/docs/2.14/generated/torch.nn.Module.html"
+    ],
+    [
+      "R14",
+      "PyTorch 2.14：scaled_dot_product_attention",
+      "https://docs.pytorch.org/docs/2.14/generated/torch.nn.functional.scaled_dot_product_attention.html"
+    ],
+    [
+      "R15",
+      "Transformers：How caching works",
+      "https://huggingface.co/docs/transformers/cache_explanation"
+    ],
+    [
+      "R16",
+      "GQA 原始论文（2023）",
+      "https://arxiv.org/abs/2305.13245"
+    ],
+    [
+      "R17",
+      "Transformers：Qwen2 模型说明",
+      "https://huggingface.co/docs/transformers/model_doc/qwen2"
+    ],
+    [
+      "R18",
+      "Transformers：量化概览",
+      "https://huggingface.co/docs/transformers/quantization/overview"
+    ],
+    [
+      "R19",
+      "RoFormer / RoPE 原始论文（2021）",
+      "https://arxiv.org/abs/2104.09864"
+    ],
+    [
+      "R20",
+      "vLLM：Paged Attention 与前缀缓存",
+      "https://docs.vllm.ai/en/latest/design/paged_attention/"
+    ],
+    [
+      "R21",
+      "Fast Inference from Transformers via Speculative Decoding",
+      "https://arxiv.org/abs/2211.17192"
+    ],
+    [
+      "R22",
+      "Hugging Face：动态投机解码",
+      "https://huggingface.co/blog/dynamic_speculation_lookahead"
+    ],
+    [
+      "R23",
+      "vLLM：Automatic Prefix Caching",
+      "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+    ]
+  ]
+}

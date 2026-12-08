@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "wsl_initial": "Running",
+  "wsl_final": "Running",
+  "existing_wsl_preserved": true,
+  "remaining_task_workers": 0,
+  "application_listener_ports_created": 0,
+  "other_processes_terminated": false,
+  "final_observed_gpu_memory_mib": 2347
+}

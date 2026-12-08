@@ -1,0 +1,97 @@
+[
+  {
+    "method": "single",
+    "kernel": "void (anonymous namespace)::attention_partial<c10::Half, 64>(c10::Half const*, c10::Half const*, c10::Half const*, c10::Half*, float*, int, int, int, int, int, float, long, long, long, long, long, long, long, long)",
+    "calls": 20,
+    "grid": [
+      14,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers_per_thread": 56,
+    "shared_bytes": 17428,
+    "estimated_occupancy_percent": 5,
+    "instrumented_median_kernel_us": 205.244
+  },
+  {
+    "method": "split128",
+    "kernel": "void (anonymous namespace)::attention_partial<c10::Half, 64>(c10::Half const*, c10::Half const*, c10::Half const*, c10::Half*, float*, int, int, int, int, int, float, long, long, long, long, long, long, long, long)",
+    "calls": 20,
+    "grid": [
+      14,
+      33,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers_per_thread": 56,
+    "shared_bytes": 1552,
+    "estimated_occupancy_percent": 75,
+    "instrumented_median_kernel_us": 31.473
+  },
+  {
+    "method": "split128",
+    "kernel": "void (anonymous namespace)::attention_merge<c10::Half, 64>(float const*, c10::Half*, int)",
+    "calls": 20,
+    "grid": [
+      14,
+      1,
+      1
+    ],
+    "block": [
+      64,
+      1,
+      1
+    ],
+    "registers_per_thread": 37,
+    "shared_bytes": 0,
+    "estimated_occupancy_percent": 2,
+    "instrumented_median_kernel_us": 3.577
+  },
+  {
+    "method": "sdpa_auto",
+    "kernel": "void pytorch_flash::flash_fwd_splitkv_kernel<Flash_fwd_kernel_traits<64, 64, 256, 4, false, false, cutlass::half_t, Flash_kernel_traits<64, 64, 256, 4, cutlass::half_t> >, false, false, false, false, true, false, true, false>(pytorch_flash::Flash_fwd_params)",
+    "calls": 20,
+    "grid": [
+      1,
+      17,
+      2
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers_per_thread": 255,
+    "shared_bytes": 73728,
+    "estimated_occupancy_percent": 0,
+    "instrumented_median_kernel_us": 12.652
+  },
+  {
+    "method": "sdpa_auto",
+    "kernel": "void pytorch_flash::flash_fwd_splitkv_combine_kernel<Flash_fwd_kernel_traits<64, 64, 256, 4, false, false, cutlass::half_t, Flash_kernel_traits<64, 64, 256, 4, cutlass::half_t> >, 8, 5, true>(pytorch_flash::Flash_fwd_params)",
+    "calls": 20,
+    "grid": [
+      2,
+      1,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "registers_per_thread": 58,
+    "shared_bytes": 1152,
+    "estimated_occupancy_percent": 1,
+    "instrumented_median_kernel_us": 4.447
+  }
+]

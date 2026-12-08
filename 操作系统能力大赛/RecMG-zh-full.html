@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecMG 中文译文</title>
+<style>
+:root{color-scheme:light;--ink:#1b2934;--sub:#4b5d6b;--rule:#dce4ea;--accent:#075b80;--soft:#f4f8fa}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main{width:min(100% - 32px,920px);margin:56px auto 98px}
+h1,h2,h3{color:#132b3a;line-height:1.4}h1{font-size:clamp(26px,5vw,39px);margin:.18em 0 .5em}
+h2{margin:1.9em 0 .7em;border-bottom:1px solid var(--rule);padding-bottom:.28em}
+h3{font-size:1.13em;margin:1.5em 0 .42em}
+p{margin:.78em 0}
+a{color:var(--accent);text-underline-offset:.16em} small,.meta{color:var(--sub)}
+.meta{font-size:.91em;line-height:1.65}
+nav{display:flex;flex-wrap:wrap;gap:.28em 1em;padding:1em 0;margin-top:.8em;border-block:1px solid var(--rule);font-size:.88em}
+figure,.table-wrap,.equation{margin:1.25em 0}
+figure{border:1px solid var(--rule);padding:.74em 1em;background:var(--soft)}
+figcaption,caption{font-size:.9em;text-align:left;font-weight:normal}
+figure img{display:block;max-width:100%;height:auto;max-height:380px;object-fit:contain;margin:0 auto .8em;background:#fff}
+.equation{display:flex;justify-content:space-between;align-items:center;gap:1em;border-block:1px solid var(--rule);padding:.6em 1em;overflow:auto;font:1.06em/1.55 "Cambria Math",Cambria,serif}
+.equation>span:first-child{margin:auto;text-align:center}
+.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.25}.frac span:first-child{border-bottom:1px solid currentColor}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.82em;font-variant-numeric:tabular-nums}
+caption{caption-side:top;margin-bottom:.45em;font-size:1.1em}
+th,td{border:1px solid var(--rule);padding:.36em .53em}
+th{background:var(--soft);text-align:left}
+pre{font:14px/1.5 Consolas,"Microsoft YaHei",monospace;overflow:auto;margin-bottom:0}
+.refs{font-size:.8em;overflow-wrap:anywhere}
+.refs li{margin:.45em 0}
+:target{scroll-margin-top:1em;outline:2px solid #90bed0;outline-offset:3px}
+@media print{main{margin:0;width:100%}nav{display:none}a{color:inherit}figure,.table-wrap,.equation{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header>
+<h1>面向分层内存上 DLRM 推理的机器学习引导内存优化</h1>
+<p class="meta" lang="en">Machine Learning-Guided Memory Optimization for DLRM Inference on Tiered Memory</p>
+<p class="meta">Jie Ren*、Bin Ma*、Shuangyan Yang、Benjamin Francis、Ehsan K. Ardestani、Min Si、Dong Li<br>威廉与玛丽学院（Jie Ren）、Meta（Benjamin Francis、Ehsan K. Ardestani、Min Si）、加州大学默塞德分校（Bin Ma、Shuangyan Yang、Dong Li）。* 同等贡献。</p>
+<p class="meta">原论文发表于 HPCA 2025。本文以作者的 arXiv:2511.08568v1（2025 年 11 月 11 日）为底本，将正文及图表标题译为中文。参考文献保留原有条目与编号。<a href="https://arxiv.org/html/2511.08568v1">英文 HTML</a> · <a href="https://arxiv.org/pdf/2511.08568v1">英文 PDF</a> · <a href="https://doi.org/10.1109/HPCA61900.2025.00121">会议 DOI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="DLRM-RecMG-zh.html">两篇论文概括版</a></p>
+</header>
+<nav aria-label="目录"><a href="#abstract">摘要</a>
+<a href="#intro">I 引言</a>
+<a href="#background">II 背景</a>
+<a href="#study">III 稀疏特征访问研究</a>
+<a href="#overview">IV 概览</a>
+<a href="#placement">V 用学习方法放置嵌入向量</a>
+<a href="#practice">VI RecMG 的实际应用</a>
+<a href="#evaluation">VII 评估</a>
+<a href="#related">VIII 相关工作</a>
+<a href="#conclusions">IX 结论</a>
+<a href="#ack">致谢</a>
+<a href="#refs">参考文献</a></nav>
+<h2 id="abstract">摘要</h2>
+<p>深度学习推荐模型（DLRM）已在工业界广泛使用，其内存容量需求达到 TB 级。分层内存架构提供了一种成本效益较高的解决方案，但嵌入访问模式复杂，给嵌入向量的放置带来了挑战。我们提出 RecMG，一个由机器学习（ML）引导、在分层内存中缓存和预取向量的系统。RecMG 能准确预测重用距离长或重用次数少的嵌入向量的访问。</p>
+<p>RecMG 的设计着眼于解决数据标注以及在嵌入向量放置搜索空间中查找候选项的特殊难题，使机器学习在 DLRM 推理场景中可行。RecMG 为缓存和预取分别使用独立的机器学习模型，同时采用一种新的可微损失函数，从而缩小预取的搜索空间并尽量减少按需取数。</p>
+<p>与先进的时间预取器、空间预取器和基于机器学习的预取器相比，RecMG 的按需取数次数分别降至它们的 1/2.2、1/2.8 和 1/1.5。在工业规模的 DLRM 推理场景中，RecMG 最多可使 DLRM 端到端推理耗时减少 43%。</p>
+<h2 id="intro">I 引言</h2>
+<p>深度学习推荐模型（DLRM）已在工业界广泛使用 [<a href="#ref-54">54</a>, <a href="#ref-18">18</a>]。在一些数据中心，DLRM 推理占全部 AI 推理计算周期的 80% [<a href="#ref-41">41</a>]。为了生成推荐结果，DLRM 用计算密集型的深度神经网络处理连续特征，用数据密集型的嵌入算子处理类别特征 [<a href="#ref-24">24</a>, <a href="#ref-94">94</a>]。GPU 已广泛用于部署 DLRM 推理。</p>
+<p>大量类别特征以嵌入表（EMB）的形式存储，给部署带来了挑战。嵌入表的体积与类别特征的基数及潜在空间的维度成正比，因此 DLRM 往往大到无法装入单个设备的内存。</p>
+<p>已有工作将嵌入表部署在分层内存上 [<a href="#ref-4">4</a>]。一小部分频繁访问的嵌入向量缓存在 GPU 显存中，其余向量放在主机 CPU 内存或 SSD 中。这两者的访问速度远低于 GPU 本地显存。从主机 CPU 内存或 SSD 向 GPU 显存按需取回嵌入向量，可能产生 O(10 μs) 的延迟；而大规模 DLRM 推理通常需要满足有关延迟的服务级别协议（SLA）。</p>
+<p>在实际环境中，SLA 的目标为数百毫秒量级 [<a href="#ref-4">4</a>]。因此，高效管理用于存放嵌入表的有限显存、尽量避免违反 SLA 目标，是 DLRM 推理成功的关键。</p>
+<p>此前有关推荐模型性能优化的工作 [<a href="#ref-3">3</a>, <a href="#ref-68">68</a>, <a href="#ref-81">81</a>] 和我们对实际生产推理轨迹的观察均表明，DLRM 推理中的嵌入向量访问遵循幂律分布。约 20% 的嵌入向量承担了约 80% 的嵌入表访问。这种内存访问模式使得传统的类 LRU 缓存机制有机会管理显存中的缓冲区。</p>
+<p>不过，这种方法面临两个挑战。首先，相当大一部分嵌入向量访问仍发生在外部内存，须按需取数。这些向量单独来看重用并不频繁，但它们的累计访问量占总内存访问量的很大一部分。由于缺乏时间局部性，传统 LRU 缓存留不住这些向量。</p>
+<p>其次，部分嵌入向量的重用距离很长。根据生产环境数据集，我们观察到 20% 的嵌入向量访问的重用距离大于 2²⁰。如此长的重用距离可能超出生产环境中多数由软件管理的 GPU 缓冲区的容量，从而削弱传统全相联缓存的效果。</p>
+<p>本文探索使用机器学习解决现有类 LRU 方法难以应对的数据局部性问题，以管理 DLRM 的 GPU 缓冲区。机器学习已成功用于改善缓存行预取器 [<a href="#ref-32">32</a>, <a href="#ref-71">71</a>, <a href="#ref-74">74</a>]，以及异构内存层级中的页预取器 [<a href="#ref-22">22</a>, <a href="#ref-23">23</a>]。</p>
+<p>机器学习可以从访存序列中学习隐含的访存模式，从而预测不规则或流式的访存模式并进行预取，而传统方法较难处理这类模式。</p>
+<p>利用机器学习在 GPU 缓冲区中缓存和预取嵌入向量之所以可行，是因为不同用户之间以及同一用户自身的访问行为均有很强的相关性 [<a href="#ref-48">48</a>, <a href="#ref-80">80</a>]。这种相关性在先后发生的向量访问之间形成隐含联系，使得访问模式可以学习和预测。</p>
+<p>重要的是，即使存在 DLRM 推理负载中常见的长重用距离或不规则访存模式，机器学习仍能学习并利用这些相关性 [<a href="#ref-71">71</a>, <a href="#ref-19">19</a>]。这一性质使我们能够针对嵌入向量的访问模式设计有效的机器学习缓存和预取策略。</p>
+<p>然而，使用机器学习管理 GPU 缓冲区会带来现有机器学习预取问题未曾遇到的特殊挑战。首先，预取模型必须在由嵌入表数十亿个向量构成的巨大空间中预测。这个空间中的向量访问有别于大地址空间中的普通访存。</p>
+<p>传统内存预取器 [<a href="#ref-32">32</a>, <a href="#ref-71">71</a>, <a href="#ref-74">74</a>, <a href="#ref-96">96</a>, <a href="#ref-95">95</a>] 面向在地址空间中稀疏分布的访存 [<a href="#ref-32">32</a>]，因此可以预测相邻两次访问之间的地址差值。稀疏分布意味着差值种类有限，进而缩小搜索空间。</p>
+<p>相比之下，向量在搜索空间中密集分布，导致差值种类繁多，削弱了基于差值的方法。同样大小的两个差值还可能来自不同的嵌入表，具有不同的语义和访存模式。因此，仅使用差值会丢失准确预测所需的特征区分能力。</p>
+<p>第二，使用机器学习做预取还面临数据标注问题。为了训练模型，必须对训练数据加以标注，建立真实标签。模型需要在预测的搜索空间内学习哪个内存地址会被访问（在 DLRM 中即哪个嵌入向量会被访问）。搜索空间很大，标签数量随之激增，要实现高预测准确率和覆盖率就需要复杂的模型。</p>
+<p>Voyager [<a href="#ref-71">71</a>] 等现有方案将内存地址分解为页地址和偏移量，分别进行预测，从而显著降低标签数量，特别是偏移量的标签数量。但这种分解无法用于 DLRM，因为将偏移量的概念映射到 DLRM 后，一张嵌入表内依然有大量偏移量，也就是大量向量。</p>
+<p>此外，已有工作 [<a href="#ref-6">6</a>] 会把访存模式划分为少数类别，以减少标签数量。这种方法也难以奏效，因为访存本身具有随机性。</p>
+<p>为应对上述挑战，我们提出 RecMG，一个为 DLRM 推理定制的 GPU 缓冲区管理系统。与已有预取技术 [<a href="#ref-32">32</a>, <a href="#ref-71">71</a>, <a href="#ref-74">74</a>] 的统一神经模型不同，RecMG 使用两个独立的神经模型。第一个模型负责预取重用次数少或重用距离长的嵌入向量，第二个模型负责缓存，着重利用时间局部性来有效淘汰嵌入向量。</p>
+<p>第二个模型即缓存模型可利用持续产生的用户数据训练，在缓存效果上灵活地超越类 LRU 方法，从而更有效地缩小预取模型的搜索空间。使用两个独立的模型，RecMG 得以提高预测准确率。</p>
+<p>为解决数据标注问题，RecMG 将缓存模型中的嵌入向量预测转化为二分类问题。给定一段历史访问序列，缓存模型预测哪些向量应留在缓存中，只需要两种标签。这大幅降低了数据标注的复杂度。</p>
+<p>此外，与只预测下一个地址的传统机器学习预取器不同，RecMG 的预取器会输出一串供预取使用的嵌入向量索引。通过预取一串向量 [<a href="#ref-74">74</a>, <a href="#ref-32">32</a>]，RecMG 旨在增加 GPU 缓冲区中的预取命中机会。预取的嵌入向量在缓冲区中会保持一段时间的有效状态，以等待近期访问命中。</p>
+<p>使用预取模型给训练时优化所需的损失函数设计带来了挑战。为了提高预取效果，我们延长了用于判定预取命中的评估窗口。不过，这导致评估窗口与模型输出序列的长度不匹配，难以构造既能度量预测误差、又不会给模型输出引入偏差的可微损失函数。</p>
+<p>为应对这一挑战，RecMG 引入了一个基于倒角度量（Chamfer Measure）的损失函数 [<a href="#ref-13">13</a>]。</p>
+<p>本文的贡献如下。</p>
+<ul><li>我们研究了 DLRM 推理中的嵌入向量访问模式，揭示了传统类 LRU 缓存难以有效缓冲嵌入向量的问题。</li><li>我们提出了一种学习向量访问模式以进行缓存和预取的机器学习方法，并引入了围绕缩小机器学习搜索空间和提高准确率的技术。</li><li>与先进的时间预取器 Domino [<a href="#ref-8">8</a>]、空间预取器 Bingo [<a href="#ref-10">10</a>] 和基于机器学习的预取器 TransFetch [<a href="#ref-96">96</a>] 相比，RecMG 在预取序列预测正确性上分别达到它们的 190 倍、400 倍和 27 倍，按需取数次数分别降至它们的 1/2.2、1/2.8 和 1/1.5。我们还说明，现有机器学习预取器 Voyager 和 TransFetch 的模型训练与推理开销很大，难以有效用于 DLRM 推理。</li><li>使用五个数据集在接近生产环境的平台上评估 RecMG，结果表明，RecMG 将 DLRM 端到端推理时间平均减少 31%，最高减少 43%，优于生产环境中使用的 LRU 缓存。</li></ul>
+<h2 id="background">II 背景</h2>
+<p><strong>DLRM 架构。</strong> 图 1 给出了工业规模 DLRM 的主要组成部分 [<a href="#ref-54">54</a>]。DLRM 的输入（推理请求）由类别特征和连续特征组成。类别特征是稀疏的，表示类别数据，例如用户对什么主题感兴趣。连续特征是稠密的，表示诸如用户年龄之类的用户信息。</p>
+<p>类别特征表示为独热或多热二值向量，向量中与一个或多个类别对应的一个或多个位置为 1，其余为 0。因此，类别特征的表示是稀疏的。不同类别特征的基数各异，较大的类别特征基数可达到十亿量级 [<a href="#ref-40">40</a>, <a href="#ref-97">97</a>]。</p>
+<p>给定输入特征，DLRM 预测用户与某项内容发生交互的概率。此概率被称为点击率（CTR）。</p>
+<p>DLRM 通常包含两个主要组成部分，即嵌入与交互，如图 1 所示。嵌入将类别特征映射为稠密表示。交互通过点积求和与拼接汇集连续特征及类别特征的稠密表示，再由顶部多层感知机（MLP）建模这些特征之间的交互。底部 MLP 则处理稠密输入，将连续特征重新投影为稠密表示。</p>
+<figure id="fig-1"><figcaption><strong>图 1。</strong>分层内存上的 DLRM 架构。嵌入将类别特征映射为稠密表示。 <a href="https://arxiv.org/pdf/2511.08568v1#page=3">原图 · PDF 第 3 页</a></figcaption></figure>
+<figure id="fig-2"><figcaption><strong>图 2。</strong>嵌入表与池化因子。 <a href="https://arxiv.org/pdf/2511.08568v1#page=3">原图 · PDF 第 3 页</a></figcaption></figure>
+<div class="table-wrap"><table id="table-I"><caption><strong>表 I。</strong>DLRM 推理中访问嵌入向量的额外开销。“缓存比例”表示存放在 GPU 缓冲区中的嵌入向量所占比例。</caption><thead><tr><th scope="col">数据集</th><th scope="col">嵌入表数</th><th scope="col">访问次数</th><th scope="col">不同索引数</th><th scope="col">批大小</th><th scope="col">缓存比例</th><th scope="col">嵌入访问开销</th></tr></thead><tbody><tr><td>DS1</td><td>24</td><td>20.1M</td><td>2.2M</td><td>6K</td><td>100%</td><td>0%</td></tr>
+<tr><td>DS2</td><td>24</td><td>20.1M</td><td>2.2M</td><td>6K</td><td>20%</td><td>52.7%</td></tr>
+<tr><td>DS3</td><td>192</td><td>191.4M</td><td>6.4M</td><td>6K</td><td>7%</td><td>30.1%</td></tr>
+<tr><td>DS4</td><td>192</td><td>191.4M</td><td>6.4M</td><td>18K</td><td>7%</td><td>58.7%</td></tr></tbody></table></div>
+<p>嵌入依赖嵌入表（EMB），将类别特征从高维稀疏空间映射至低维稠密空间。嵌入表实质上是大型查找表，每一行都是一个类别（即稀疏特征的一个值）的潜在向量编码。输入的类别特征激活特定类别，用被激活的类别作为索引，从嵌入表中读取一个或多个嵌入向量，如图 2 所示。</p>
+<p>这些嵌入向量按嵌入表分别聚合（或池化）。这种聚合操作通常使用求和或拼接，称为特征池化。</p>
+<p>嵌入表体积很大。生产规模的 DLRM 中，单张嵌入表可达数百 GB，所有嵌入表总容量可达数 TB。由于嵌入表占用大量内存，GPU 显存经常成为瓶颈。采用分层内存，即结合 GPU 显存层和 CPU 内存层，是一种解决方案。</p>
+<p>DLRM 推理与训练访问嵌入表的方式不同。在 DLRM 推理中，一批条目（即类别）会被同时访问，使池化因子更加多样。DLRM 训练侧重学习单个条目及其特定交互，每次访问一个条目。</p>
+<p>此外，训练的数据集和访存是预先确定的，可以周密地安排预取 [<a href="#ref-68">68</a>, <a href="#ref-12">12</a>]，推理却缺少这一条件。因此，推理中的嵌入向量预取比训练中更有挑战。</p>
+<p><strong>DLRM 推理现有数据缓存和预取技术的局限。</strong> 为减少 GPU 显存以外的嵌入表访问，PyTorch 库 [<a href="#ref-58">58</a>] 在显存中维护一个由软件管理的缓冲区，使用 LRU 策略缓存频繁访问的嵌入向量（详见第 VII-E 节）。即使经过这种优化，访问嵌入向量的开销仍很大。我们在 NVIDIA A100 GPU 上使用多个数据集，考察了 DLRM 推理 [<a href="#ref-27">27</a>] 的执行时间。</p>
+<p>表 I 给出了结果。当全部嵌入向量都能放进 GPU 缓冲区（DS1），嵌入向量访问没有额外开销。随着嵌入表数量、索引数量和批大小增加以及缓存比例降低，嵌入向量访问的开销加大，最高占总执行时间的 58.7%。这些开销来自 GPU 缓冲区未命中所引发的 CPU 内存访问。</p>
+<p>PyTorch 库 [<a href="#ref-58">58</a>, <a href="#ref-59">59</a>] 使用统一虚拟内存（UVM）进行预取，以减轻从内存读取嵌入向量对性能的影响，但缺少关于应该预取哪些向量、何时预取的指导。</p>
+<p>此外，第 VII-B 节的评估表明，许多现有的基于规则的预取器 [<a href="#ref-9">9</a>, <a href="#ref-11">11</a>, <a href="#ref-70">70</a>, <a href="#ref-51">51</a>, <a href="#ref-75">75</a>, <a href="#ref-2">2</a>] 很难捕捉嵌入访问的不规则性。这类访问的空间局部性极低，时间局部性也有限。</p>
+<p>同时，基于机器学习的预取器 [<a href="#ref-32">32</a>, <a href="#ref-74">74</a>, <a href="#ref-95">95</a>, <a href="#ref-45">45</a>, <a href="#ref-69">69</a>, <a href="#ref-44">44</a>, <a href="#ref-73">73</a>, <a href="#ref-66">66</a>] 难以应对极其庞大的搜索空间（即数百亿个不同索引），带来的决策开销很大，无法在生产环境中实用。第 VII-B 节显示，现有基于规则和基于机器学习的预取器的预取准确率仅能达到不到 1%。</p>
+<h2 id="study">III 稀疏特征访问研究</h2>
+<p>稀疏特征表示类别数据。类别特征空间可以任意大。DLRM 推理时，输入的类别特征值指定或激活特征空间中的某些类别作为索引，再用这些索引访问稀疏特征（即嵌入表及其中的嵌入向量）。我们通过 Meta 提供的十六个数据集 [<a href="#ref-26">26</a>] 刻画稀疏特征访问，每个数据集含有对 856 个稀疏特征的四亿多次访问。</p>
+<p>每个数据集中均有 6200 万个不同的嵌入向量。这些数据集反映了生产推荐负载的内存访问模式，此前还没有对这类数据集开展的研究。</p>
+<p><strong>重用距离分析。</strong> 我们测量了嵌入表中嵌入向量的重用距离。重用距离是分析局部性的指标 [<a href="#ref-21">21</a>, <a href="#ref-67">67</a>]。在 DLRM 中，重用距离是指连续两次引用同一向量之间访问过的不同嵌入向量的数量。它能量化一次嵌入向量访问在全相联 LRU 缓存中命中的可能性。</p>
+<p>如果某次向量访问的重用距离超过缓存容量，那么后一次访问，即重用，很可能导致缓存未命中。图 3 展示了 4.1 亿次嵌入向量访问的重用距离。我们有两点观察。</p>
+<figure id="fig-3"><figcaption><strong>图 3。</strong>856 个稀疏特征中嵌入向量访问的重用距离。 <a href="https://arxiv.org/pdf/2511.08568v1#page=4">原图 · PDF 第 4 页</a></figcaption></figure>
+<ul><li>20% 的访问的重用距离大于 2²⁰，超出典型 GPU 缓冲区的容量（可存放 O(100,000) 个嵌入向量），因而传统 LRU 缓存难以奏效。考虑到长重用距离的访问大量存在，很有必要减少按需取数。</li><li>LRU 缓存的效率仍有提升空间。我们比较了全相联 LRU 缓存的命中率和 Belady 算法 [<a href="#ref-14">14</a>] 得出的最优命中率。结果显示，为达到 80% 的命中率，最优缓存只需 LRU 缓存容量的 1/16。这促使我们引入新的缓存和预取算法，减少 DLRM 推理中的缓存未命中。</li></ul>
+<p>预计这种方法将优于同等容量的传统 LRU 缓存。</p>
+<p><strong>池化因子。</strong> 既有研究 [<a href="#ref-4">4</a>] 表明，生产环境中的 DLRM 推理，不同推理请求的平均池化因子差异很大，从 1 到几百不等。池化因子的分布跨度如此之大，要求系统能够有效处理输入序列。</p>
+<h2 id="overview">IV 概览</h2>
+<figure id="fig-4"><a href="https://arxiv.org/html/2511.08568v1/dlrm_overview.png"><img src="https://arxiv.org/html/2511.08568v1/dlrm_overview.png" loading="lazy" alt="原图 4：RecMG 的设计概览。"></a><figcaption><strong>图 4。</strong>RecMG 的设计概览。 <a href="https://arxiv.org/pdf/2511.08568v1#page=4">原图 · PDF 第 4 页</a></figcaption></figure>
+<p>RecMG 旨在学习以往 DLRM 推理中连续发生的嵌入向量访问之间的相关性，从而预测未来 DLRM 推理中的嵌入向量访问。</p>
+<p>与传统的时间预取 [<a href="#ref-8">8</a>, <a href="#ref-34">34</a>, <a href="#ref-72">72</a>, <a href="#ref-82">82</a>, <a href="#ref-83">83</a>] 类似，这一学习任务可以表述为概率预测问题。给定一个最多包含 k 次嵌入向量访问的历史序列（vec₁、vec₂、…、vecₖ，称为输入特征），预测某个嵌入向量会被访问的概率。</p>
+<div class="equation" id="eq-1"><span>P(vec ∣ vec₁, vec₂, …, vecₖ)</span><span>(1)</span></div>
+<p>RecMG 旨在同时达到高预测准确率和高覆盖率。覆盖率定义如下。给定一段真实发生的嵌入向量访问序列，记为 vec_seq<sub>gt</sub>；预取器输出一段嵌入向量访问序列，记为 vec_seq<sub>out</sub>。两段序列都可以包含重复访问。计算覆盖率时，只考虑两段序列中各不相同的向量。</p>
+<div class="equation" id="eq-2"><span>coverage = <span class="frac"><span>∣vec_seq<sub>out</sub> ∩ vec_seq<sub>gt</sub>∣</span><span>∣vec_seq<sub>gt</sub>∣</span></span></span><span>(2)</span></div>
+<p>在 DLRM 推理中，高覆盖率很重要，因为为了尽量减少违反 SLA 的情况，一些访问并不频繁的嵌入向量也应被覆盖。</p>
+<p>RecMG 结合使用缓存模型和预取模型（第 V 节）。缓存模型根据时间局部性进行预测，并缩小预取模型的搜索空间；预取模型预测不规则的访问。两个模型都是带有注意力机制的序列模型，使其能够关注嵌入向量访问之间的重要相关性，即使相关的访问相距很远。</p>
+<p>图 4 展示了 RecMG 的工作流程。两个模型离线训练时，使用 DLRM 推理轨迹及其理论最优缓存分析作为训练数据。在线进行 DLRM 推理时，缓存模型为每个嵌入生成 1 位优先级，指导向量的淘汰（第 V-A 节）；预取模型预测将被访问的嵌入，以便把向量插入缓冲区（第 V-B 节）。</p>
+<p>第 VI 节讨论 RecMG 在生产系统中的部署。</p>
+<h2 id="placement">V 用学习方法放置嵌入向量</h2>
+<figure id="fig-5"><figcaption><strong>图 5。</strong>（a）缓存模型与（b）预取模型的架构。虚线矩形表示一个 LSTM 堆栈。“E”和“D”分别表示 LSTM 中的编码器和解码器。 <a href="https://arxiv.org/pdf/2511.08568v1#page=5">原图 · PDF 第 5 页</a></figcaption></figure>
+<p>图 5 展示了 RecMG 的缓存模型和预取模型的架构。两个模型都以带注意力机制的序列到序列（seq2seq）LSTM 模型为骨干。每个模型都接收一段先前的访问序列作为输入。序列内的嵌入向量访问次序影响预测准确率，序列体现了各次访问之间的隐含相关性。</p>
+<p>LSTM 已被用于处理此类序列 [<a href="#ref-17">17</a>, <a href="#ref-7">7</a>, <a href="#ref-5">5</a>]，因此适合我们的场景。</p>
+<p>每个 LSTM 堆栈包含一对编码器和解码器。二者在连续空间中自然地生成嵌入向量的稠密表示，并捕捉同一输入序列中不同嵌入向量之间的关系。RecMG 的缓存模型使用一个 LSTM 堆栈，有约 3.7 万个可学习参数；预取模型使用两个 LSTM 堆栈，共有约 7.4 万个可学习参数（详见表 III）。</p>
+<p>此外，我们在两个模型中都引入了注意力机制。即使多个 DLRM 推理请求访问同一个嵌入向量的时机相距很远，注意力机制也能学习输入序列之间的关系。</p>
+<p>注意力机制对相距较远的输入序列中相关的嵌入向量赋予更高的权重，使模型可以有效捕捉长距离依赖。</p>
+<p>近期工作 [<a href="#ref-77">77</a>, <a href="#ref-15">15</a>, <a href="#ref-20">20</a>, <a href="#ref-39">39</a>] 表明，Transformer 的计算并行度高，因此擅长处理长序列。但在生产环境中部署基于 Transformer 的 RecMG 来管理内存时，我们发现 GPU 缺乏空闲计算周期，难以有效利用 Transformer 的并行性。因此，我们用 CPU 部署 RecMG。</p>
+<p>我们选择 LSTM 作为骨干结构，因为它更适合在 CPU 上运行，同时仍能提供良好的模型准确率。这一选择使 RecMG 能在资源受限的环境中部署，同时保持内存管理的有效性，因而具有实用性。</p>
+<h3>V-A 缓存模型</h3>
+<p>我们引入缓存模型来捕捉时间局部性，并有效淘汰嵌入向量。</p>
+<p><strong>模型输入。</strong> 缓存模型的输入是一段嵌入向量访问序列，由一组行 ID 及其对应的表 ID 组成。</p>
+<p>为处理池化因子分布很广的 DLRM 推理，RecMG 将历史向量访问序列切分为一组长度固定的短序列。每段短序列称为一个分块，是缓存模型输入的基本单位。一个输入序列可以来自同一个推理请求，也可以来自多个推理请求。</p>
+<p>我们允许嵌入向量访问来自不同的 DLRM 推理请求，因此输入序列可以包含跨请求的相关信息，有助于提高模型准确率。</p>
+<p><strong>模型输出。</strong> 缓存模型输出长度与输入相同的二值序列。输出序列的每个元素指示相应的输入元素留在 GPU 缓冲区中的优先级是否高于其他元素：“1”表示优先级较高，“0”表示较低。</p>
+<p>当缓冲区大小不足以装入新取来的向量时，系统根据嵌入向量的优先级决定是否将其淘汰（见第 VI 节）。</p>
+<p><strong>模型训练。</strong> 由于缓存模型执行分类任务，即判断优先级的高低，我们使用交叉熵损失来训练。交叉熵损失使用 sigmoid 函数估计候选标签的二元概率分布，以预测事件是否可能发生。</p>
+<h3>V-B 预取模型</h3>
+<p>预取模型旨在将重用次数少或重用距离长的嵌入向量提前取入 GPU 缓冲区。它使用和缓存模型相同的输入。</p>
+<p><strong>模型输出。</strong> 预取模型输出一段待访问的嵌入向量序列。为了提高预取准确率，输出序列短于输入序列。</p>
+<p><strong>模型结构。</strong> 预取模型也采用 seq2seq LSTM。缓存模型实质上处理分类任务，输出二值序列；预取模型则在大的搜索空间中预测待访问的嵌入向量。因此，预取模型在注意力层之后加入输出嵌入层，即全连接与投影层，将注意力向量转换为作为输出的嵌入向量索引。</p>
+<p>模型的结构见图 5。</p>
+<p><strong>模型训练。</strong> 为了训练预取模型，必须计算模型输出与真实值的差异，以求得梯度。我们根据预取模型的输出在管理 GPU 缓冲区时的用途来确定真实值。具体而言，真实值表示能使下一批 DLRM 推理请求的 GPU 缓冲区未命中次数最少的最优预取决策。</p>
+<p>具体来说，预取模型输出记为 PO，是一个长度为 ∣PO∣ 的待访问嵌入向量序列。它们会被取入 GPU 缓冲区，且可以一直保留到 DLRM 推理请求访问了接下来的 ∣PO∣ 个向量之后。这有两个原因。首先，我们希望使预取收益尽可能大。</p>
+<p>如果这 ∣PO∣ 个预取向量与 DLRM 推理请求接下来访问的 ∣PO∣ 个向量不完全匹配，我们仍会暂时保留预取的向量，期待它们在不久后被访问。其次，从 CPU 内存预取向量需要时间。在进行预取的同时，DLRM 推理请求仍可并行地访问嵌入向量。</p>
+<p>这意味着预取可能无法帮助紧接着发生的 N 次向量访问，而会对稍后的访问有益。这里的 N 是取回 PO 中所有嵌入向量所用时间内能够进行的向量访问次数。</p>
+<p>基于上述观察，在确定一次预取模型输出的真实值时，我们取 DLRM 推理请求的一段嵌入向量访问序列作为真实值。这段序列记为 W，长度为 ∣W∣，且 ∣W∣ &gt; ∣PO∣。我们比较 PO 中的向量和 W 中的向量之间的差异。训练目标是使 PO 与 W 的差异最小，预取模型的目标函数如式（3）所示。</p>
+<div class="equation" id="eq-3"><span>f: min ∣dist(PO, W)∣</span><span>(3)</span></div>
+<p>其中，dist() 衡量距离。可以把 dist() 构造为统计 PO 和 W 之间不重合向量数量的函数。然而，这个函数不满足优化目标函数所需的可微性，使用该目标函数的模型无法训练。</p>
+<p>因此，我们引入倒角度量（CM）[<a href="#ref-13">13</a>] 构造 dist()。给定两组数据点 S₁ 和 S₂，CM 由式（4）定义，并且是可微的。</p>
+<div class="equation" id="eq-4"><span>d<sub>CM</sub>(S₁, S₂) = ∑<sub>x∈S₁</sub> min<sub>y∈S₂</sub> ∣x − y∣</span><span>(4)</span></div>
+<p>使用 CM 时，S₁ 中的每个点 x 都会在 S₂ 中寻找离它最近的点。在预取模型中，S₁ 和 S₂ 分别是 PO 和 W。然而，CM 会在预取训练中引入捷径，预测结果即预取模型的输出倾向于让 PO 的所有元素取相同的值。例如，假设训练时 PO={1, 2, 3}，而 W={2, 6, 7, 8}。</p>
+<p>为最小化从 PO 中每个点 x 出发的距离，W 中的“2”往往会被选中，使得 DLRM 推理时 PO 的元素趋于同一个值。这个问题源于 CM 丢失了局部性信息。</p>
+<p>为解决该问题，我们引入两个 CM，如式（5）所示。式（4）使用 d<sub>CM</sub>(PO, W)，式（5）则加入 d<sub>CM</sub>(W, PO)。要使式（5）的目标函数最小，PO 中的每个点必须在 W 中找到最近点，同时 W 中的每个点也必须在 PO 中找到最近点。这避免了式（4）的局部性问题。</p>
+<p>此外，式（5）用 1/∣PO∣ 和 1/∣W∣ 分别对第一项和第二项做归一化，以便在优化时对不同训练迭代作有意义的比较。</p>
+<div class="equation" id="eq-5"><span>dist(PO, W) = α × <span class="frac"><span>1</span><span>∣PO∣</span></span> × d<sub>CM</sub>(PO, W) + (1 − α) × <span class="frac"><span>1</span><span>∣W∣</span></span> × d<sub>CM</sub>(W, PO)</span><span>(5)</span></div>
+<p>式（5）引入了超参数 α，取值范围为 (0, 1)。α 平衡两项对 dist(PO, W) 的贡献。由于第一项直接最小化从 PO 到 W 的距离，我们赋予它更高的权重（α=0.7）。给定预取模型输出的长度 ∣PO∣ 后，比值 ∣W∣/∣PO∣ 是用户指定的超参数。利用此比值即可确定 W。我们评估了模型准确率对这一比值的敏感程度。</p>
+<h2 id="practice">VI RecMG 的实际应用</h2>
+<h3>VI-A 模型离线训练</h3>
+<p>缓存模型和预取模型的内存优化目标不同，所以离线训练时使用相同的训练数据，但采用不同的真实标签。</p>
+<p>为了生成真实标签，我们先收集 DLRM 推理的嵌入向量访问轨迹。然后将每条轨迹输入 optgen [<a href="#ref-35">35</a>]，它确定若使用 Belady 算法 [<a href="#ref-14">14</a>] 进行缓存，哪些向量本会被缓存，并给出最佳利用时间局部性情况下的最低未命中率。</p>
+<p>optgen 根据用户指定的缓冲区大小生成一条新轨迹，称为缓存轨迹。轨迹中的每个元素为“1”或“0”，表示对应向量是否应保留在缓冲区。我们把 optgen 的缓冲区大小设为 GPU 缓冲区容量的 80%，以便为预取向量留出足够空间。缓存轨迹是训练缓存模型的真实标签。</p>
+<p>预取轨迹由缓存轨迹得出，包含导致缓存未命中的嵌入向量，是训练预取模型的真实标签。</p>
+<p>在实际应用中，若 DLRM 需要重新训练，我们会定期重训缓存模型和预取模型。不同领域或不同时期的内容热度发生变化，生产环境中的嵌入表随之更新时，通常就需要重新训练 DLRM。</p>
+<h3>VI-B 模型部署</h3>
+<p>我们基于 TorchRec [<a href="#ref-58">58</a>] 实现了 RecMG，利用 TorchRec 由软件管理的缓存缓冲区，以高线程级并行度处理嵌入向量。我们把 TorchRec 的缓冲区管理策略从 LRU/LFU 改为由缓存模型和预取模型生成的策略。具体而言，GPU 缓冲区由这两个模型共同管理。缓冲区的每一项都是一个嵌入向量，附有表示元素状态的元数据，便于高效管理缓冲区并淘汰元素。</p>
+<p>缓存模型负责淘汰嵌入向量，预取模型指导插入嵌入向量。</p>
+<p>每批 DLRM 推理结束时，都会执行 load_embeddings() 函数（算法 1）。一块嵌入向量被访问后，索引组成一段序列，作为缓存模型和预取模型的输入。缓存模型按照输出为每个向量分配高或低的优先级（算法 1 第 4–7 行）。</p>
+<p>同时，预取模型将其输出中的每个向量取入 GPU 缓冲区（第 9–13 行），并将其优先级设为高（第 14 行），以防过早被淘汰。必要时，调用 gpu_buffer_populate() 确保有足够的空间进行预取。</p>
+<p>元数据 priority（算法 1 第 5 行）复用了 TorchRec 的元数据空间，无需额外空间。优先级由 eviction_speed 确定，该参数用于平衡缓存模型与预取模型对淘汰的影响。受 RRIP 硬件预取器算法 [<a href="#ref-38">38</a>] 启发，我们在评估中将 eviction_speed 设为 4。</p>
+<p>较大的 eviction_speed 值让预取的嵌入在 GPU 缓冲区中保留更久，缓存模型放入的嵌入则更快被淘汰。eviction_speed 不影响缓存模型和预取模型的准确率，但会影响整体系统的命中率。</p>
+<figure id="alg-1"><figcaption><strong>算法 1。</strong>函数 load_embeddings</figcaption><pre>1:  输入：缓存模型输出 C，预取模型输出 P，最近访问的分块 T。
+2:
+3:  // 为 T 中的行设置优先级
+4:  对 i = 0 到 sizeof(T) 循环
+5:      priority[T[i]] = C[i] + eviction_speed
+6:  结束循环
+7:
+8:  // 预取
+9:  对 i = 0 到 sizeof(P) 循环
+10:     若缓冲区已满
+11:         gpu_buffer_populate()
+12:     结束判断
+13:     fetch(P[i])
+14:     priority[P[i]] = eviction_speed
+15:  结束循环</pre></figure>
+<figure id="alg-2"><figcaption><strong>算法 2。</strong>函数 gpu_buffer_populate</figcaption><pre>1:  输入：缓存的嵌入分块 T 及其优先级数组 priority。
+2:  evict_id = 0
+3:  对 i = 0 到 sizeof(T) 循环
+4:      若 priority[T[i]] &lt; priority[T[evict_id]]
+5:          evict_id = i
+6:      结束判断
+7:      priority[T[i]] = max(0, priority[T[i]] - 1)
+8:  结束循环
+9:  淘汰 T[evict_id]</pre></figure>
+<p>算法 2 给出了按缓存模型生成的优先级淘汰嵌入向量的算法。</p>
+<h3>VI-C 系统实现</h3>
+<p>我们将缓存模型和预取模型集成到 Meta 的一种 DLRM 实现中 [<a href="#ref-49">49</a>, <a href="#ref-58">58</a>, <a href="#ref-50">50</a>]。为给 DLRM 推理留出 GPU 计算周期并避免吞吐量损失，这两个模型在 CPU 上执行。</p>
+<p>当一批 DLRM 推理请求到达时，缓存模型和预取模型接收它们作为输入，并分别输出（1）在这一批请求中取回的嵌入的缓存优先级，（2）为后续推理批次预取的嵌入。输出信息附在取回的嵌入后发送给 GPU，用于在 GPU 缓冲区中装入和淘汰嵌入向量，详见第 VI-B 节。</p>
+<p>从 CPU 到 GPU 的额外通信量很小，因为每个嵌入向量的缓存状态只用 1 位表示。即使 DLRM 处理数百万个嵌入，通信量也只有数百 KB。图 6 给出了工作流程。</p>
+<figure id="fig-6"><figcaption><strong>图 6。</strong>将缓存模型和预取模型应用于 DLRM 推理。 <a href="https://arxiv.org/pdf/2511.08568v1#page=7">原图 · PDF 第 7 页</a></figcaption></figure>
+<p>系统实现的主要挑战是降低两个模型自身的推理对 DLRM 推理性能的影响。我们采用了三种方法：（1）流水线执行，减少 CPU 与 GPU 之间的同步；（2）尽可能提高 CPU 的线程级并行度；（3）量化。</p>
+<p>流水线执行时，DLRM 在 GPU 上处理第 i 个 DLRM 推理批次，缓存和预取模型同时在 CPU 上为将来的第 i+1 个批次做推理。两个模型与 DLRM 的执行相互重叠。若对第 i 批而言，两个模型在 CPU 上推理的时间长于 GPU 上 DLRM 推理的时间，DLRM 推理无需等 CPU 完成。</p>
+<p>GPU 随即转去处理第 i+1 个 DLRM 推理批次，CPU 则改为预测将来的第 i+2 个批次。这一设计减少了 GPU 和 CPU 之间的同步。因此，两个模型可能无法更新部分缓存项的状态，但这不会影响 GPU 缓冲区原有缓存策略的有效性。</p>
+<p>我们在 CPU 上尽可能提高两个模型的线程级并行度。实现时，将一批 DLRM 推理请求打包成 n 个推理请求，再发送给 CPU，其中 n 是空闲 CPU 核心的数量。每个请求由一个线程处理，n 个请求并行处理。另一种做法是用多个线程并行处理每个推理请求，这样在 CPU 上同时处理的推理请求更少。</p>
+<p>但是与每个推理请求使用一个线程相比，我们没有发现这样做能带来性能收益，这可能是因为指令级并行度不足，以及频繁启动线程带来的开销。</p>
+<p>图 7 的吞吐量结果表明了为何每个推理请求使用一个线程更有优势。随着线程数增加，吞吐量近似线性增长，表明系统能够有效利用线程级并行，且没有明显增加开销。通过使用空闲 CPU 核心和减少不必要的开销，该方法尽可能提高了推理任务的吞吐量。</p>
+<p>除了上述技术，我们还大量使用基于 AVX512 指令的向量化，并使用 C++ 实现。总体而言，与未经优化的版本相比，性能提升超过 10 倍。</p>
+<figure id="fig-7"><figcaption><strong>图 7。</strong>不同线程数量下缓存模型与预取模型的吞吐量。 <a href="https://arxiv.org/pdf/2511.08568v1#page=8">原图 · PDF 第 8 页</a></figcaption></figure>
+<h2 id="evaluation">VII 评估</h2>
+<h3>VII-A 评估方法</h3>
+<p><strong>数据集。</strong> 我们使用五个数据集评估 RecMG [<a href="#ref-26">26</a>]。每个数据集包含 856 张嵌入表，记录超过 5 亿次嵌入表访问，反映 Meta 生产环境的访存模式。这些数据集中最常访问的嵌入表 ID 和行 ID 不同，反映不同领域或不同时期的用户行为与内容热度存在差异。</p>
+<p><strong>基线策略。</strong> 我们将 RecMG 与六种缓存策略比较，包括基于规则的 LRU、LFU 和 SRRIP，自适应策略 DRRIP [<a href="#ref-38">38</a>]，以及基于重用距离预测的 Mockingjay [<a href="#ref-69">69</a>] 和 Hawkeye [<a href="#ref-36">36</a>]。</p>
+<p>我们还将 RecMG 与七种预取器比较，包括空间预取器 Bingo [<a href="#ref-10">10</a>, <a href="#ref-1">1</a>]、时间预取器 Domino [<a href="#ref-8">8</a>]、基于机器学习的 Voyager [<a href="#ref-71">71</a>]（使用 LSTM 层）和 TransFetch [<a href="#ref-96">96</a>]（使用 Transformer 层）、先进的基于差值的预取器 Berti [<a href="#ref-55">55</a>]、基于偏移量的最佳偏移预取器（BOP）[<a href="#ref-52">52</a>]，以及通过强化学习协调多个简单预取器的 Micro-Armed Bandit（MAB）[<a href="#ref-30">30</a>]。</p>
+<p>为评估这些策略，我们将每个嵌入向量索引看作一个内存地址，将索引访问序列用作访存轨迹。一些策略利用程序计数器（PC）或指令指针（IP）区分访存，并捕捉隐含的语义局部性以提高预测准确率。由于 DLRM 推理操作没有 PC 信息，我们以嵌入表 ID 代替 PC/IP，评估这些基于局部性的预测策略。</p>
+<p><strong>GPU 缓冲区。</strong> GPU 缓冲区的大小对缓存和预取的评估结果影响显著。为公平对比，除非另有说明，我们将 GPU 缓冲区容量统一设为每个数据集中不同嵌入向量数量的 20%。这个设置与嵌入向量访问的幂律分布相符 [<a href="#ref-4">4</a>]，使访问最频繁的向量有机会缓存在 GPU 缓冲区中。</p>
+<p><strong>RecMG 的默认配置。</strong> 除非另有说明，输入序列长度为 15，输出序列长度为 5，评估窗口长度为 15。缓存模型使用一个 LSTM 堆栈，预取模型使用两个。</p>
+<p><strong>评估平台。</strong> 我们使用一台服务器，配备 2.10 GHz 的 48 核 Intel Xeon Gold 5318Y CPU、1.2 TB 主机内存，以及一块具有 40 GB 显存的 NVIDIA A100 GPU。受 CPU 内存容量限制，我们评估了占用 900 GB 内存的 256 张嵌入表。</p>
+<h3>VII-B 模型评估</h3>
+<p><strong>缓存模型。</strong> 我们先研究缓存模型的效果。使用五个数据集比较不同缓存策略的命中次数，包括全相联 LRU、32 路 LRU、32 路 LFU 和近似最优缓存策略 optgen [<a href="#ref-14">14</a>]。32 路 LRU 和 LFU 均常用于生产 DLRM 的嵌入向量缓存。结果见图 8。</p>
+<figure id="fig-8"><figcaption><strong>图 8。</strong>LRU、RecMG 和 optgen 的缓存命中次数对比。 <a href="https://arxiv.org/pdf/2511.08568v1#page=9">原图 · PDF 第 9 页</a></figcaption></figure>
+<p>图 8 表明，最优缓存策略的缓存命中次数比 LRU 或 LFU 平均多 67%。不过，最优策略需要未来访问的信息，因此无法在线使用。我们的缓存模型达到了 83% 的准确率。与不同相联度的 LRU 或 LFU 相比，在五个数据集中，缓存模型均使缓存命中次数增加了至少 38%。</p>
+<p>缓存模型的良好表现来自其训练过程。训练采用最优缓存决策（optgen）作为真实标签，使模型可以近似最优策略。</p>
+<p><strong>预取模型。</strong> 我们用五个数据集中的 2500 万条嵌入向量访问记录评估预取模型的质量。首先比较预取序列预测正确率，即输出序列中，在未来的评估窗口内会被用到的预取嵌入所占的比例。Voyager 用独热向量标注预取地址，向量长度等于数据集中不同嵌入向量的总数。</p>
+<p>这种独热向量适合标注页内地址偏移，因为偏移量的数量不多。但它无法用于标注嵌入向量，因为独热向量的长度达到百万量级。用这种向量作为输出来训练 Voyager 会耗尽内存，即使用配有 512 GB DDR 内存的 CPU 也会如此。因此，我们用 Bingo、Domino 和 TransFetch 与预取模型进行对照。</p>
+<p>预测正确率见图 9。空间预取器 Bingo 的正确率低于 0.1%，这与我们观察到的 DLRM 推理嵌入表访问空间局部性很弱相符。时间预取器 Domino 用多个流记录缓存未命中的历史，以捕捉多个预取目标。这些流被称为元数据。</p>
+<p>我们将 Domino 的元数据内存开销设为访问过的不同索引数量的 10%，足以让 Domino 记录用于预取的历史信息。即便如此，Domino 的预取正确率也只有 0.3%。基于机器学习的 TransFetch 平均正确率为 10%，因为它难以处理同一张嵌入表中的大量嵌入向量。</p>
+<p>相比之下，我们的预取模型在五个数据集上的平均正确率为 37%，显著高于所有基线方案。预取正确率衡量预测质量，但没有考虑缓存行为，因而无法直接反映运行时的性能收益。为获得更全面的评估，我们分析了实际的缓存和预取命中，并与基线方法对照，结果见图 14。</p>
+<p>我们继续比较 Bingo、Domino、TransFetch 和我们的预取模型的覆盖率，其定义见式（2），结果见图 10。我们的预取模型的覆盖率分别为 Bingo 和 Domino 的 400 倍和 190 倍。这是因为预取模型的注意力机制能捕捉向量之间的隐含联系，即使这些向量并不常被访问。</p>
+<p>RecMG 的模型覆盖率平均比 TransFetch 高 10%，尽管两者都擅长预测不久后将被访问的嵌入向量。</p>
+<figure id="fig-9"><figcaption><strong>图 9。</strong>Bingo、Domino、TransFetch 与 RecMG 的预取序列预测正确率对比。 <a href="https://arxiv.org/pdf/2511.08568v1#page=9">原图 · PDF 第 9 页</a></figcaption></figure>
+<figure id="fig-10"><figcaption><strong>图 10。</strong>Bingo、Domino、TransFetch 与 RecMG 的预取覆盖率对比。 <a href="https://arxiv.org/pdf/2511.08568v1#page=9">原图 · PDF 第 9 页</a></figcaption></figure>
+<div class="table-wrap"><table id="table-II"><caption><strong>表 II。</strong>预测下一个将被访问的嵌入向量的平均开销。</caption><thead><tr><th scope="col">指标</th><th scope="col">Bingo</th><th scope="col">Domino</th><th scope="col">Voyager</th><th scope="col">TransFetch</th><th scope="col">RecMG</th></tr></thead><tbody><tr><td>开销</td><td>32 μs</td><td>100 μs</td><td>1521 μs</td><td>1052 μs</td><td>92 μs</td></tr></tbody></table></div>
+<p>我们进一步评估了所有基线预测下一个嵌入向量的开销，结果见表 II。基于规则的 Bingo 只需 32 μs 就可给出预测，需扫描历史访问信息的 Domino 则需 100 μs。为公平起见，我们用 CPU 生成所有预测，包括运行基于机器学习的预取推理。</p>
+<p>基于机器学习的预取器开销更高。Voyager 和 TransFetch 生成一次预测所需的时间分别为 RecMG 预取模型的 16 倍和 10.6 倍。这是因为 Voyager 的搜索空间很大，而 TransFetch 基于 Transformer，所需计算量比 RecMG 多得多。结果表明，在预测下一个被访问的嵌入向量时，RecMG 的预取模型较好地平衡了开销和预测质量。</p>
+<figure id="fig-11"><a href="https://arxiv.org/html/2511.08568v1/loss.png"><img src="https://arxiv.org/html/2511.08568v1/loss.png" loading="lazy" alt="原图 11：评估将窗口与模型输出解耦并使用倒角度量的效果。"></a><figcaption><strong>图 11。</strong>评估将窗口与模型输出解耦并使用倒角度量的效果。 <a href="https://arxiv.org/pdf/2511.08568v1#page=11">原图 · PDF 第 11 页</a></figcaption></figure>
+<div class="table-wrap"><table id="table-III"><caption><strong>表 III。</strong>不同 LSTM 堆栈数量下的训练时间、模型大小和准确率。RecMG 的缓存模型与预取模型分别使用一个和两个堆栈。</caption><thead><tr><th scope="col">LSTM 堆栈数</th><th scope="col">缓存训练时间（分钟）</th><th scope="col">缓存参数量</th><th scope="col">缓存准确率</th><th scope="col">预取训练时间（分钟）</th><th scope="col">预取参数量</th><th scope="col">预取准确率</th></tr></thead><tbody><tr><td>1</td><td>429</td><td>37,055</td><td>80%</td><td>765</td><td>38,290</td><td>39%</td></tr>
+<tr><td>2</td><td>603</td><td>45,055</td><td>82%</td><td>962</td><td>74,290</td><td>50%</td></tr>
+<tr><td>3</td><td>745</td><td>63,055</td><td>83%</td><td>1,059</td><td>110,290</td><td>50%</td></tr></tbody></table></div>
+<h3>VII-C 消融研究</h3>
+<p>在预取模型中，RecMG 将评估窗口与预取模型的输出解耦，以提高预取命中率，并使用定制损失函数。我们评估这种设计的效果，将预取模型与使用 L2 损失且评估窗口和输出长度相等的基线比较。实验使用包含 1 亿条嵌入表访问记录的 dataset-0。</p>
+<p>对于基线，训练损失在 10 个训练步骤后不再下降。使用 RecMG 时，训练损失随着训练样本增加而持续下降，表明我们的设计有效。</p>
+<h3>VII-D 敏感性研究</h3>
+<p><strong>LSTM 堆栈数量。</strong> 缓存模型和预取模型均以带注意力机制的 seq2seq LSTM 堆栈为骨干。我们使用 dataset-0，评估模型准确率对 LSTM 堆栈数量的敏感度。结果见表 III。堆栈数量增加时，缓存模型的准确率小幅提高（不到 5%）。相比之下，预取模型对堆栈数量较为敏感。</p>
+<p>增加 LSTM 堆栈数量后，预取模型的准确率提高了 11 个百分点。</p>
+<p>增加 LSTM 堆栈有助于提高准确率，也会增大模型并延长训练时间。表 III 列出了缓存模型和预取模型采用不同数量 LSTM 堆栈时的训练时间和模型大小。缓存模型增加一个 LSTM 堆栈后，参数量至少增加 21%，训练时间增加 24%。</p>
+<p>预取模型增加一个 LSTM 堆栈后，参数量至少增加 48%，训练时间增加 21%。综合考虑训练与部署开销以及模型准确率，我们为缓存模型使用一个 LSTM 堆栈，为预取模型使用两个。</p>
+<figure id="fig-12"><a href="https://arxiv.org/html/2511.08568v1/sensitivity_win.png"><img src="https://arxiv.org/html/2511.08568v1/sensitivity_win.png" loading="lazy" alt="原图 12：评估预取模型准确率对评估窗口长度的敏感性。"></a><figcaption><strong>图 12。</strong>评估预取模型准确率对评估窗口长度的敏感性。 <a href="https://arxiv.org/pdf/2511.08568v1#page=10">原图 · PDF 第 10 页</a></figcaption></figure>
+<p><strong>评估窗口长度。</strong> 我们在 dataset-0 中改变评估窗口长度，考察预取模型准确率对此的敏感性。</p>
+<p>图 12 给出了结果。相较于评估窗口与输出序列等长的情况，扩大评估窗口能使模型准确率至少提高 39%。当评估窗口超过输出序列长度的 3 倍后，预测覆盖率不再提高。因此，RecMG 将评估窗口设为输出序列长度的 3 倍，以兼顾高准确率和高覆盖率。</p>
+<figure id="fig-13"><figcaption><strong>图 13。</strong>缓冲区大小对访问命中率的影响。 <a href="https://arxiv.org/pdf/2511.08568v1#page=10">原图 · PDF 第 10 页</a></figcaption></figure>
+<p><strong>GPU 缓冲区大小。</strong> 我们评估不同 GPU 缓冲区大小下 RecMG、去掉预取模型的 RecMG、全相联 LRU 和 optgen（Belady 算法）的访问命中率。我们将 GPU 缓冲区容量设为 dataset-0 中不同嵌入向量数量的 1% 至 30%。我们使用 GPU 缓冲区仿真器，即可运行不同缓存算法以评估缓冲区管理功能的工具。结果见图 13。</p>
+<p>缓存容量超过 10% 时，RecMG 优于 LRU 和去掉预取模型的 RecMG。容量超过 15% 时，RecMG 接近最优策略。不过，缓存容量过小（例如低于 10%）时，预取模型对命中率的帮助不大，因为指导管理频繁访问向量的缓存模型在很大程度上决定了性能。</p>
+<h3>VII-E 同时使用缓存模型和预取模型</h3>
+<p>我们评估嵌入向量的访问情况，并与 Domino、Bingo、TransFetch 和 LRU+PF 比较。LRU+PF 即全相联 LRU 与我们的预取模型结合，是只用一个机器学习模型进行内存优化的情况。评估在 GPU 缓冲区仿真器上进行。缓冲区容量设为 DLRM 引用的不同嵌入向量数量的 20%。</p>
+<p>我们将 GPU 缓冲区的访问分成三类：（1）因缓存策略（即 LRU 或缓存模型）产生的缓冲区命中；（2）由预取模型而非缓存策略产生的缓冲区命中；（3）从 CPU 内存按需取数。</p>
+<figure id="fig-14"><figcaption><strong>图 14。</strong>Domino、Bingo、TransFetch、LRU+PF 和 RecMG 的嵌入向量访问分类统计。 <a href="https://arxiv.org/pdf/2511.08568v1#page=11">原图 · PDF 第 11 页</a></figcaption></figure>
+<p>图 14 给出了结果。与 Domino、Bingo、TransFetch 和 LRU+PF 相比，RecMG 在关键路径上的访问未命中次数平均分别降至它们的 1/4.5、1/4.8、1/2.8 和 1/2.7。相较于 Domino、Bingo、TransFetch 与 LRU 中的缓存机制，RecMG 的缓存模型分别将访问命中率平均提高到它们的 2.2 倍、2.8 倍、1.45 倍和 1.45 倍。</p>
+<p>此外，RecMG 的预取模型带来了额外提升。与 LRU+PF 相比，访问命中率达到其 1.9 倍。</p>
+<p>RecMG 的预取模型尤其善于利用资源。Domino 耗费过多的 GPU 缓冲区容量记录元数据，RecMG 则把可用缓冲区空间全部用于存放嵌入向量，使访问命中次数达到 Domino 的 283 倍。由于嵌入向量访问缺乏空间局部性，RecMG 的预取模型还显著优于空间预取器 Bingo，访问命中平均达到后者的 16,000 倍。</p>
+<figure id="fig-15"><figcaption><strong>图 15。</strong>三个数据集上 GPU 缓冲区命中率的几何平均值。缓冲区容量以不同嵌入向量数量的百分比表示。最右侧 GEOMEAN 组给出各缓冲区容量上的几何平均值。在每组缓冲区容量中，带纹理的柱表示缓存策略，实心柱表示预取器。LRU 指 ChampSim 的 32 路 LRU 缓存，CM 表示仅使用缓存模型。 <a href="https://arxiv.org/pdf/2511.08568v1#page=11">原图 · PDF 第 11 页</a></figcaption></figure>
+<p><strong>与先进缓存和预取策略对比。</strong> 我们借助 ChampSim [<a href="#ref-31">31</a>]，进一步将 RecMG 与先进的缓存替换策略（SRRIP、DRRIP [<a href="#ref-38">38</a>]、Mockingjay [<a href="#ref-69">69</a>] 和 Hawkeye [<a href="#ref-36">36</a>]）和预取器（Berti [<a href="#ref-55">55</a>]、BOP [<a href="#ref-52">52</a>] 和 MAB [<a href="#ref-30">30</a>]）比较。为了把这些方法用于 DLRM 推理轨迹，我们将每次访问视为一次读操作。</p>
+<p>我们把嵌入表 ID 映射为程序计数器（PC）或指令指针（IP），把嵌入向量映射为加载指令的目标地址。嵌入向量通常比传统缓存行大，这里将其作为替换决策的不可分割单位。我们使用配置为 32 路组相联缓存的 ChampSim，在多种 GPU 缓冲区容量下比较各个策略的命中率。</p>
+<p>评估基线预取器（Berti、BOP 和 MAB）时，使用 32 路 LRU 或缓存模型作为底层缓存替换策略。图 15 给出了 dataset-0、dataset-1 和 dataset-2 上的性能几何平均值。</p>
+<p>缓冲区容量为 1% 时，LRU、SRRIP 和缓存模型表现相近。Hawkeye 和 Mockingjay 等更复杂的策略表现明显更差。这符合 DLRM 推理中嵌入表访问的短期偏斜特征，访问模式主要由用户的即时行为决定。此时，LRU、SRRIP 和缓存模型等不依赖 PC/IP 的策略更有效。</p>
+<p>此外，在这种小缓冲区下，所有预取器（Berti+LRU、BOP+LRU 和 MAB+LRU）的命中率均低于基本 LRU。这表明，无论使用何种预测机制，嵌入表访问的短期偏斜特征都会削弱预取方法在小缓冲区下的效果。</p>
+<p>随着缓冲区容量从 5% 增至 15%，缓存策略可以更好地利用嵌入表访问中长期且有结构的模式。当兴趣相似的多个用户跨不同嵌入表访问相关特征时，就会出现这样的模式。因此，所有缓存策略的命中率均有改善。具体而言，不同缓冲区容量下的几何平均值显示，SRRIP 比 LRU 高 14%，说明不依赖 PC/IP 的替换策略是有效的。</p>
+<p>在更大的缓冲区容量（10% 和 15%）下，Hawkeye 的表现也有所改善。缓冲区容量为 15% 时，Hawkeye 的命中率比 LRU 高 10%。相比之下，按几何平均值计，缓存模型的命中率比 LRU 和 SRRIP 分别高 29% 和 30%。</p>
+<p>随着缓冲区容量增加，各预取策略比其底层缓存策略带来的收益各不相同。BOP+LRU 在传统预取器中随容量增加的表现最好，缓冲区容量为 15% 时，命中率比 LRU 高 3%。Berti+LRU 和 MAB+LRU 相较于 LRU 的收益则有限。</p>
+<p>这是因为 Berti 的差值预取和 MAB 通过强化学习协调传统预取器，都是针对规则的程序访问模式设计的，对动态、由用户驱动的嵌入访问效果较弱。另一方面，在有足够缓冲区空间时，BOP 更简单的单一全局偏移量设计能更好地捕捉粗粒度空间局部性。总体上，RecMG 在不同 GPU 缓冲区容量下均优于所有基线。</p>
+<p>缓冲区容量为 15% 时，RecMG 在三个数据集上的性能比其他基线高 20% 至 425%。这得益于它的两个机器学习模型，可有效捕捉嵌入表的近期和较远将来的访问需求。</p>
+<p>我们进一步用两项指标量化预取器的有效性：预取准确率和预取总次数。预取准确率指有用的嵌入预取次数在发出的全部预取请求中所占的比例。评估时，Berti 和 MAB 只用 32 路 LRU 作为底层替换策略，BOP 分别搭配 32 路 LRU 和缓存模型评估。表 IV 给出了三个数据集上的预取统计。</p>
+<p>RecMG 结合高效预取（预取准确率为 35%）和选择性发出预取请求（预取 200 万次），达到最高的缓冲区命中率。</p>
+<p>Berti 和 MAB 的表现低于基线 LRU。它们发出 1000 万至 1200 万次预取，预取准确率仅为 5% 至 6%，过于激进且低效的预取造成了严重的缓存污染。</p>
+<div class="table-wrap"><table id="table-IV"><caption><strong>表 IV。</strong>预取器统计。CM 和 PM 分别是缓存模型与预取模型的简称。</caption><thead><tr><th scope="col">策略</th><th scope="col">预取准确率（几何平均）</th><th scope="col">预取总次数（算术平均）</th></tr></thead><tbody><tr><td>Berti + LRU</td><td>6%</td><td>12M</td></tr>
+<tr><td>MAB + LRU</td><td>5%</td><td>10M</td></tr>
+<tr><td>BOP + LRU</td><td>12%</td><td>3M</td></tr>
+<tr><td>BOP + CM</td><td>9%</td><td>3M</td></tr>
+<tr><td>PM + LRU</td><td>30%</td><td>2M</td></tr>
+<tr><td>RecMG</td><td>35%</td><td>2M</td></tr></tbody></table></div>
+<h3>VII-F DLRM 端到端推理加速</h3>
+<p><strong>真实 DLRM 性能评估。</strong> 我们评估不同缓冲区管理方案下的 DLRM 推理时间。DLRM 推理批大小设为 512，单批涉及超过 60 万个嵌入向量。缓冲区可容纳 230 万个嵌入向量，约占推理所涉及的不同嵌入向量的 18%。“LRU”是一个 32 路组相联 LRU 缓存；“CM”是仅使用缓存模型的 RecMG。</p>
+<p>我们把执行时间分为四部分：（1）发送嵌入向量及缓存和预取模型所给缓存优先级的时间，标为“嵌入复制到 GPU”；（2）GPU 计算；（3）GPU 缓冲区管理开销，包括嵌入向量的按需取数；（4）其他，例如 FBGEMM 内部的同步。图 16 给出了结果。</p>
+<figure id="fig-16"><figcaption><strong>图 16。</strong>单个 DLRM 推理批次的耗时分解。CM 是缓存模型的简称。 <a href="https://arxiv.org/pdf/2511.08568v1#page=12">原图 · PDF 第 12 页</a></figcaption></figure>
+<p>总体而言，RecMG 有效减少了推理时间。与 LRU 相比，RecMG 平均减少 31% 的推理时间，最高减少 43%。主要性能收益来自缓冲区管理期间按需取数的减少。相较于 LRU，RecMG 使这部分开销平均减少 29.8%。预取模型面向难以预测的嵌入向量访问，相较于仅用缓存模型，最多可将推理时间再减少 16%。</p>
+<p>RecMG 有效增加了 GPU 缓冲区的访问命中次数，这一点未在图 16 中展示。在全部数据集上按几何平均值计算，RecMG 比 LRU 高 49.9%。去掉预取模型时，RecMG 在各数据集上按几何平均值计算比 LRU 高 41.6%。</p>
+<figure id="fig-17"><figcaption><strong>图 17。</strong>RecMG 在不同 GPU 缓冲区容量下的归一化 DLRM 推理时间。缓冲区容量以其占数据集中不同嵌入向量数量的百分比表示。CM 是缓存模型的简称。 <a href="https://arxiv.org/pdf/2511.08568v1#page=12">原图 · PDF 第 12 页</a></figcaption></figure>
+<p>图 17 展示了 dataset-0 在不同缓冲区容量下的归一化 DLRM 推理时间。所有结果都以 RecMG 在缓冲区容量为 15% 时的执行时间为基准。RecMG 的性能收益由两部分组成。LRU 与仅使用缓存模型（CM）之间的差反映缓存模型的收益，CM 与 RecMG 之间的差反映预取模型的收益。</p>
+<p>缓冲区容量很小，例如 0.1% 时，预取模型贡献了 RecMG 性能收益的 67.5%，缓存模型贡献了 32.5%。这是因为缓冲区空间有限时，预取对减少访存延迟更为重要。随着 GPU 缓冲区容量从 0.1% 增至 15%，缓存模型对 RecMG 性能收益的贡献增至 72.3%。</p>
+<p>这是因为更大的缓冲区允许缓存模型保留更多频繁访问的嵌入向量，减少开销高昂的 CPU 内存访问。缓存改善的影响可以从 GPU 缓冲区管理时间的明显缩短看出。具体而言，缓冲区容量从 0.1% 增至 15% 时，仅用缓存模型的方案与 RecMG 的 GPU 缓冲区管理耗时分别降至原来的 1/2.79 和 1/2.91。</p>
+<figure id="fig-18"><figcaption><strong>图 18。</strong>性能模型刻画 DLRM 推理时间（毫秒）与缓存命中率之间的线性关系。使用 LRU 和 RecMG 缓存策略，在五个不同的数据集（n=5）上对模型进行了验证。 <a href="https://arxiv.org/pdf/2511.08568v1#page=13">原图 · PDF 第 13 页</a></figcaption></figure>
+<div class="table-wrap"><table id="table-V"><caption><strong>表 V。</strong>不同缓存和预取技术的比较。</caption><thead><tr><th scope="col">技术</th><th scope="col">使用场景</th><th scope="col">可扩展性问题</th><th scope="col">基于算法特征的预取器</th><th scope="col">以 PC/IP 为指示</th></tr></thead><tbody><tr><td>RRIP [<a href="#ref-38">38</a>]、BOP [<a href="#ref-52">52</a>]</td><td>通用</td><td>否</td><td>否</td><td>否</td></tr>
+<tr><td>Bingo [<a href="#ref-11">11</a>]、Prodigy [<a href="#ref-76">76</a>]</td><td>通用</td><td>否</td><td>否</td><td>是</td></tr>
+<tr><td>Hawkeye [<a href="#ref-36">36</a>]、Mockingjay [<a href="#ref-69">69</a>]</td><td>通用</td><td>是</td><td>否</td><td>是</td></tr>
+<tr><td>Berti [<a href="#ref-55">55</a>]、Helper Thread [<a href="#ref-16">16</a>]、Domino [<a href="#ref-9">9</a>]</td><td>通用</td><td>是</td><td>否</td><td>是</td></tr>
+<tr><td>AutoScratch [<a href="#ref-29">29</a>]</td><td>深度学习推理</td><td>是</td><td>是</td><td>否</td></tr>
+<tr><td>PrefEdge [<a href="#ref-56">56</a>]</td><td>图计算</td><td>是</td><td>是</td><td>否</td></tr>
+<tr><td>RecMG</td><td>DLRM 推理</td><td>否</td><td>是</td><td>否</td></tr></tbody></table></div>
+<p><strong>基于模型的性能分析。</strong> 为定量理解缓存对 DLRM 推理延迟的影响，我们建立了一个性能模型。具体而言，我们基于 dataset-0 构造多条合成轨迹。每条轨迹包含将 1 万个不同嵌入向量重新排序得到的 1000 万条访问记录。各条轨迹分别设计为达到 0% 至 100% 之间的缓存命中率。</p>
+<p>图 18 中的橙色点表示不同缓存命中率下实测的 DLRM 推理时间，蓝线表示我们的线性性能模型。模型与实测性能之间的平均均方根误差（RMSE）小于 3.75 毫秒，差异仅为 1.7%。</p>
+<p>为进一步验证性能模型的正确性，我们使用 DLRM 默认的 32 路 LRU 缓存策略和 RecMG 进行评估，每个策略使用五个不同的数据集，对应图 18 的绿色和红色标记。LRU 与 RecMG 的验证结果与模型预测的偏差均小于 3.6%，表明性能模型具有稳健性和通用性。</p>
+<figure id="fig-19"><figcaption><strong>图 19。</strong>三个数据集上十种缓存和预取策略的估算 DLRM 推理延迟。虚线显示 DLRM 嵌入默认方案，即 32 路 LRU 缓存的推理时间。CM 表示仅使用缓存模型。 <a href="https://arxiv.org/pdf/2511.08568v1#page=13">原图 · PDF 第 13 页</a></figcaption></figure>
+<p>我们应用性能模型估算不同缓存替换和预取策略下的 DLRM 推理时间。模型使用各策略在相同缓冲区容量（不同嵌入向量数量的 15%）下实测的缓存命中率。</p>
+<p>如图 19 所示，与默认的 GPU 缓冲区管理方案 32 路 LRU（红色虚线）相比，SRRIP、Hawkeye、仅使用缓存模型、BOP+LRU 和 RecMG 在三个数据集上按几何平均值计算，性能分别提高 7%、5.8%、24%、1.4% 和 31%。DRRIP、Mockingjay、搭配 LRU 的 Berti 和搭配 LRU 的 MAB 的表现与 LRU 相当或略差，性能分别降低 8.7%、3.9%、2% 和 6%。</p>
+<p>在这些策略中，BOP 有望用预取为缓存机制提供补充。我们通过将 BOP 与不同的缓存策略组合（BOP+LRU 和 BOP+CM），进一步研究 BOP 的影响。与基线 LRU 相比，三组数据的几何平均值显示，BOP+LRU 和 BOP+CM 分别获得 1.4% 和 7% 的性能提升。</p>
+<p>需要注意的是，我们的性能模型反映的是大多数基线策略在最佳情况下的性能，因为它没有计入额外的决策开销。例如，Mockingjay、Hawkeye、Berti 和 BOP 都需要额外的元数据存储空间和查询时间。鉴于 DLRM 推理场景中分层内存容量有限，这些元数据的存储和查询开销可能显著影响性能。</p>
+<h2 id="related">VIII 相关工作</h2>
+<p><strong>DLRM 的内存优化。</strong> 既有工作提出了多种缓解 DLRM 中嵌入表内存容量问题的技术，包括分级缓存 [<a href="#ref-4">4</a>, <a href="#ref-68">68</a>, <a href="#ref-81">81</a>, <a href="#ref-12">12</a>, <a href="#ref-53">53</a>, <a href="#ref-25">25</a>, <a href="#ref-90">90</a>, <a href="#ref-37">37</a>]、张量列车压缩 [<a href="#ref-93">93</a>]、混合精度嵌入 [<a href="#ref-90">90</a>]、基于编译器的加速 [<a href="#ref-57">57</a>] 以及面向特定领域的近似 [<a href="#ref-42">42</a>]。具体来说，RecShard [<a href="#ref-68">68</a>] 和 cDLRM [<a href="#ref-12">12</a>] 面向 DLRM 训练。</p>
+<p>这些工作分析嵌入表访问轨迹，采集其中的统计特征，以系统地规划嵌入表在不同内存层中的划分和缓存。但 DLRM 推理无法预先获得嵌入表的访问信息。</p>
+<p>RecMG 与以上工作有若干差异。首先，RecMG 面向 DLRM 推理；一些工作则关注 DLRM 训练 [<a href="#ref-68">68</a>, <a href="#ref-12">12</a>, <a href="#ref-53">53</a>, <a href="#ref-25">25</a>, <a href="#ref-93">93</a>, <a href="#ref-90">90</a>, <a href="#ref-28">28</a>, <a href="#ref-79">79</a>, <a href="#ref-43">43</a>]。在推理中，对将要发生的访存进行离线剖析不可行。</p>
+<p>第二，大多数既有工作 [<a href="#ref-81">81</a>, <a href="#ref-53">53</a>, <a href="#ref-25">25</a>, <a href="#ref-37">37</a>] 聚焦重用率高的热点嵌入向量，无法有效处理其他嵌入向量的稀疏访问或长重用距离访问。第三，RecMG 不改变 DLRM 模型，因此不影响模型准确率。</p>
+<p>最后，CPU 上的 DLRM 推理优化 [<a href="#ref-37">37</a>] 针对几十 MB 的小缓存，利用嵌入访问的幂律分布简化预取。RecMG 则面向 GPU 上的 DLRM 推理，面对更快的计算速度，以及重用距离较长时如何及时预取数据的挑战。</p>
+<p>AutoScratch [<a href="#ref-29">29</a>] 面向机器学习推理，使用一种 GPU L2 缓存替换策略，利用权重与激活值交错访问时可预测且不变的访问模式。由于嵌入表的访问模式不固定，AutoScratch 无法用于 DLRM 预取。</p>
+<p><strong>数据预取器。</strong> 基于规则的数据预取器 [<a href="#ref-9">9</a>, <a href="#ref-11">11</a>, <a href="#ref-70">70</a>, <a href="#ref-51">51</a>, <a href="#ref-75">75</a>] 利用时间或空间关系预测访存。然而，基于规则的预取器预测不规则数据访问的效果较差。</p>
+<p>为缓解这种局限，基于机器学习的预取器 [<a href="#ref-32">32</a>, <a href="#ref-74">74</a>, <a href="#ref-95">95</a>, <a href="#ref-45">45</a>, <a href="#ref-69">69</a>, <a href="#ref-44">44</a>, <a href="#ref-73">73</a>, <a href="#ref-66">66</a>] 用机器学习来学习内存访问之间复杂的关系。既有工作探索了多种问题表述，例如把缓存行预取当作分类问题 [<a href="#ref-32">32</a>, <a href="#ref-71">71</a>] 或回归问题 [<a href="#ref-95">95</a>, <a href="#ref-44">44</a>]。</p>
+<p>这些方法在提高预取准确率方面取得了一些成果，但大多没有充分考虑将机器学习模型部署到资源有限的真实系统所面临的实际挑战。</p>
+<p>表 V 从多个角度比较了 RecMG 和一组有代表性的工作。RecMG 利用有限的“算法”知识，即不同用户的嵌入向量访问之间具有隐含相关性。这与既有工作所利用的算法知识不同，例如 PrefEdge [<a href="#ref-56">56</a>] 使用图中节点的连接关系，Prodigy [<a href="#ref-76">76</a>] 使用程序语义。</p>
+<p>DLRM 不提供可用于预取的结构化数据或程序语义。</p>
+<p>许多既有工作 [<a href="#ref-11">11</a>, <a href="#ref-76">76</a>, <a href="#ref-36">36</a>, <a href="#ref-69">69</a>, <a href="#ref-55">55</a>, <a href="#ref-9">9</a>] 依赖 PC 作为未来访存的指示。这在常规程序中有意义，但在 DLRM 中并不适用，因为 DLRM 的嵌入向量访问由用户行为决定，例如用户关注热门新闻。</p>
+<p>将表 ID 当作 PC，虽然可以应用这些既有方法，但这样的“PC”并不表现出访问相同地址或产生可预测地址差值的倾向。</p>
+<p>已有工作 [<a href="#ref-36">36</a>, <a href="#ref-11">11</a>] 将历史访存轨迹存入查找表来指导预取。将这类基于表的方法用于嵌入向量访问时，要在内存消耗和预取效果之间权衡，因此可能缺乏可扩展性。</p>
+<p><strong>分层内存。</strong> 分层内存系统 [<a href="#ref-92">92</a>, <a href="#ref-89">89</a>, <a href="#ref-63">63</a>, <a href="#ref-64">64</a>, <a href="#ref-88">88</a>, <a href="#ref-78">78</a>, <a href="#ref-87">87</a>, <a href="#ref-62">62</a>, <a href="#ref-86">86</a>, <a href="#ref-60">60</a>, <a href="#ref-46">46</a>, <a href="#ref-47">47</a>, <a href="#ref-61">61</a>, <a href="#ref-65">65</a>, <a href="#ref-85">85</a>, <a href="#ref-84">84</a>, <a href="#ref-33">33</a>, <a href="#ref-91">91</a>] 管理多个属性不同的内存组件，属性包括延迟、成本和容量等。RecMG 本质上是一种内存分层方案。它是第一个由机器学习引导、面向 DLRM 的内存分层方案。</p>
+<h2 id="conclusions">IX 结论</h2>
+<p>本文基于对连续嵌入向量访问之间隐含相关性的建模，使用机器学习进行嵌入向量的预取和缓存。RecMG 大幅减少了按需取数。</p>
+<h2 id="ack">致谢</h2>
+<p>本工作得到美国国家科学基金会（2104116、2316202 和 2348350）与 Chameleon Cloud 的部分支持。本项目也得到 Meta 的部分支持。我们感谢匿名评审以及负责跟进修改的评审人对本文提出的反馈。</p>
+<h2 id="refs">参考文献</h2>
+<ol class="refs" lang="en">
+<li id="ref-1">“Bingo,” https://github.com/bakhshalipour/Bingo.</li>
+<li id="ref-2">S. Ainsworth and L. Mukhanov, “Triangel: A high-performance, accurate, timely on-chip temporal prefetcher,” 2024. [Online]. Available: https://arxiv.org/abs/2406.10627</li>
+<li id="ref-3">N. Ardalani, C.-J. Wu, Z. Chen, B. Bhushanam, and A. Aziz, “Understanding Scaling Laws for Recommendation Models,” 2022. [Online]. Available: https://arxiv.org/abs/2208.08489</li>
+<li id="ref-4">E. K. Ardestani, C. Kim, S. J. Lee, L. Pan, V. Rampersad, J. Axboe, B. Agrawal, F. Yu, A. Yu, T. Le, H. Yuen, S. Juluri, A. Nanda, M. Wodekar, D. Mudigere, K. Nair, M. Naumov, C. Peterson, M. Smelyanskiy, and V. Rao, “Supporting Massive DLRM Inference Through Software Defined Memory,” CoRR, vol. abs/2110.11489, 2021.</li>
+<li id="ref-5">B. Athiwaratkun and J. W. Stokes, “Malware classification with lstm and gru language models and a character-level cnn,” in 2017 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2017, pp. 2482–2486.</li>
+<li id="ref-6">G. Ayers, H. Litz, C. Kozyrakis, and P. Ranganathan, “Classifying Memory Access Patterns for Prefetching,” in Proceedings of the Twenty-Fifth International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS), 2020.</li>
+<li id="ref-7">P. Badjatiya, S. Gupta, M. Gupta, and V. Varma, “Deep learning for hate speech detection in tweets,” in Proceedings of the 26th International Conference on World Wide Web Companion, ser. WWW ’17 Companion. Republic and Canton of Geneva, CHE: International World Wide Web Conferences Steering Committee, 2017, p. 759–760. [Online]. Available: https://doi.org/10.1145/3041021.3054223</li>
+<li id="ref-8">M. Bakhshalipour, P. Lotfi-Kamran, and H. Sarbazi-Azad, “Domino Temporal Data Prefetcher,” in IEEE International Symposium on High Performance Computer Architecture (HPCA), 2018.</li>
+<li id="ref-9">M. Bakhshalipour, P. Lotfi-Kamran, and H. Sarbazi-Azad, “Domino Temporal Data Prefetcher,” in 2018 IEEE International Symposium on High Performance Computer Architecture (HPCA). Vienna: IEEE, Feb. 2018, pp. 131–142. [Online]. Available: http://ieeexplore.ieee.org/document/8327004/</li>
+<li id="ref-10">M. Bakhshalipour, M. Shakerinava, P. Lotfi-Kamran, and H. Sarbazi-Azad, “Bingo Spatial Data Prefetcher,” in IEEE International Symposium on High Performance Computer Architecture (HPCA), 2019.</li>
+<li id="ref-11">M. Bakhshalipour, M. Shakerinava, P. Lotfi-Kamran, and H. Sarbazi-Azad, “Bingo Spatial Data Prefetcher,” in 2019 IEEE International Symposium on High Performance Computer Architecture (HPCA). Washington, DC, USA: IEEE, Feb. 2019, pp. 399–411. [Online]. Available: https://ieeexplore.ieee.org/document/8675188/</li>
+<li id="ref-12">K. Balasubramanian, A. Alshabanah, J. D. Choe, and M. Annavaram, “CDLRM: Look Ahead Caching for Scalable Training of Recommendation Models,” in ACM Conference on Recommender Systems, 2021.</li>
+<li id="ref-13">H. Barrow, J. Tenenbaum, R. Boles, and H. Wolf, “Parametric Correspondence and Chamfer Matching: Two New Techniques for Image Matching,” in International Joint Conference on Artificial Intelligence, 1977.</li>
+<li id="ref-14">L. A. Belady, “A study of replacement algorithms for a virtual-storage computer,” IBM Systems Journal, vol. 5, no. 2, pp. 78–101, 1966.</li>
+<li id="ref-15">T. Brown, B. Mann, N. Ryder, M. Subbiah, J. D. Kaplan, P. Dhariwal, A. Neelakantan, P. Shyam, G. Sastry, A. Askell, S. Agarwal, A. Herbert-Voss, G. Krueger, T. Henighan, R. Child, A. Ramesh, D. Ziegler, J. Wu, C. Winter, C. Hesse, M. Chen, E. Sigler, M. Litwin, S. Gray, B. Chess, J. Clark, C. Berner, S. McCandlish, A. Radford, I. Sutskever, and D. Amodei, “Language models are few-shot learners,” in Advances in Neural Information Processing Systems, H. Larochelle, M. Ranzato, R. Hadsell, M. Balcan, and H. Lin, Eds., vol. 33. Curran Associates, Inc., 2020, pp. 1877–1901. [Online]. Available: https://proceedings.neurips.cc/paper_files/paper/2020/file/1457c0d6bfcb4967418bfb8ac142f64a-Paper.pdf</li>
+<li id="ref-16">L. Ceze, K. Strauss, J. Tuck, and J. Torrellas, “Cava: Using checkpoint-assisted value prediction to hide l2 misses,” in Proceedings of the 12th International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS), 2006. [Online]. Available: https://iacoma.cs.uiuc.edu/iacoma-papers/mteac01.pdf</li>
+<li id="ref-17">Q. Chen, X. Zhu, Z.-H. Ling, S. Wei, H. Jiang, and D. Inkpen, “Enhanced LSTM for natural language inference,” in Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), R. Barzilay and M.-Y. Kan, Eds. Vancouver, Canada: Association for Computational Linguistics, Jul. 2017, pp. 1657–1668. [Online]. Available: https://aclanthology.org/P17-1152</li>
+<li id="ref-18">P. Covington, J. Adams, and E. Sargin, “Deep neural networks for youtube recommendations,” in Proceedings of the 10th ACM Conference on Recommender Systems, ser. RecSys ’16. New York, NY, USA: Association for Computing Machinery, 2016, p. 191–198. [Online]. Available: https://doi.org/10.1145/2959100.2959190</li>
+<li id="ref-19">J. Devlin, M. Chang, K. Lee, and K. Toutanova, “BERT: pre-training of deep bidirectional transformers for language understanding,” CoRR, vol. abs/1810.04805, 2018. [Online]. Available: http://arxiv.org/abs/1810.04805</li>
+<li id="ref-20">J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, “BERT: Pre-training of deep bidirectional transformers for language understanding,” in Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), J. Burstein, C. Doran, and T. Solorio, Eds. Minneapolis, Minnesota: Association for Computational Linguistics, Jun. 2019, pp. 4171–4186. [Online]. Available: https://aclanthology.org/N19-1423</li>
+<li id="ref-21">C. Ding and Y. Zhong, “Predicting whole-program locality with reuse distance analysis,” in Proceedings of ACM SIGPLAN Conference on Programming Language Design and Implementation, San Diego, CA, June 2003, pp. 245–257.</li>
+<li id="ref-22">T. D. Doudali, S. Blagodurov, A. Vishnu, S. Gurumurthi, and A. Gavrilovska, “Kleio: A Hybrid Memory Page Scheduler with Machine Intelligence,” in International Symposium on High-Performance Parallel and Distributed Computing, 2019.</li>
+<li id="ref-23">T. D. Doudali and A. Gavrilovska, “Coeus: Clustering (A)like Patterns for Practical Machine Intelligent Hybrid Memory Management,” in IEEE International Symposium on Cluster, Cloud and Internet Computing (CCGrid), 2022.</li>
+<li id="ref-24">A. Eisenman, K. K. Matam, S. Ingram, D. Mudigere, R. Krishnamoorthi, K. Nair, M. Smelyanskiy, and M. Annavaram, “Check-N-Run: a checkpointing system for training deep learning recommendation models,” in 19th USENIX Symposium on Networked Systems Design and Implementation (NSDI 22). Renton, WA: USENIX Association, Apr. 2022, pp. 929–943. [Online]. Available: https://www.usenix.org/conference/nsdi22/presentation/eisenman</li>
+<li id="ref-25">A. Eisenman, M. Naumov, D. Gardner, M. Smelyanskiy, S. Pupyrev, K. M. Hazelwood, A. Cidon, and S. Katti, “Bandana: Using Non-volatile Memory for Storing Deep Learning Models,” in Conference on Machine Learning and Systems, 2018.</li>
+<li id="ref-26">Facebook Research, “Embedding Lookup Synthetic Dataset,” https://github.com/facebookresearch/dlrm_datasets.</li>
+<li id="ref-27">facebook research, “Deep learning recommendation model for personalization and recommendation systems,” 2022. [Online]. Available: https://github.com/facebookresearch/dlrm</li>
+<li id="ref-28">J. Fang, G. Zhang, J. Han, S. Li, Z. Bian, Y. Li, J. Liu, and Y. You, “A frequency-aware software cache for large recommendation system embeddings,” arXiv preprint arXiv:2208.05321, 2022.</li>
+<li id="ref-29">Y. Fu, E. Bolotin, A. Jaleel, G. Dalal, S. Mannor, J. Subag, N. Korem, M. Behar, and D. Nellans, “AutoScratch: ML-Optimized Cache Management for Inference-Oriented GPUs,” Proceedings of Machine Learning and Systems, vol. 5, pp. 495–512, 2023.</li>
+<li id="ref-30">G. Gerogiannis and J. Torrellas, “Micro-Armed Bandit: Lightweight &amp; Reusable Reinforcement Learning for Microarchitecture Decision-Making,” in Proceedings of the 56th Annual IEEE/ACM International Symposium on Microarchitecture, 2023.</li>
+<li id="ref-31">N. Gober, G. Chacon, L. Wang, P. V. Gratz, D. A. Jimenez, E. Teran, S. Pugsley, and J. Kim, “The Championship Simulator: Architectural Simulation for Education and Competition,” 2022. [Online]. Available: https://arxiv.org/abs/2210.14324</li>
+<li id="ref-32">M. Hashemi, K. Swersky, J. A. Smith, G. Ayers, H. Litz, J. Chang, C. Kozyrakis, and P. Ranganathan, “Learning Memory Access Patterns,” in International Conference on Machine Learning, 2018.</li>
+<li id="ref-33">Y. Huang and D. Li, “Performance Modeling for Optimal Data Placement on GPU with Heterogeneous Memory Systems,” in IEEE International Conference on Cluster Computing, 2017.</li>
+<li id="ref-34">A. Jain and C. Lin, “Linearizing irregular memory accesses for improved correlated prefetching,” in IEEE/ACM International Symposium on Microarchitecture (MICRO), 2013.</li>
+<li id="ref-35">A. Jain and C. Lin, “Back to the Future: Leveraging Belady’s Algorithm for Improved Cache Replacement,” in International Symposium on Computer Architecture (ISCA), 2016.</li>
+<li id="ref-36">A. Jain and C. Lin, “Back to the future: Leveraging belady’s algorithm for improved cache replacement,” in 2016 ACM/IEEE 43rd Annual International Symposium on Computer Architecture (ISCA), 2016, pp. 78–89.</li>
+<li id="ref-37">R. Jain, S. Cheng, V. Kalagi, V. Sanghavi, S. Kaul, M. Arunachalam, K. Maeng, A. Jog, A. Sivasubramaniam, M. T. Kandemir, and C. R. Das, “Optimizing cpu performance for recommendation systems at-scale,” in Proceedings of the 50th Annual International Symposium on Computer Architecture, ser. ISCA ’23. New York, NY, USA: Association for Computing Machinery, 2023. [Online]. Available: https://doi.org/10.1145/3579371.3589112</li>
+<li id="ref-38">A. Jaleel, K. B. Theobald, S. C. Steely, and J. Emer, “High performance cache replacement using re-reference interval prediction (rrip),” SIGARCH Comput. Archit. News, vol. 38, no. 3, p. 60–71, jun 2010. [Online]. Available: https://doi.org/10.1145/1816038.1815971</li>
+<li id="ref-39">J. Jumper, R. Evans, A. Pritzel, T. Green, M. Figurnov, O. Ronneberger, K. Tunyasuvunakool, R. Bates, A. Ž’ıdek, A. Potapenko et al., “Highly accurate protein structure prediction with alphafold,” Nature, vol. 596, no. 7873, pp. 583–589, 2021.</li>
+<li id="ref-40">W.-C. Kang, D. Z. Cheng, T. Yao, X. Yi, T. Chen, L. Hong, and E. H. Chi, “Learning to Embed Categorical Features without Embedding Tables for Recommendation,” in Proceedings of the 27th ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD), 2021.</li>
+<li id="ref-41">L. Ke, U. Gupta, B. Y. Cho, D. Brooks, V. Chandra, U. Diril, A. Firoozshahian, K. Hazelwood, B. Jia, H.-H. S. Lee, M. Li, B. Maher, D. Mudigere, M. Naumov, M. Schatz, M. Smelyanskiy, X. Wang, B. Reagen, C.-J. Wu, M. Hempstead, and X. Zhang, “RecNMP: Accelerating Personalized Recommendation with Near-Memory Processing,” in ACM/IEEE International Symposium on Computer Architecture (ISCA), 2020.</li>
+<li id="ref-42">D. H. Kurniawan, R. Wang, K. S. Zulkifli, F. A. Wiranata, J. Bent, Y. Vigfusson, and H. S. Gunawi, “EVStore: Storage and Caching Capabilities for Scaling Embedding Tables in Deep Recommendation Systems,” in International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS), 2023.</li>
+<li id="ref-43">Y. Lee, H. Kim, and M. Rhu, “PreSto: An In-Storage Data Preprocessing System for Training Recommendation Models,” 2024. [Online]. Available: https://arxiv.org/abs/2406.14571</li>
+<li id="ref-44">P. Li, Y. Guo, and Y. Gu, “Predicting reuse interval for optimized web caching: an lstm-based machine learning approach,” in Proceedings of the International Conference on High Performance Computing, Networking, Storage and Analysis, ser. SC ’22. IEEE Press, 2022.</li>
+<li id="ref-45">E. Z. Liu, M. Hashemi, K. Swersky, P. Ranganathan, and J. Ahn, “An imitation learning approach for cache replacement,” 2020.</li>
+<li id="ref-46">J. Liu, D. Li, and J. Li, “Athena: High-Performance Sparse Tensor Contraction Sequence on Heterogeneous Memory,” in International Conference on Supercomputing (ICS), 2021.</li>
+<li id="ref-47">J. Liu, J. Ren, R. Gioiosa, D. Li, and J. Li, “Sparta: High-Performance, Element-Wise Sparse Tensor Contraction on Heterogeneous Memory,” in Principles and Practice of Parallel Programming, 2021.</li>
+<li id="ref-48">Q. Lu and F. Guo, “Personalized information recommendation model based on context contribution and item correlation,” Measurement, vol. 142, pp. 30–39, 2019. [Online]. Available: https://www.sciencedirect.com/science/article/pii/S0263224118311497</li>
+<li id="ref-49">Meta, “Deep Learning Recommendation Model for Personalization and Recommendation Systems,” https://github.com/facebookresearch/dlrm.</li>
+<li id="ref-50">Meta, “Facebook GEneral Matrix Multiplication,” https://github.com/pytorch/FBGEMM.</li>
+<li id="ref-51">P. Michaud, “Best-offset hardware prefetching,” in 2016 IEEE International Symposium on High Performance Computer Architecture (HPCA), 2016, pp. 469–480.</li>
+<li id="ref-52">P. Michaud, “Best-offset hardware prefetching,” in Proceedings of the 2016 International Symposium on High-Performance Computer Architecture (HPCA), Barcelona, Spain, 2016. [Online]. Available: https://hal.archives-ouvertes.fr/hal-01254863</li>
+<li id="ref-53">D. Mudigere, Y. Hao, J. Huang, A. Tulloch, S. Sridharan, X. Liu, M. Ozdal, J. Nie, J. Park, L. Luo, J. A. Yang, L. Gao, D. Ivchenko, A. Basant, Y. Hu, J. Yang, E. K. Ardestani, X. Wang, R. Komuravelli, C. Chu, S. Yilmaz, H. Li, J. Qian, Z. Feng, Y. Ma, J. Yang, E. Wen, H. Li, L. Yang, C. Sun, W. Zhao, D. Melts, K. Dhulipala, K. R. Kishore, T. Graf, A. Eisenman, K. K. Matam, A. Gangidi, G. J. Chen, M. Krishnan, A. Nayak, K. Nair, B. Muthiah, M. khorashadi, P. Bhattacharya, P. Lapukhov, M. Naumov, L. Qiao, M. Smelyanskiy, B. Jia, and V. Rao, “High-performance, Distributed Training of Large-scale DLRM,” arXiv, 2021.</li>
+<li id="ref-54">M. Naumov, D. Mudigere, H. M. Shi, J. Huang, N. Sundaraman, J. Park, X. Wang, U. Gupta, C. Wu, A. G. Azzolini, D. Dzhulgakov, A. Mallevich, I. Cherniavskii, Y. Lu, R. Krishnamoorthi, A. Yu, V. Kondratenko, S. Pereira, X. Chen, W. Chen, V. Rao, B. Jia, L. Xiong, and M. Smelyanskiy, “Deep Learning Recommendation Model for Personalization and Recommendation Systems,” CoRR, vol. abs/1906.00091, 2019. [Online]. Available: http://arxiv.org/abs/1906.00091</li>
+<li id="ref-55">A. Navarro-Torres, B. Panda, J. Alastruey-Benedé, P. Ibáñez, V. Viñals Yúfera, and A. Ros, “Berti: An accurate local-delta data prefetcher,” in Proceedings of the 55th Annual IEEE/ACM International Symposium on Microarchitecture, ser. MICRO ’22. IEEE Press, 2023, p. 975–991. [Online]. Available: https://doi.org/10.1109/MICRO56248.2022.00072</li>
+<li id="ref-56">K. Nilakant, V. Dalibard, A. Roy, and E. Yoneki, “Prefedge: Ssd prefetcher for large-scale graph traversal,” in Proceedings of International Conference on Systems and Storage, ser. SYSTOR 2014. New York, NY, USA: Association for Computing Machinery, 2014, p. 1–12. [Online]. Available: https://doi.org/10.1145/2611354.2611365</li>
+<li id="ref-57">Z. Pan, Z. Zheng, F. Zhang, R. Wu, H. Liang, D. Wang, X. Qiu, J. Bai, W. Lin, and X. Du, “RECom: A Compiler Approach to Accelerating Recommendation Model Inference with Massive Embedding Columns,” in ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS), 2024.</li>
+<li id="ref-58">PyTorch, “TorchRec,” https://github.com/pytorch/torchrec.</li>
+<li id="ref-59">pytorch, “Support uvm for embedding,” 2022. [Online]. Available: https://github.com/pytorch/torchrec/blob/main/examples/sharding/uvm.ipynb</li>
+<li id="ref-60">J. Ren, J. Luo, I. Peng, K. Wu, and D. Li, “Optimizing Large-Scale Plasma Simulations on Persistent Memory-based Heterogeneous Memory with Effective Data Placement Across Memory Hierarchy,” in International Conference on Supercomputing (ICS), 2021.</li>
+<li id="ref-61">J. Ren, J. Luo, K. Wu, M. Zhang, H. Jeon, and D. Li, “Sentinel: Efficient Tensor Migration and Allocation on Heterogeneous Memory Systems for Deep Learning,” in International Symposium on High Performance Computer Architecture (HPCA), 2020.</li>
+<li id="ref-62">J. Ren, S. Rajbhandari, R. Y. Aminabadi, O. Ruwase, S. Yang, M. Zhang, D. Li, and Y. He, “ZeRO-Offload: Democratizing Billion-Scale Model Training,” in USENIX Annual Technical Conference, 2021.</li>
+<li id="ref-63">J. Ren, D. Xu, J. Ryu, K. Shin, D. Kim, and D. Li, “MTM: Rethinking Memory Profiling and Migration for Multi-Tiered Large Memory Systems,” in European Conference on Computer Systems, 2024.</li>
+<li id="ref-64">J. Ren, S. Yang, D. Xu, J. Li, Z. Zhang, C. Navasca, C. Wang, G. H. Xu, and D. Li, “DyNN-Offload: Enabling Large Dynamic Neural Network Training with Learning-based Memory Management,” in International Symposium on High-Performance Computer Architecture (HPCA), 2024.</li>
+<li id="ref-65">J. Ren, M. Zhang, and D. Li, “HM-ANN: Efficient Billion-Point Nearest Neighbor Search on Heterogeneous Memory,” in Conference on Neural Information Processing Systems (NeurIPS), 2020.</li>
+<li id="ref-66">L. V. Rodriguez, F. Yusuf, S. Lyons, E. Paz, R. Rangaswami, J. Liu, M. Zhao, and G. Narasimhan, “Learning cache replacement with CACHEUS,” in 19th USENIX Conference on File and Storage Technologies (FAST 21). USENIX Association, Feb. 2021, pp. 341–354. [Online]. Available: https://www.usenix.org/conference/fast21/presentation/rodriguez</li>
+<li id="ref-67">D. Schuff, M. Kulkarni, and V. Pai, “Accelerating multicore reuse distance analysis with sampling and parallelization,” in Proceedings of International Conference on Parallel Architectures and Compilation Techniques, 2010, pp. 53–64.</li>
+<li id="ref-68">G. Sethi, B. Acun, N. Agarwal, C. Kozyrakis, C. Trippel, and C.-J. Wu, “RecShard: Statistical Feature-Based Memory Optimization for Industry-Scale Neural Recommendation,” in International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS), 2022.</li>
+<li id="ref-69">I. Shah, A. Jain, and C. Lin, “Effective mimicry of belady’s min policy,” in 2022 IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2022, pp. 558–572.</li>
+<li id="ref-70">Z. Shi, X. Huang, A. Jain, and C. Lin, “Applying deep learning to the cache replacement problem,” in Proceedings of the 52nd Annual IEEE/ACM International Symposium on Microarchitecture, ser. MICRO ’52. New York, NY, USA: Association for Computing Machinery, 2019, p. 413–425. [Online]. Available: https://doi.org/10.1145/3352460.3358319</li>
+<li id="ref-71">Z. Shi, A. Jain, K. Swersky, M. Hashemi, P. Ranganathan, and C. Lin, “A Hierarchical Neural Model of Data Prefetching,” in International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS), 2021.</li>
+<li id="ref-72">S. Somogyi, T. F. Wenisch, A. Ailamaki, and B. Falsafi, “Spatio-Temporal Memory Streaming,” in International Symposium on Computer Architecture, 2009.</li>
+<li id="ref-73">Z. Song, D. S. Berger, K. Li, and W. Lloyd, “Learning relaxed belady for content distribution network caching,” in Proceedings of the 17th Usenix Conference on Networked Systems Design and Implementation, ser. NSDI’20. USA: USENIX Association, 2020, p. 529–544.</li>
+<li id="ref-74">A. Srivastava, A. Lazaris, B. Brooks, R. Kannan, and V. K. Prasanna, “Predicting Memory Accesses: The Road to Compact ML-Driven Prefetcher,” in Proceedings of the International Symposium on Memory Systems, 2019.</li>
+<li id="ref-75">N. Talati, K. May, A. Behroozi, Y. Yang, K. Kaszyk, C. Vasiladiotis, T. Verma, L. Li, B. Nguyen, J. Sun, J. M. Morton, A. Ahmadi, T. Austin, M. O’Boyle, S. Mahlke, T. Mudge, and R. Dreslinski, “Prodigy: Improving the memory latency of data-indirect irregular workloads using hardware-software co-design,” in 2021 IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2021, pp. 654–667.</li>
+<li id="ref-76">N. Talati, K. May, A. Behroozi, Y. Yang, K. Kaszyk, C. Vasiladiotis, T. Verma, L. Li, B. Nguyen, J. Sun, J. M. Morton, A. Ahmadi, T. Austin, M. O’Boyle, S. Mahlke, T. Mudge, and R. Dreslinski, “Prodigy: Improving the memory latency of data-indirect irregular workloads using hardware-software co-design,” in 2021 IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2021, pp. 654–667.</li>
+<li id="ref-77">A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, L. u. Kaiser, and I. Polosukhin, “Attention is all you need,” in Advances in Neural Information Processing Systems, I. Guyon, U. V. Luxburg, S. Bengio, H. Wallach, R. Fergus, S. Vishwanathan, and R. Garnett, Eds., vol. 30. Curran Associates, Inc., 2017. [Online]. Available: https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf</li>
+<li id="ref-78">X. S. Wang, J. Liu, J. Wu, S. Yang, J. Ren, B. Shankar, and D. Li, “Performance Characterization of CXL Memory and Its Use Cases,” in International Parallel and Distributed Processing Symposium, 2025.</li>
+<li id="ref-79">Z. Wang, Y. Wang, J. Deng, D. Zheng, A. Li, and Y. Ding, “RAP: Resource-aware Automated GPU Sharing for Multi-GPU Recommendation Model Training and Input Preprocessing,” in ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS), 2024.</li>
+<li id="ref-80">T. Widiyaningtyas, I. Hidayah, and T. B. Adji, “User Profile Correlation-based Similarity (UPCSim) Algorithm in Movie Recommendation System,” Journal of Big Data, vol. 52, 2021.</li>
+<li id="ref-81">M. Wilkening, U. Gupta, S. Hsia, C. Trippel, C.-J. Wu, D. Brooks, and G.-Y. Wei, “RecSSD: Near Data Processing for SSD Based Recommendation Inference,” in International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS), 2021.</li>
+<li id="ref-82">H. Wu, K. Nathella, J. Pusdesris, D. Sunwoo, A. Jain, and C. Lin, “Temporal Prefetching Without the Off-Chip Metadata,” in IEEE/ACM International Symposium on Microarchitecture, 2019.</li>
+<li id="ref-83">H. Wu, K. Nathella, D. Sunwoo, A. Jain, and C. Lin, “Efficient Metadata Management for Irregular Data Prefetching,” in International Symposium on Computer Architecture (ISCA), 2019.</li>
+<li id="ref-84">K. Wu, Y. Huang, and D. Li, “Unimem: Runtime Data Management on Non-Volatile Memory-based Heterogeneous Main Memory,” in International Conference for High Performance Computing, Networking, Storage and Analysis, 2017.</li>
+<li id="ref-85">K. Wu, J. Ren, and D. Li, “Runtime Data Management on Non-volatile Memory-based Heterogeneous Memory for Task-parallel Programs,” in International Conference for High Performance Computing, Networking, Storage, and Analysis, 2018.</li>
+<li id="ref-86">Z. Xie, W. Dong, J. Liu, I. Peng, Y. Ma, and D. Li, “MD-HM: Memoization-based Molecular Dynamics Simulations on Big Memory System,” in International Conference on Supercomputing (ICS), 2021.</li>
+<li id="ref-87">Z. Xie, J. Liu, J. Li, and D. Li, “Merchandiser: Data Placement on Heterogeneous Memory for Task-Parallel HPC Applications with Load-Balance Awareness,” in Proceedings of the Symposium on Principles and Practices of Parallel Programming (PPoPP), 2023.</li>
+<li id="ref-88">D. Xu, Y. Feng, K. Shin, D. Kim, H. Jeon, and D. Li, “Efficient Tensor Offloading for Large Deep-Learning Model Training based on Compute Express Link,” in 36th ACM/IEEE International Conference for High Performance Computing, Performance Measurement, Modeling and Tools, 2024.</li>
+<li id="ref-89">D. Xu, J. Ryu, K. Shin, P. Su, and D. Li, “FlexMem: Adaptive page profiling and migration for tiered memory,” in 2024 USENIX Annual Technical Conference (USENIX ATC 24). Santa Clara, CA: USENIX Association, Jul. 2024, pp. 817–833. [Online]. Available: https://www.usenix.org/conference/atc24/presentation/xu-dong</li>
+<li id="ref-90">J. A. Yang, J. Huang, J. Park, P. T. P. Tang, and A. Tulloch, “Mixed-Precision Embedding Using a Cache,” in Conference on Machine Learning and Systems, 2020.</li>
+<li id="ref-91">S. Yang, K. Wu, Y. Qiao, D. Li, and J. Zhai, “Algorithm-directed crash consistence in non-volatile memory for hpc,” in IEEE Cluster Computing, 2017.</li>
+<li id="ref-92">S. Yang, M. Zhang, and D. Li, “Buffalo: Enabling large-scale gnn training via memory-efficient bucketization,” in Proceedings of the 2025 IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2025.</li>
+<li id="ref-93">C. Yin, B. Acun, X. Liu, and C. Wu, “TT-Rec: Tensor Train Compression for Deep Learning Recommendation Models,” in Conference on Machine Learning and Systems, 2021.</li>
+<li id="ref-94">C. Zeng, L. Luo, Q. Ning, Y. Han, Y. Jiang, D. Tang, Z. Wang, K. Chen, and C. Guo, “FAERY: An FPGA-accelerated embedding-based retrieval system,” in 16th USENIX Symposium on Operating Systems Design and Implementation (OSDI 22). Carlsbad, CA: USENIX Association, Jul. 2022, pp. 841–856. [Online]. Available: https://www.usenix.org/conference/osdi22/presentation/zeng</li>
+<li id="ref-95">P. Zhang, R. Kannan, and V. K. Prasanna, “Phases, modalities, spatial and temporal locality: Domain specific ml prefetcher for accelerating graph analytics,” in Proceedings of the International Conference for High Performance Computing, Networking, Storage and Analysis, ser. SC ’23. New York, NY, USA: Association for Computing Machinery, 2023. [Online]. Available: https://doi.org/10.1145/3581784.3607043</li>
+<li id="ref-96">P. Zhang, A. Srivastava, A. V. Nori, R. Kannan, and V. K. Prasanna, “Fine-grained address segmentation for attention-based variable-degree prefetching,” in Proceedings of the 19th ACM International Conference on Computing Frontiers, ser. CF ’22. New York, NY, USA: Association for Computing Machinery, 2022, p. 103–112. [Online]. Available: https://doi.org/10.1145/3528416.3530236</li>
+<li id="ref-97">W. Zhao, D. Xie, R. Jia, Y. Qian, R. Ding, M. Sun, and P. Li, “Distributed Hierarchical GPU Parameter Server for Massive Scale Deep Learning Ads Systems,” in Proceedings of Machine Learning and Systems, 2020.</li>
+</ol>
+</main></body></html>

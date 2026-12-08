@@ -1,0 +1,12 @@
+{
+  "direct": {
+    "profiled_latency_ms": 280.9671610000066,
+    "gpu_kernel_events": 9244,
+    "sum_gpu_activity_ms": 107.40226000000082
+  },
+  "fixed": {
+    "profiled_latency_ms": 584.0163069999846,
+    "gpu_kernel_events": 17493,
+    "sum_gpu_activity_ms": 246.59470399999876
+  }
+}

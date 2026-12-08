@@ -1,0 +1,61 @@
+[
+  {
+    "file": "03_山东大学_2018_计算机图形学_A卷.doc",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/SDU-toolhub/SDU-OpenCourse/9b8d5cb56374a9c1c217d68e9c82a498521bb6f2/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6/%E8%80%83%E8%AF%95/%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98%E5%9B%9E%E5%BF%86%E7%89%88/2018%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6%E8%AF%95%E5%8D%B7A.doc",
+    "notes": "山大学生库收录；正文页脚为2017—2018第二学期，第二页有旧模板年份，按来源文件名保留2018，勿据此认定官方年份完全一致。",
+    "sha256": "e8282ab2ecbf8003aedf79c445b55ed6845e732d5241585fe59f4b20f0be24ee",
+    "size": 67094
+  },
+  {
+    "file": "04_山东大学_2018-2019第二学期_计算机图形学_A卷含答案.pdf",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/shizhl/sdu-professional-course-study/fc9644851cffbbfa1f098da3af25ef027a4b5a3a/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6/%E5%8E%86%E5%B9%B4%E8%80%83%E9%A2%98/2018-2019%E7%AC%AC2%E5%AD%A6%E6%9C%9F%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6%E8%AF%95%E5%8D%B7%EF%BC%88A%EF%BC%89-%E7%AD%94%E6%A1%88.pdf",
+    "notes": "山大学生库收录的题目及参考解答，扫描填充、裁剪、光照、曲线、投影，与现有课程主线匹配。",
+    "sha256": "3d6cedf403bad1ca043ab26f8887453de19ac301fed4c1c5e6d1683bc8f53663",
+    "size": 309309,
+    "pages": 5
+  },
+  {
+    "file": "05_学校未核实_2012_计算机图形学_试卷含参考答案.pdf",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/SDU-toolhub/SDU-OpenCourse/9b8d5cb56374a9c1c217d68e9c82a498521bb6f2/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6/%E8%80%83%E8%AF%95/%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98%E5%9B%9E%E5%BF%86%E7%89%88/2012%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6%E8%AF%95%E5%8D%B7%E5%8F%8A%E5%8F%82%E8%80%83%E7%AD%94%E6%A1%88.pdf",
+    "notes": "来源山大资料库，但卷面未找到学校抬头，不能据此认定为山大原卷；与变换、扫描填充、裁剪、Bezier匹配，显示设备题可选做。",
+    "sha256": "afb2e5430274393d788f9c6eb0031e6b5e78483ec74d302efa586b80b8c20d96",
+    "size": 372434,
+    "pages": 5
+  },
+  {
+    "file": "06_西南交通大学_2024-2025第一学期_计算机图形学_期中.docx",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/swjtuhub/SWJTU-Courses/main/%E8%AF%95%E5%8D%B7%E4%BD%9C%E4%B8%9A/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6/2024%E5%B9%B4%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6%E6%9C%9F%E4%B8%AD%E8%80%83%E8%AF%95%E8%AF%95%E5%8D%B7.docx",
+    "notes": "2024—2025第一学期期中；中文；适合作为前半程基础练习。",
+    "sha256": "32e59ca0e85dd01ca5de0c491124f551701217a36d595286b8b8588be4724366",
+    "size": 42256
+  },
+  {
+    "file": "07_西南交通大学_2023-2024第一学期_计算机图形学_期末A卷.pdf",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/swjtuhub/SWJTU-Courses/main/%E8%AF%95%E5%8D%B7%E4%BD%9C%E4%B8%9A/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6/2023%E5%B9%B4%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6%E6%9C%9F%E6%9C%9F%E6%9C%AB%E8%AF%95%E8%AF%95%E5%8D%B7-A%E5%8D%B7.pdf",
+    "notes": "2023—2024第一学期期末；中文；转换、光栅化、曲线等与课件匹配。",
+    "sha256": "53de260138a40f1e5e559b4a236e22d4c1c205d14eb16bada74155613f501808",
+    "size": 337205,
+    "pages": 4
+  },
+  {
+    "file": "补充回忆/01_山东大学_2021-01-02_计算机图形学_整理版.docx",
+    "group": "补充回忆",
+    "url": "https://raw.githubusercontent.com/shizhl/sdu-professional-course-study/fc9644851cffbbfa1f098da3af25ef027a4b5a3a/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6/2018%E8%AE%A1%E7%A7%91%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6%E8%AF%95%E9%A2%98%EF%BC%882021.1.2%EF%BC%89.docx",
+    "notes": "学生考后整理，包含题型和部分题干，具体数据不全；仅供重点参考。",
+    "sha256": "6e0504d96007878be6bc8c0d95e08bd9a1dbfde98d853ccd2988781651c94b1b",
+    "size": 20492
+  },
+  {
+    "file": "补充回忆/02_山东大学_2021-2022_计算机图形学_回忆版.md",
+    "group": "补充回忆",
+    "url": "https://raw.githubusercontent.com/faxiangcs/SDUCS123/223fb4573ac0c4ce6a8e2e582b19acfa4367fbea/%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6/2021-2022%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9B%BE%E5%BD%A2%E5%AD%A6%20%E5%A4%A7%E4%B8%89%E4%B8%8A%E5%AD%A6%E6%9C%9F%20%E5%9B%9E%E5%BF%86%E7%89%88.md",
+    "notes": "学生回忆，存在缺失选项或题干，不能当成完整闭卷模拟卷。",
+    "sha256": "4240685c8fee947037dcc41e56e507680082b389b1d6a4c8974957e2c5c4a26a",
+    "size": 2016
+  }
+]

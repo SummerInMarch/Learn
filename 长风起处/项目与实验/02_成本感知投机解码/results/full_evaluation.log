@@ -1,0 +1,86 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:02<13:48,  2.46s/it]Loading weights:  54%|█████▍    | 183/338 [00:02<00:01, 96.84it/s]Loading weights:  74%|███████▎  | 249/338 [00:03<00:00, 93.18it/s]Loading weights:  86%|████████▌ | 289/338 [00:03<00:00, 87.45it/s]Loading weights:  93%|█████████▎| 316/338 [00:04<00:00, 74.31it/s]Loading weights:  99%|█████████▉| 335/338 [00:04<00:00, 77.67it/s]Loading weights: 100%|██████████| 338/338 [00:04<00:00, 71.36it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<07:38,  1.59s/it]Loading weights:  96%|█████████▌| 279/290 [00:01<00:00, 227.10it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 169.47it/s]
+loaded dual models; warmup
+correctness tune_text_short passed
+correctness tune_code_short passed
+correctness tune_text_long passed
+correctness tune_code_long passed
+tuning margin=0.0 normalized_latency=1.0699
+tuning margin=0.05 normalized_latency=0.9593
+tuning margin=0.1 normalized_latency=0.9770
+frozen margin=0.05; starting held-out test
+test test_text_short_16 repeat=1/3 all 8 methods passed
+test test_text_short_16 repeat=2/3 all 8 methods passed
+test test_text_short_16 repeat=3/3 all 8 methods passed
+test test_text_short_64 repeat=1/3 all 8 methods passed
+test test_text_short_64 repeat=2/3 all 8 methods passed
+test test_text_short_64 repeat=3/3 all 8 methods passed
+test test_code_short_16 repeat=1/3 all 8 methods passed
+test test_code_short_16 repeat=2/3 all 8 methods passed
+test test_code_short_16 repeat=3/3 all 8 methods passed
+test test_code_short_64 repeat=1/3 all 8 methods passed
+test test_code_short_64 repeat=2/3 all 8 methods passed
+test test_code_short_64 repeat=3/3 all 8 methods passed
+test test_text_long_16 repeat=1/3 all 8 methods passed
+test test_text_long_16 repeat=2/3 all 8 methods passed
+test test_text_long_16 repeat=3/3 all 8 methods passed
+test test_text_long_64 repeat=1/3 all 8 methods passed
+test test_text_long_64 repeat=2/3 all 8 methods passed
+test test_text_long_64 repeat=3/3 all 8 methods passed
+test test_code_long_16 repeat=1/3 all 8 methods passed
+test test_code_long_16 repeat=2/3 all 8 methods passed
+test test_code_long_16 repeat=3/3 all 8 methods passed
+test test_code_long_64 repeat=1/3 all 8 methods passed
+test test_code_long_64 repeat=2/3 all 8 methods passed
+test test_code_long_64 repeat=3/3 all 8 methods passed
+{
+  "confidence": {
+    "geomean_speedup": 0.7023898894165029,
+    "wins": 0,
+    "cases": 8,
+    "sum_case_median_ms": 11324.729470000022
+  },
+  "cost": {
+    "geomean_speedup": 0.8818291696384084,
+    "wins": 0,
+    "cases": 8,
+    "sum_case_median_ms": 8850.910972000009
+  },
+  "cost_no_stop": {
+    "geomean_speedup": 0.8380345925524736,
+    "wins": 0,
+    "cases": 8,
+    "sum_case_median_ms": 9445.408147000024
+  },
+  "direct": {
+    "geomean_speedup": 1.0,
+    "wins": 0,
+    "cases": 8,
+    "sum_case_median_ms": 7883.606507999957
+  },
+  "fixed1": {
+    "geomean_speedup": 0.7993832245608875,
+    "wins": 0,
+    "cases": 8,
+    "sum_case_median_ms": 9727.716351999987
+  },
+  "fixed2": {
+    "geomean_speedup": 0.7588546260766548,
+    "wins": 0,
+    "cases": 8,
+    "sum_case_median_ms": 10313.010671999977
+  },
+  "fixed4": {
+    "geomean_speedup": 0.6815650643645947,
+    "wins": 0,
+    "cases": 8,
+    "sum_case_median_ms": 11811.072816999997
+  },
+  "heuristic": {
+    "geomean_speedup": 0.6871073190220232,
+    "wins": 0,
+    "cases": 8,
+    "sum_case_median_ms": 11572.716374999998
+  }
+}
+saved /mnt/d/MyProject/Learn/长风起处/项目与实验/02_成本感知投机解码/results/full_evaluation.json

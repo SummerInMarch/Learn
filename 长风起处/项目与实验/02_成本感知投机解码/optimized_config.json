@@ -1,0 +1,8 @@
+{
+  "policy": {
+    "margin": 0.0,
+    "prior": 0.75,
+    "min_remaining": 24
+  },
+  "source": "tuning only; frozen before old/fresh tests"
+}

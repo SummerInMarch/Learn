@@ -1,0 +1,27 @@
+{
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "executable": "/home/dev/venvs/llm-engine/bin/python",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "hostname": "Summer",
+  "in_venv": true,
+  "wsl_kernel": true,
+  "wsl_gpu_device": true,
+  "nvidia_smi": "/usr/lib/wsl/lib/nvidia-smi",
+  "transformers": "5.25.0",
+  "gpu_query": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 591.86",
+  "gpu_query_returncode": 0,
+  "torch": "2.14.1+cu126",
+  "torch_cuda": "12.6",
+  "cuda_available": true,
+  "cuda_devices": [
+    {
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "vram_bytes": 8585216000,
+      "compute_capability": [
+        8,
+        9
+      ]
+    }
+  ],
+  "cuda_smoke_test": "passed"
+}

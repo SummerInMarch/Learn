@@ -1,0 +1,65 @@
+[
+  {
+    "file": "01_都灵理工大学_2026-09-01_大数据分布式架构_英文.pdf",
+    "group": "主卷",
+    "url": "https://dbdmg.polito.it/dbdmg_web/wp-content/uploads/2026/09/DBD_Exam_2026_09_01_v6.pdf",
+    "notes": "官方公开原卷；匹配Hadoop/MapReduce、HDFS读写与数据流、键值设计。Spark/Streaming部分超出当前已提供课件，选做；不能替代HBase与空间数据章节复习。",
+    "sha256": "1bf28fab131e2deabb5d965a5a0339e53d7790e6446c98a2f33664d3664d2d7c",
+    "size": 320669,
+    "pages": 9
+  },
+  {
+    "file": "02_都灵理工大学_2026-07-13_大数据分布式架构_英文.pdf",
+    "group": "主卷",
+    "url": "https://dbdmg.polito.it/dbdmg_web/wp-content/uploads/2026/07/DBD_Exam_2026_07_13.pdf",
+    "notes": "官方公开原卷；匹配Hadoop/MapReduce、HDFS读写与数据流、键值设计。Spark/Streaming部分超出当前已提供课件，选做；不能替代HBase与空间数据章节复习。",
+    "sha256": "2d7bf7333b3450a72846ab0ab597149fccb9ceb82b7b11b02ee9f170a8df1a91",
+    "size": 325684,
+    "pages": 11
+  },
+  {
+    "file": "03_都灵理工大学_2025-07-11_大数据分布式架构_英文.pdf",
+    "group": "主卷",
+    "url": "https://dbdmg.polito.it/dbdmg_web/wp-content/uploads/2025/07/DBD_Exam_2025_07_11_v2.pdf",
+    "notes": "官方公开原卷；匹配Hadoop/MapReduce、HDFS读写与数据流、键值设计。Spark/Streaming部分超出当前已提供课件，选做；不能替代HBase与空间数据章节复习。",
+    "sha256": "9b35d2208ecdb58d54351571e17184a09b919b686cb1488834f5d6260076dc4c",
+    "size": 470628,
+    "pages": 14
+  },
+  {
+    "file": "04_都灵理工大学_2024-09-12_大数据处理与分析_英文.pdf",
+    "group": "主卷",
+    "url": "https://dbdmg.polito.it/dbdmg_web/wp-content/uploads/2024/11/BigData_Exam_20240912_v2.pdf",
+    "notes": "官方公开原卷；匹配Hadoop/MapReduce、HDFS读写与数据流、键值设计。Spark/Streaming部分超出当前已提供课件，选做；不能替代HBase与空间数据章节复习。",
+    "sha256": "e6632fe80c4db9897ae3b36989cf61ac9238cf34d415d897e647489ad5b3762a",
+    "size": 633347,
+    "pages": 12
+  },
+  {
+    "file": "05_都灵理工大学_2024-07-19_大数据分布式架构_英文.pdf",
+    "group": "主卷",
+    "url": "https://dbdmg.polito.it/dbdmg_web/wp-content/uploads/2024/07/DBD_Exam_2024_07_19.pdf",
+    "notes": "官方公开原卷；匹配Hadoop/MapReduce、HDFS读写与数据流、键值设计。Spark/Streaming部分超出当前已提供课件，选做；不能替代HBase与空间数据章节复习。",
+    "sha256": "51a6bfb2eddb6116302ed2ce4c1582d3dad8d2b2c830aee07fe288bf74589be7",
+    "size": 444465,
+    "pages": 8
+  },
+  {
+    "file": "06_都灵理工大学_2024-09-06_大数据分布式架构_英文.pdf",
+    "group": "主卷",
+    "url": "https://dbdmg.polito.it/dbdmg_web/wp-content/uploads/2024/09/DBD_Exam_2024_09_06.pdf",
+    "notes": "官方公开原卷；匹配Hadoop/MapReduce、HDFS读写与数据流、键值设计。Spark/Streaming部分超出当前已提供课件，选做；不能替代HBase与空间数据章节复习。",
+    "sha256": "32f85f18889e0b215fc87afa23ad6c7b7d580f775ccc2efb4a706d777860cb62",
+    "size": 461172,
+    "pages": 12
+  },
+  {
+    "file": "补充回忆/山东大学_年份未注明_大数据管理与分析_回忆版_网页存档.pdf",
+    "group": "补充回忆",
+    "url": "https://modelers.csdn.net/699eb15a7bbde9200b998aff.html",
+    "notes": "公开回忆；部分题干、图示和数据缺失，仅供重点参考，不计整套。",
+    "sha256": "d52f757f17ac838f4aed934f7d18e4c4b8c6aadc0ba1203379d11d524bd45b11",
+    "size": 29241,
+    "pages": 1
+  }
+]

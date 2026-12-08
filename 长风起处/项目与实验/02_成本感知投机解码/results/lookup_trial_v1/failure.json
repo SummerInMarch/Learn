@@ -1,0 +1,5 @@
+{
+  "case": "free_explain",
+  "method": "lookup",
+  "error": "FP16 block verification changed greedy IDs; first trial rejected, not a successful delivery."
+}

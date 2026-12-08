@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<06:05,  1.27s/it]Loading weights:  92%|█████████▏| 267/290 [00:01<00:00, 269.93it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 205.19it/s]
+单请求 / 框架 / 无缓存对照通过
+burst 0 serial 36.3 token/s
+burst 0 static 55.6 token/s
+burst 0 continuous 76.02 token/s
+burst 1 serial 36.6 token/s
+burst 1 static 60.23 token/s
+burst 1 continuous 71.35 token/s
+burst 2 serial 42.02 token/s
+burst 2 static 59.45 token/s
+burst 2 continuous 80.59 token/s
+staggered 0 serial 41.4 token/s
+staggered 0 static 46.05 token/s
+staggered 0 continuous 65.68 token/s
+staggered 1 serial 38.19 token/s
+staggered 1 static 46.78 token/s
+staggered 1 continuous 74.15 token/s
+staggered 2 serial 38.99 token/s
+staggered 2 static 42.62 token/s
+staggered 2 continuous 71.96 token/s
+全部检查通过，结果保存到 results/full_evaluation.json

@@ -1,0 +1,4 @@
+# PyTorch 按实际驱动与平台单独安装；本文件不替换 CPU/CUDA 构建。
+transformers==5.25.0
+# Instruct 模型的对话模板依赖 Jinja2。
+jinja2==3.1.6

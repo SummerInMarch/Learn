@@ -1,0 +1,4 @@
+# Install the matching CUDA PyTorch wheel separately; see environment notes.
+transformers==5.25.0
+ninja==1.13.0
+triton==3.8.0; platform_system == "Linux"

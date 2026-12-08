@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "measurements": 288,
+  "method_case_pairs": 96,
+  "source_files_matched": 14,
+  "token_ids_consistent": true,
+  "cache_invariants": true,
+  "timestamps_consistent": true,
+  "frozen_config_consistent": true,
+  "eos_checks": 16,
+  "tuning_runs": 32,
+  "cpu_tests": 17,
+  "powershell_demo_check": true,
+  "postprocessing_sources": {
+    "demo_optimized.py": "092b3d296e059ca70fa008e973b8523e7c5bf5f0e5d496d021688a953a073cad",
+    "report_optimized.py": "952f90f23cf5573535a88c33b70eac612ea37180de96ef0d6873a0633105a921",
+    "run_speculative.ps1": "f407333471ff2ba8ad7a9c69de2de8a797eb096d2d032526ed784f574a6d2ac9",
+    "optimized_config.json": "d1aac8fda01454b0719546ecb6f21e3949e18fcebce06f30b5379c8783e23c2b"
+  }
+}

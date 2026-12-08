@@ -1,0 +1,14 @@
+{
+  "pages": 48,
+  "questions": 80,
+  "body_pages": 40,
+  "two_questions_per_body_page": true,
+  "outline_entries": 93,
+  "links": 109,
+  "text_bounds_checked": true,
+  "replacement_characters": 0,
+  "outline_targets_checked": true,
+  "visual_review": "passed: technology stack overview and Q73/Q74/Q79/Q80 rendered and inspected",
+  "original_72_questions_unchanged": true,
+  "pdf_sha256": "3157169a66e21b8b26f01db21a93d879daf22c33435fdd34b3944dcc68acdf03"
+}

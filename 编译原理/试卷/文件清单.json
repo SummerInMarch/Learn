@@ -1,0 +1,81 @@
+[
+  {
+    "file": "01_山东大学_2017-2018第一学期_编译原理与技术_B卷.doc",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/SDU-toolhub/SDU-OpenCourse/9b8d5cb56374a9c1c217d68e9c82a498521bb6f2/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98/2017-2018%20B%E8%AF%95%E5%8D%B7.doc",
+    "notes": "原题；覆盖编译流程、活动记录、NFA/DFA、LL(1)、语法制导翻译、DAG与目标代码。",
+    "sha256": "44001bf76afa0909b20e3ffeeffbe3d94d24ca7c27074222878cebc00b777f2f",
+    "size": 39936
+  },
+  {
+    "file": "02_山东大学_2004-2005第一学期_编译原理与技术_B卷题目及答案.pdf",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/SDU-toolhub/SDU-OpenCourse/9b8d5cb56374a9c1c217d68e9c82a498521bb6f2/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98/2004-2005%20B%E8%AF%95%E5%8D%B7%E5%8F%8A%E7%AD%94%E6%A1%88.pdf",
+    "notes": "较早旧卷；题目嵌在答案及评分细则中，含词法、LALR、语法制导翻译等，按含答案卷使用。",
+    "sha256": "b2d5cea075b874064a6198bcf1bdacc780742ed6cdeb3c0602bfbed0937f415c",
+    "size": 272511,
+    "pages": 3
+  },
+  {
+    "file": "05_山东大学_年份待核_编译原理_回忆版.txt",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/faxiangcs/SDUCS123/223fb4573ac0c4ce6a8e2e582b19acfa4367fbea/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86%E5%9B%9E%E5%BF%86%E7%89%88.txt",
+    "notes": "校方公开原卷，英文命题；期中侧重词法、语法与语义分析，期末侧重指令选择、寄存器分配及优化，部分系统实现题超出当前课件，可选做。",
+    "sha256": "bfa884b6816e8fd892fd2219b0191fb6eee7d6fb66fdfe5f68207e802cd6ee3e",
+    "size": 620
+  },
+  {
+    "file": "06_上海交通大学_2024-2025第一学期_编译原理与技术_期中.pdf",
+    "group": "主卷",
+    "url": "https://ipads.sjtu.edu.cn/courses/compilers/prior/exams/2024/compilers2024-mid-exam.pdf",
+    "notes": "校方公开原卷，英文命题；期中侧重词法、语法与语义分析，期末侧重指令选择、寄存器分配及优化，部分系统实现题超出当前课件，可选做。",
+    "sha256": "f6cd299a548f76082ba9da05ab0a80fd227b6440745afca644ca0204da9fa636",
+    "size": 441664,
+    "pages": 15
+  },
+  {
+    "file": "07_上海交通大学_2023-2024第一学期_编译原理与技术_期末.pdf",
+    "group": "主卷",
+    "url": "https://ipads.sjtu.edu.cn/courses/compilers/prior/exams/2023/compiler-final-2023-exam.pdf",
+    "notes": "校方公开原卷，英文命题；期中侧重词法、语法与语义分析，期末侧重指令选择、寄存器分配及优化，部分系统实现题超出当前课件，可选做。",
+    "sha256": "b2c58c652a797a76115a126b197c692e94345cf54c7cab94bbcd09676e0b2c82",
+    "size": 480845,
+    "pages": 18
+  },
+  {
+    "file": "08_斯坦福大学_2024春_编译原理_CS143_期末含解答_英文.pdf",
+    "group": "主卷",
+    "url": "https://web.stanford.edu/class/cs143/finals/final-2024sol.pdf",
+    "notes": "官方公开含解答卷；编译后端、运行时、优化及代码生成，适合作为拓展。",
+    "sha256": "2158f69bf2ba4789da9111b5a3a8ab4716ed016035825e795c8923d49f4aca47",
+    "size": 274898,
+    "pages": 12
+  },
+  {
+    "file": "补充回忆/02_山东大学_2016-2017_回忆版_编译原理.pdf",
+    "group": "补充回忆",
+    "url": "https://raw.githubusercontent.com/SDU-toolhub/SDU-OpenCourse/9b8d5cb56374a9c1c217d68e9c82a498521bb6f2/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98/2016-2017%E5%AD%A6%E5%B9%B4%20%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86%E8%AF%95%E9%A2%98%E5%9B%9E%E5%BF%86%E7%89%88.pdf",
+    "notes": "考后题型回忆，具体文法或数据缺失；补充重点，不计整套。",
+    "sha256": "26671329d015a85c9ab7755ef219c891fd74449c9411913a5b9421fb9eb739e6",
+    "size": 23571,
+    "pages": 1
+  },
+  {
+    "file": "补充回忆/03_山东大学_2015-2016_回忆版_编译原理.pdf",
+    "group": "补充回忆",
+    "url": "https://raw.githubusercontent.com/SDU-toolhub/SDU-OpenCourse/9b8d5cb56374a9c1c217d68e9c82a498521bb6f2/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98/2015-2016%E5%AD%A6%E5%B9%B4%20%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86%E8%AF%95%E9%A2%98%E5%9B%9E%E5%BF%86%E7%89%88.pdf",
+    "notes": "非官方回忆，部分具体题干缺失；补充重点，不计整套。",
+    "sha256": "db03dfbd28dec716ca64647a96f6842a16e9842a65d662dea3091ab1723fdb2e",
+    "size": 105546,
+    "pages": 2
+  },
+  {
+    "file": "配套附件/山东大学_2017-2018_B卷_手写解答.pdf",
+    "group": "配套附件",
+    "url": "https://raw.githubusercontent.com/SDU-toolhub/SDU-OpenCourse/9b8d5cb56374a9c1c217d68e9c82a498521bb6f2/%E7%BC%96%E8%AF%91%E5%8E%9F%E7%90%86/%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98/2017-2018%20B%E5%8D%B7%282%29.pdf",
+    "notes": "这是2017—2018 B卷的手写解答，不是另一套卷子。",
+    "sha256": "ca5a1ea09e358e4c83479135d2d86f8800e5cad4177025d545ac005c39cb8771",
+    "size": 2681667,
+    "pages": 5
+  }
+]

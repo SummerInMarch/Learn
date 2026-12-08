@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DLRM 与 RecMG｜两篇论文中文概括版</title>
+<style>
+:root{color-scheme:light;--ink:#1c2c32;--muted:#4f626b;--teal:#126458;--line:#d8e2df;--paper:#fbfaf6;--soft:#e8f3ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main{width:min(860px,calc(100% - 36px));margin:0 auto;padding:52px 0 60px}
+header{padding-bottom:22px;border-bottom:2px solid var(--teal)}
+h1,h2,h3{line-height:1.4;margin:0}
+h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em}
+h2{font-size:1.7rem;margin-top:48px}
+h3{font-size:1.2rem;margin-top:30px}
+p,li{max-width:77ch}
+p{margin:10px 0 14px}
+ol,ul{padding-left:1.45em}
+li+li{margin-top:6px}
+nav{display:flex;flex-wrap:wrap;gap:8px 18px;padding-top:13px}
+a{color:var(--teal);text-underline-offset:.2em}
+.meta,figcaption,.source{color:var(--muted);font-size:.89rem}
+.note{background:var(--soft);border-left:4px solid var(--teal);padding:12px 17px;margin:19px 0}
+.note p{margin:0}
+figure{margin:20px 0;padding:17px;background:white;border:1px solid var(--line);border-radius:12px}
+svg{width:100%;height:auto;display:block;max-width:660px;margin:auto}
+svg text{font:600 18px "Microsoft YaHei","PingFang SC",sans-serif;fill:#1c2c32}
+figcaption{margin-top:10px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:12px 0}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.eq{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 13px;margin:10px 0;text-align:center;font:1.2rem/1.7 "Cambria Math",Cambria,serif;overflow-x:auto}
+code{font-family:Consolas,monospace;color:#165d54}
+details{margin:15px 0}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+.print{font:inherit;color:var(--teal);border:1px solid var(--teal);border-radius:6px;background:transparent;cursor:pointer;padding:0 8px}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:17px}
+@media print{body{background:white;font-size:11pt}main{width:auto;padding:0}nav,.print{display:none}figure,table,.eq{break-inside:avoid}h2,h3{break-after:avoid}a{color:inherit}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="meta">推荐系统 · 计算机体系结构</p>
+<h1>DLRM 与 RecMG<br>两篇论文中文概括版</h1>
+<p>沿着一条商品点击预测走两遍。第一遍跟踪 ID 怎样变成点击概率，第二遍跟踪同一个 ID 对应的向量怎样从内存送到 GPU。</p>
+<p class="meta">正文为分章节中文解读。公式沿用论文中的计算方法或明确标为教学简写，插图为中文重绘。</p>
+<nav aria-label="目录"><a href="#dlrm">第一篇 · DLRM</a><a href="#recmg">第二篇 · RecMG</a><a href="#review">读完自测</a><a href="#sources">论文原文</a><a href="DLRM-zh-full.html">DLRM 全文译文</a><a href="RecMG-zh-full.html">RecMG 全文译文</a><button class="print" type="button" onclick="window.print()">打印 / 保存 PDF</button></nav>
+</header>
+
+<section id="dlrm">
+<h2>第一篇　DLRM 如何生成点击概率</h2>
+<p class="meta">Naumov 等 · arXiv，2019 · <a href="https://arxiv.org/html/1906.00091v1">带目录的英文原文</a> · <a href="https://arxiv.org/html/1906.00091v1/net.png">模型结构原图（Fig. 1）</a></p>
+<p>假设平台要预测「用户 42 会不会点击商品 105」。它知道用户和商品的 ID，也知道商品价格、近期点击次数等数值。DLRM 把这两类特征变成相同长度的向量，算出它们之间的交互，再生成一个点击概率。</p>
+
+<figure>
+<svg viewBox="0 0 620 385" role="img" aria-labelledby="dlrm-title">
+<title id="dlrm-title">DLRM 推理数据流。类别特征查表，数值特征经过底部 MLP，随后做点积并输出点击概率。</title>
+<defs><marker id="arrow-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#44746a"/></marker></defs>
+<g fill="none" stroke="#44746a" stroke-width="2" marker-end="url(#arrow-a)">
+<path d="M158 56V85"/><path d="M462 56V85"/><path d="M158 136V155H250V178"/><path d="M462 136V155H370V178"/><path d="M310 231V258"/><path d="M520 136V284H471"/><path d="M310 313V336"/>
+</g>
+<g stroke="#b8d2ca" fill="#e8f3ef">
+<rect x="29" y="8" width="258" height="48" rx="8"/><rect x="333" y="8" width="258" height="48" rx="8"/>
+<rect x="29" y="88" width="258" height="48" rx="8"/><rect x="333" y="88" width="258" height="48" rx="8"/>
+<rect x="147" y="181" width="326" height="50" rx="8"/><rect x="152" y="261" width="316" height="52" rx="8"/><rect x="168" y="339" width="284" height="42" rx="8"/>
+</g>
+<g text-anchor="middle"><text x="158" y="39">类别特征：用户 ID、商品 ID</text><text x="462" y="39">数值特征：价格、点击次数</text><text x="158" y="119">查 Embedding 表</text><text x="462" y="119">底部 MLP → 稠密向量</text><text x="310" y="212">不同向量两两点积</text><text x="310" y="294">拼接点积和稠密向量 → 顶部 MLP</text><text x="310" y="366">Sigmoid → 点击概率</text></g>
+</svg>
+<figcaption>图 1　按 DLRM 原论文 Fig. 1 和 §2.2 重绘。右侧箭头表示底部 MLP 输出还会直接参与最后的拼接。</figcaption>
+</figure>
+
+<h3>1. 类别特征怎样查表（§2.1.1）</h3>
+<p>商品 ID 105 只是一个索引。模型在商品 Embedding 表里取出第 105 行，例如 <code>[0.3, 0.1]</code>。用户 ID 42 则在用户表里查。两张表可以都有第 42 行，但含义取决于是哪张表。行里的浮点数是训练学出来的，下面的数值仅供手算。</p>
+<div class="eq">e<sub>j</sub> = E<sub>j</sub>[id<sub>j</sub>]</div>
+<p><i>E</i><sub>j</sub> 是第 <i>j</i> 类特征的表，<i>e</i><sub>j</sub> 是取出的一行。如果同一个特征包含多个 ID，例如用户浏览过的多个商品，可以先查出多行，再按维相加，合并为一条向量。这叫<strong>池化</strong>（pooling）。</p>
+<div class="eq">[0.3, 0.1] + [0.2, −0.1] = [0.5, 0]</div>
+
+<h3>2. 手算一遍交互（§2.2）</h3>
+<p>数值特征一起送进底部 MLP。MLP 可以先理解为几层全连接层和激活函数。它把价格、点击次数等输入变成向量 <i>h</i>，长度与查出的向量一致。然后对不同向量两两做点积，每对得到一个标量。</p>
+<div class="eq">h = MLP<sub>底</sub>(x)，　s<sub>ij</sub> = v<sub>i</sub> · v<sub>j</sub> = ∑<sub>k</sub> v<sub>ik</sub>v<sub>jk</sub>，　i &lt; j</div>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">向量</th><th scope="col">教学示例</th><th scope="col">与其他向量的点积</th></tr></thead>
+<tbody><tr><td>用户向量 u</td><td>[0.2, 0.5]</td><td>u · p = 0.11</td></tr>
+<tr><td>商品向量 p</td><td>[0.3, 0.1]</td><td>p · h = 0.11</td></tr>
+<tr><td>数值特征向量 h</td><td>[0.4, −0.1]</td><td>u · h = 0.03</td></tr></tbody>
+</table></div>
+<p>顶部 MLP 拿到的输入可以按示例顺序写成 <code>[0.4, −0.1, 0.11, 0.11, 0.03]</code>。前两个数来自 <i>h</i>，后三个是交互结果。顶部 MLP 输出一个实数 <i>z</i>，Sigmoid 把它转换到 0 和 1 之间。例如 <i>z</i> = 1，预测概率约为 0.73。</p>
+<div class="eq">z = MLP<sub>顶</sub>(拼接(h, 各个 s<sub>ij</sub>))，　p̂ = σ(z) = 1 / (1 + e<sup>−z</sup>)</div>
+
+<h3>3. 模型大在哪里（§3）</h3>
+<p>假设一张商品表有 1,000 万行，每行 64 个 FP32 数，每个数 4 字节。单表就要 <strong>10,000,000 × 64 × 4 = 2.56 GB</strong>。一次请求通常只读少数行，整张表仍然需要存放。原论文训练方案把大表分到不同设备上（模型并行），把较小的 MLP 复制到不同设备上、让它们处理不同样本（数据并行）。</p>
+
+<h3>4. 实验读什么（§4–5）</h3>
+<p>作者用 Criteo 广告点击数据评估模型。在 Fig. 5 中，横轴是训练迭代次数，纵轴是准确率，实线是训练集、虚线是验证集。实验中 DLRM 比所比较的 Deep &amp; Cross Network 略高。Fig. 6 则看算子耗时，把注意力放在 Embedding 查表和全连接层上。前者的内存开销正好引出第二篇。</p>
+<p class="source"><a href="https://arxiv.org/pdf/1906.00091#page=2">原论文 Fig. 1</a> · <a href="https://arxiv.org/pdf/1906.00091#page=8">原论文 Fig. 5–6</a></p>
+</section>
+
+<section id="recmg">
+<h2>第二篇　RecMG 如何减少 GPU 等数据的时间</h2>
+<p class="meta">Ren 等 · HPCA 2025 · DOI 10.1109/HPCA61900.2025.00121</p>
+<p>现在商品 ID 105 还是要取同一行。假设 GPU 显存只装得下部分向量，完整的表放在 CPU 内存，GPU 里放常用或即将用到的行。这就是论文中的<strong>分层内存</strong>。请求到了才发现 105 不在 GPU，系统就得临时从 CPU 把数据搬过来，这叫<strong>按需取回</strong>（on-demand fetch）。</p>
+
+<figure>
+<svg viewBox="0 0 620 257" role="img" aria-labelledby="tier-title">
+<title id="tier-title">分层内存。CPU 内存存放完整表，GPU 显存缓存部分行，并从缓存向 DLRM 提供向量。</title>
+<defs><marker id="arrow-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#44746a"/></marker></defs>
+<g fill="#e8f3ef" stroke="#b8d2ca"><rect x="15" y="17" width="212" height="144" rx="9"/><rect x="393" y="17" width="212" height="144" rx="9"/><rect x="393" y="200" width="212" height="45" rx="9"/></g>
+<g fill="none" stroke="#44746a" stroke-width="2" marker-end="url(#arrow-b)"><path d="M230 92H389"/><path d="M499 163V197"/></g>
+<g text-anchor="middle"><text x="121" y="48">CPU 内存</text><text x="121" y="85">完整 Embedding 表</text><text x="121" y="126">… 42、105、337、…</text><text x="499" y="48">GPU 显存</text><text x="499" y="85">部分向量的缓存</text><text x="499" y="126">例如 42、337</text><text x="310" y="75">按需取回</text><text x="310" y="121">或提前预取</text><text x="499" y="230">DLRM 使用向量</text></g>
+</svg>
+<figcaption>图 2　按 RecMG 原论文 Fig. 1–2 重绘。数字是教学示例中的行号。GPU 缓存已有 42、337，105 目前只在 CPU 内存。</figcaption>
+</figure>
+
+<h3>1. 为什么单靠 LRU 还有改进空间（§II–III）</h3>
+<p>LRU 的规则是优先淘汰最久没用过的项。考虑单张表的查找顺序 <code>42 → 105 → 337 → 42</code>。若缓存只装两行，且开始为空，那么第三次访问会挤掉最久没用的 42，最后一次又得把 42 搬回来。如果提前知道最后要用 42，就会更想保留它。论文用已知未来访问轨迹的理论最优策略衡量 LRU 的改进空间。</p>
+<p>另外，一条请求可能在一张表里取很多行，取几行就是这次的<strong>池化因子</strong>（pooling factor）。访问数量不固定，也可能存在「隔了很多次查表才用到同一行」的情况。频繁访问的行值得长期保留，偶尔用到又能预测到的行适合提前搬。</p>
+
+<h3>2. 两个模型分别负责什么（§IV–V）</h3>
+<figure>
+<svg viewBox="0 0 620 247" role="img" aria-labelledby="recmg-title">
+<title id="recmg-title">RecMG 两条决策路径。历史访问序列同时进入缓存模型和预取模型，分别决定保留优先级和提前加载的行。</title>
+<defs><marker id="arrow-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#44746a"/></marker></defs>
+<g fill="none" stroke="#44746a" stroke-width="2" marker-end="url(#arrow-c)"><path d="M310 54V69H145V92"/><path d="M310 54V69H475V92"/><path d="M145 144V176"/><path d="M475 144V176"/></g>
+<g fill="#e8f3ef" stroke="#b8d2ca"><rect x="165" y="8" width="290" height="46" rx="8"/><rect x="18" y="95" width="254" height="49" rx="8"/><rect x="348" y="95" width="254" height="49" rx="8"/><rect x="18" y="179" width="254" height="58" rx="8"/><rect x="348" y="179" width="254" height="58" rx="8"/></g>
+<g text-anchor="middle"><text x="310" y="38">近期 Embedding 行访问序列</text><text x="145" y="127">缓存模型</text><text x="475" y="127">预取模型</text><text x="145" y="215">给近期访问行标保留优先级</text><text x="475" y="215">提前把预测行搬进 GPU</text></g>
+</svg>
+<figcaption>图 3　按 RecMG 原论文 Fig. 4–5 重绘。两个模型都参考历史访问序列。</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">问题</th><th scope="col">缓存模型</th><th scope="col">预取模型</th></tr></thead>
+<tbody>
+<tr><td>输出什么</td><td>给输入序列里的每一项一个高/低优先级</td><td>预测未来可能访问的一组行索引</td></tr>
+<tr><td>输出怎么用</td><td>缓存空间不足时指导淘汰</td><td>在未来请求之前尝试把数据搬进来</td></tr>
+<tr><td>训练目标来自哪里</td><td>用 optgen 根据已记录的未来访问生成缓存标签</td><td>重点学习缓存策略预计会漏掉的访问</td></tr>
+</tbody>
+</table></div>
+<p>两者都用带注意力的序列到序列 LSTM。理解成「读一小段近期查表记录，再输出决策」即可。它们与 DLRM 的分工不同，DLRM 负责预测点击，RecMG 负责让原来的向量尽早到位。</p>
+
+<h3>3. 为什么预取的损失函数要这样设计（§V-B，式 4–5）</h3>
+<p>预取模型也许只猜 5 个索引，但这些向量在接下来更长的一段访问里用上，也可能有价值。论文把预测记成 <i>PO</i>，把用于比较的较长窗口记成 <i>W</i>。训练时不按第 1 个对第 1 个的顺序逐项比较，而是让每个元素找对方集合里的最近值。</p>
+<div class="eq">d<sub>CM</sub>(A, B) = ∑<sub>x∈A</sub> min<sub>y∈B</sub> |x − y|</div>
+<div class="eq">dist(PO, W) = α · d<sub>CM</sub>(PO, W) / |PO| + (1 − α) · d<sub>CM</sub>(W, PO) / |W|</div>
+<p>第一项让预测值靠近真实窗口。第二项反过来要求窗口里的真实值也能找到接近的预测值，减少多个预测挤到同一个值附近的倾向。取 <i>PO</i> = {10, 11}、<i>W</i> = {10, 80, 90}，第一项里的距离和只有 1，反向距离和却是 0 + 69 + 79 = 148。这个小算例说明为什么两个方向都要看。实际缓存查找仍需要命中对应行。</p>
+
+<h3>4. 上线时怎么安排 CPU 和 GPU（§VI）</h3>
+<p>离线时，系统从记录下来的查表轨迹里训练两个模型。在线时，GPU 继续处理当前批次的推荐请求，CPU 尽量同时准备后续批次所需的缓存与预取决策。算法集成在 TorchRec 的软件管理缓存中。预取猜错会消耗传输带宽和显存，猜对但送晚了也可能来不及，因此预测成本、时机和命中率一起决定实际收益。</p>
+
+<h3>5. 怎样读实验结果（§VII，Fig. 13、16–17）</h3>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">图</th><th scope="col">优先看哪里</th></tr></thead>
+<tbody><tr><td>Fig. 13</td><td>看不同 GPU 缓存容量下的命中率。重点比较完整 RecMG 和去掉预取的版本，观察缓存很小时两者是否仍然拉得开。</td></tr>
+<tr><td>Fig. 16</td><td>每个数据集比较 LRU、CM（仅用缓存模型）和完整 RecMG。柱高是每批推理耗时，颜色拆出搬运、计算、缓存管理和其他开销。</td></tr>
+<tr><td>Fig. 17</td><td>观察改变缓存容量对推理耗时的影响。读纵轴前先看归一化所采用的基准。</td></tr></tbody>
+</table></div>
+<div class="note"><p><strong>报告结果</strong>　Fig. 16 的实验中，相比 LRU，完整 RecMG 的端到端推理耗时平均低 <strong>31%</strong>、最高低 <strong>43%</strong>。与仅使用缓存模型相比，加入预取后耗时最高再降 <strong>16%</strong>。这些数字对应论文的具体平台和工作负载。</p></div>
+<p>读实验时，把<strong>命中率</strong>和<strong>端到端耗时</strong>都看一眼。前者问有多少查表请求直接用了 GPU 缓存，后者还要计入计算、传输和缓存管理开销。看 Fig. 16 时，可以先比 LRU 和 CM 的总柱高，再比 CM 和 RecMG，分别理解学习式缓存和额外预取的作用。</p>
+<p class="source"><a href="https://www.pasalabs.org/papers/2025/HPCA25_DLRM.pdf">原会议论文 PDF，按 Fig. 13、16、17 对照</a></p>
+</section>
+
+<section id="review">
+<h2>读完自测</h2>
+<details><summary>1. 商品 ID 105 查表后得到什么？</summary><p>得到商品 Embedding 表里索引 105 对应的一条向量。表里的数值通过训练得到。</p></details>
+<details><summary>2. GPU 缓存缺了 105，RecMG 能怎样帮忙？</summary><p>如果 105 最近已被加载，缓存模型可以提高它的保留优先级。如果它预计将被访问，预取模型可以提前从 CPU 内存搬运它。两种决策分别处理保留和加载。</p></details>
+<details><summary>3. 第一次看到 Fig. 16，先比较哪三组？</summary><p>同一个数据集内先看 LRU、仅缓存模型 CM、完整 RecMG。总柱高表示一次批次推理的耗时，再用分段看差异来自哪些环节。</p></details>
+</section>
+
+<footer id="sources">
+<h2>论文原文</h2>
+<ol>
+<li>Naumov 等，面向个性化与推荐系统的深度学习推荐模型（2019）。<a href="https://arxiv.org/abs/1906.00091">arXiv 条目</a> · <a href="https://arxiv.org/pdf/1906.00091">原文 PDF</a></li>
+<li>Ren 等，用机器学习引导分层内存上的 DLRM 推理优化（HPCA 2025）。<a href="https://doi.org/10.1109/HPCA61900.2025.00121">会议 DOI</a> · <a href="https://www.pasalabs.org/papers/2025/HPCA25_DLRM.pdf">会议 PDF</a> · <a href="https://arxiv.org/abs/2511.08568">arXiv 版本</a></li>
+</ol>
+</footer>
+</main>
+</body>
+</html>

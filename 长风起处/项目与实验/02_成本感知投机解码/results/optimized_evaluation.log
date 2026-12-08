@@ -1,0 +1,190 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:02<14:43,  2.62s/it]Loading weights:  51%|█████     | 171/338 [00:02<00:01, 85.69it/s]Loading weights:  70%|██████▉   | 235/338 [00:03<00:01, 86.48it/s]Loading weights:  81%|████████  | 274/338 [00:03<00:00, 88.31it/s]Loading weights:  89%|████████▉ | 302/338 [00:04<00:00, 85.74it/s]Loading weights:  96%|█████████▌| 323/338 [00:04<00:00, 77.43it/s]Loading weights: 100%|██████████| 338/338 [00:04<00:00, 70.18it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<07:51,  1.63s/it]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 170.21it/s]
+graphs and synthetic calibration ready
+EOS correctness tune_text_short passed
+EOS correctness tune_code_short passed
+EOS correctness tune_text_long passed
+EOS correctness tune_code_long passed
+policy frozen {'margin': 0.0, 'prior': 0.75, 'min_remaining': 24}; held-out evaluation starts
+test_text_short_16 repeat=1/3 all six methods passed
+test_text_short_16 repeat=2/3 all six methods passed
+test_text_short_16 repeat=3/3 all six methods passed
+test_text_short_64 repeat=1/3 all six methods passed
+test_text_short_64 repeat=2/3 all six methods passed
+test_text_short_64 repeat=3/3 all six methods passed
+test_code_short_16 repeat=1/3 all six methods passed
+test_code_short_16 repeat=2/3 all six methods passed
+test_code_short_16 repeat=3/3 all six methods passed
+test_code_short_64 repeat=1/3 all six methods passed
+test_code_short_64 repeat=2/3 all six methods passed
+test_code_short_64 repeat=3/3 all six methods passed
+test_text_long_16 repeat=1/3 all six methods passed
+test_text_long_16 repeat=2/3 all six methods passed
+test_text_long_16 repeat=3/3 all six methods passed
+test_text_long_64 repeat=1/3 all six methods passed
+test_text_long_64 repeat=2/3 all six methods passed
+test_text_long_64 repeat=3/3 all six methods passed
+test_code_long_16 repeat=1/3 all six methods passed
+test_code_long_16 repeat=2/3 all six methods passed
+test_code_long_16 repeat=3/3 all six methods passed
+test_code_long_64 repeat=1/3 all six methods passed
+test_code_long_64 repeat=2/3 all six methods passed
+test_code_long_64 repeat=3/3 all six methods passed
+fresh_text_short_32 repeat=1/3 all six methods passed
+fresh_text_short_32 repeat=2/3 all six methods passed
+fresh_text_short_32 repeat=3/3 all six methods passed
+fresh_text_short_96 repeat=1/3 all six methods passed
+fresh_text_short_96 repeat=2/3 all six methods passed
+fresh_text_short_96 repeat=3/3 all six methods passed
+fresh_code_short_32 repeat=1/3 all six methods passed
+fresh_code_short_32 repeat=2/3 all six methods passed
+fresh_code_short_32 repeat=3/3 all six methods passed
+fresh_code_short_96 repeat=1/3 all six methods passed
+fresh_code_short_96 repeat=2/3 all six methods passed
+fresh_code_short_96 repeat=3/3 all six methods passed
+fresh_text_long_32 repeat=1/3 all six methods passed
+fresh_text_long_32 repeat=2/3 all six methods passed
+fresh_text_long_32 repeat=3/3 all six methods passed
+fresh_text_long_96 repeat=1/3 all six methods passed
+fresh_text_long_96 repeat=2/3 all six methods passed
+fresh_text_long_96 repeat=3/3 all six methods passed
+fresh_code_long_32 repeat=1/3 all six methods passed
+fresh_code_long_32 repeat=2/3 all six methods passed
+fresh_code_long_32 repeat=3/3 all six methods passed
+fresh_code_long_96 repeat=1/3 all six methods passed
+fresh_code_long_96 repeat=2/3 all six methods passed
+fresh_code_long_96 repeat=3/3 all six methods passed
+{
+  "old": {
+    "eager_direct": {
+      "geomean_vs_eager": 1.0,
+      "geomean_vs_graph": 0.6459057629127057,
+      "wins_vs_graph": 0,
+      "cases": 8,
+      "sum_case_median_ms": 8015.125348000012
+    },
+    "graph_cost": {
+      "geomean_vs_eager": 1.7343220576208627,
+      "geomean_vs_graph": 1.120208611763937,
+      "wins_vs_graph": 5,
+      "cases": 8,
+      "sum_case_median_ms": 4383.181320999995
+    },
+    "graph_direct": {
+      "geomean_vs_eager": 1.5482134661417322,
+      "geomean_vs_graph": 1.0,
+      "wins_vs_graph": 0,
+      "cases": 8,
+      "sum_case_median_ms": 5222.906804999965
+    },
+    "graph_fixed4": {
+      "geomean_vs_eager": 1.7050826387069535,
+      "geomean_vs_graph": 1.1013227025832242,
+      "wins_vs_graph": 4,
+      "cases": 8,
+      "sum_case_median_ms": 4691.707838999974
+    },
+    "graph_no_stop": {
+      "geomean_vs_eager": 1.7039468705937992,
+      "geomean_vs_graph": 1.1005891034136053,
+      "wins_vs_graph": 4,
+      "cases": 8,
+      "sum_case_median_ms": 4489.6462809999775
+    },
+    "static_direct": {
+      "geomean_vs_eager": 0.9496653131572921,
+      "geomean_vs_graph": 0.6133942986065943,
+      "wins_vs_graph": 0,
+      "cases": 8,
+      "sum_case_median_ms": 8578.194391999972
+    }
+  },
+  "fresh": {
+    "eager_direct": {
+      "geomean_vs_eager": 1.0,
+      "geomean_vs_graph": 0.6496066210815937,
+      "wins_vs_graph": 0,
+      "cases": 8,
+      "sum_case_median_ms": 12958.836435000023
+    },
+    "graph_cost": {
+      "geomean_vs_eager": 1.9339967444528101,
+      "geomean_vs_graph": 1.2563370903467923,
+      "wins_vs_graph": 6,
+      "cases": 8,
+      "sum_case_median_ms": 6746.158358999964
+    },
+    "graph_direct": {
+      "geomean_vs_eager": 1.539393176650512,
+      "geomean_vs_graph": 1.0,
+      "wins_vs_graph": 0,
+      "cases": 8,
+      "sum_case_median_ms": 8331.999297999999
+    },
+    "graph_fixed4": {
+      "geomean_vs_eager": 1.8480789164787805,
+      "geomean_vs_graph": 1.2005243004259134,
+      "wins_vs_graph": 5,
+      "cases": 8,
+      "sum_case_median_ms": 7162.88821900008
+    },
+    "graph_no_stop": {
+      "geomean_vs_eager": 1.9615592907986106,
+      "geomean_vs_graph": 1.2742419029468928,
+      "wins_vs_graph": 7,
+      "cases": 8,
+      "sum_case_median_ms": 6636.487047000002
+    },
+    "static_direct": {
+      "geomean_vs_eager": 0.9255894404185688,
+      "geomean_vs_graph": 0.6012690288991096,
+      "wins_vs_graph": 0,
+      "cases": 8,
+      "sum_case_median_ms": 13883.109109000003
+    }
+  },
+  "all": {
+    "eager_direct": {
+      "geomean_vs_eager": 1.0,
+      "geomean_vs_graph": 0.6477535489542698,
+      "wins_vs_graph": 0,
+      "cases": 16,
+      "sum_case_median_ms": 20973.961783000035
+    },
+    "graph_cost": {
+      "geomean_vs_eager": 1.8314402019371112,
+      "geomean_vs_graph": 1.1863218905022885,
+      "wins_vs_graph": 11,
+      "cases": 16,
+      "sum_case_median_ms": 11129.33967999996
+    },
+    "graph_direct": {
+      "geomean_vs_eager": 1.5437970222075896,
+      "geomean_vs_graph": 1.0,
+      "wins_vs_graph": 0,
+      "cases": 16,
+      "sum_case_median_ms": 13554.906102999965
+    },
+    "graph_fixed4": {
+      "geomean_vs_eager": 1.775141480403274,
+      "geomean_vs_graph": 1.1498541938271571,
+      "wins_vs_graph": 9,
+      "cases": 16,
+      "sum_case_median_ms": 11854.596058000056
+    },
+    "graph_no_stop": {
+      "geomean_vs_eager": 1.8282212161115747,
+      "geomean_vs_graph": 1.1842367810097636,
+      "wins_vs_graph": 11,
+      "cases": 16,
+      "sum_case_median_ms": 11126.13332799998
+    },
+    "static_direct": {
+      "geomean_vs_eager": 0.9375500977495458,
+      "geomean_vs_graph": 0.6073014031396909,
+      "wins_vs_graph": 0,
+      "cases": 16,
+      "sum_case_median_ms": 22461.303500999977
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "linear": {
+    "datasets": {
+      "1": {
+        "c_metrics": [
+          {
+            "C": 0.01,
+            "train_error": 0.0,
+            "test_error": 0.0
+          },
+          {
+            "C": 0.1,
+            "train_error": 0.0,
+            "test_error": 0.0
+          },
+          {
+            "C": 1.0,
+            "train_error": 0.0,
+            "test_error": 0.0
+          },
+          {
+            "C": 10.0,
+            "train_error": 0.0,
+            "test_error": 0.0
+          },
+          {
+            "C": 100.0,
+            "train_error": 0.0,
+            "test_error": 0.0
+          }
+        ],
+        "best_test_C": 0.01
+      },
+      "2": {
+        "c_metrics": [
+          {
+            "C": 0.01,
+            "train_error": 0.0,
+            "test_error": 0.0
+          },
+          {
+            "C": 0.1,
+            "train_error": 0.0,
+            "test_error": 0.0
+          },
+          {
+            "C": 1.0,
+            "train_error": 0.0,
+            "test_error": 0.0
+          },
+          {
+            "C": 10.0,
+            "train_error": 0.0,
+            "test_error": 0.0
+          },
+          {
+            "C": 100.0,
+            "train_error": 0.0,
+            "test_error": 0.0
+          }
+        ],
+        "best_test_C": 0.01
+      }
+    }
+  },
+  "digits": {
+    "samples": {
+      "train": 12665,
+      "test": 2115
+    },
+    "hard_margin_C": 1000000.0,
+    "hard_margin_train_error": 0.0,
+    "hard_margin_test_error": 0.0009456264775413711,
+    "hard_margin_misclassified_index": 0,
+    "c_metrics": [
+      {
+        "C": 0.01,
+        "train_error": 0.0007106198183971576,
+        "test_error": 0.00047281323877068556
+      },
+      {
+        "C": 0.1,
+        "train_error": 0.00015791551519936834,
+        "test_error": 0.0009456264775413711
+      },
+      {
+        "C": 1.0,
+        "train_error": 0.0,
+        "test_error": 0.0009456264775413711
+      },
+      {
+        "C": 10.0,
+        "train_error": 0.0,
+        "test_error": 0.0009456264775413711
+      },
+      {
+        "C": 100.0,
+        "train_error": 0.0,
+        "test_error": 0.0009456264775413711
+      },
+      {
+        "C": 1000.0,
+        "train_error": 0.0,
+        "test_error": 0.0009456264775413711
+      }
+    ],
+    "best_train_C": 1.0,
+    "best_test_C": 0.01
+  },
+  "rbf": {
+    "gamma_metrics": [
+      {
+        "gamma": 1.0,
+        "train_error": 0.08056872037914692,
+        "support_vectors": 94
+      },
+      {
+        "gamma": 10.0,
+        "train_error": 0.06635071090047394,
+        "support_vectors": 73
+      },
+      {
+        "gamma": 100.0,
+        "train_error": 0.05687203791469194,
+        "support_vectors": 126
+      },
+      {
+        "gamma": 1000.0,
+        "train_error": 0.0,
+        "support_vectors": 208
+      }
+    ]
+  }
+}

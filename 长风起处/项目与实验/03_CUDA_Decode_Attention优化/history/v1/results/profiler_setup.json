@@ -1,0 +1,27 @@
+[
+  {
+    "component": "cuda_sanitizer_api",
+    "relative_path": "cuda_sanitizer_api/linux-x86_64/cuda_sanitizer_api-linux-x86_64-12.6.77-archive.tar.xz",
+    "sha256": "6839933c940fe023c133f0e2b41a5d02d4068359a1487ec8bcb82ea9a7237d57",
+    "md5": "d93bcc3e55e23e7c90adb583ca3f854b",
+    "size": "9756336"
+  },
+  {
+    "Package": "nsight-compute-2024.3.2",
+    "Version": "2024.3.2.3-1",
+    "Architecture": "amd64",
+    "Priority": "optional",
+    "Section": "multiverse/devel",
+    "Source": "nsight-compute",
+    "Maintainer": "cudatools <cudatools@nvidia.com>",
+    "Installed-Size": "1193465",
+    "Provides": "nsight-compute",
+    "Filename": "./nsight-compute-2024.3.2_2024.3.2.3-1_amd64.deb",
+    "Size": "425139806",
+    "MD5sum": "04b55275d088e2c79baf5fc0a9600076",
+    "SHA1": "bb92fa7ad00e37899169a053ab693e989c67d3ad",
+    "SHA256": "55be38ea4f345a7a81486232e315f2a81c206d9b8d36371b5cd38ce27ee97c16",
+    "SHA512": "7587fe7a51bfa73494a368d04925ba33f59fd60778eed6f3842791c22ad6da42a64f843a9a84c8d732b7f55e89c49699fa1188e49288ca1b195110aebfdb9c7e",
+    "Description": "NVIDIA Nsight Compute"
+  }
+]

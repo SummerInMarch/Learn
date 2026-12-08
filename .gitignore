@@ -1,0 +1,15 @@
+# Large model weights (exceed GitHub 100MB limit)
+*.safetensors
+*.gguf
+长风起处/项目与实验/01_单卡LLM推理引擎/models/
+长风起处/项目与实验/02_成本感知投机解码/models/
+
+# Original 166MB PPTX (split into 10-渲染专题_part1.pptx and 10-渲染专题_part2.pptx)
+计算机图形学/学习资料/10-渲染专题.pptx
+
+# Python / OS / Office temporary files
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+~$*

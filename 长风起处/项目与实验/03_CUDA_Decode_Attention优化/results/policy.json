@@ -1,0 +1,76 @@
+{
+  "selected": {
+    "threshold": 256,
+    "chunk": 128,
+    "geomean_regret": 1.093219774331649
+  },
+  "candidates": [
+    {
+      "threshold": 256,
+      "chunk": 128,
+      "geomean_regret": 1.093219774331649
+    },
+    {
+      "threshold": 256,
+      "chunk": 256,
+      "geomean_regret": 1.1500606539990608
+    },
+    {
+      "threshold": 256,
+      "chunk": 512,
+      "geomean_regret": 1.3758084168687095
+    },
+    {
+      "threshold": 256,
+      "chunk": 1024,
+      "geomean_regret": 1.652976176218636
+    },
+    {
+      "threshold": 512,
+      "chunk": 128,
+      "geomean_regret": 1.093219774331649
+    },
+    {
+      "threshold": 512,
+      "chunk": 256,
+      "geomean_regret": 1.1500606539990608
+    },
+    {
+      "threshold": 512,
+      "chunk": 512,
+      "geomean_regret": 1.3758084168687095
+    },
+    {
+      "threshold": 512,
+      "chunk": 1024,
+      "geomean_regret": 1.652976176218636
+    },
+    {
+      "threshold": 1024,
+      "chunk": 128,
+      "geomean_regret": 1.4728746486763664
+    },
+    {
+      "threshold": 1024,
+      "chunk": 256,
+      "geomean_regret": 1.4575929020121288
+    },
+    {
+      "threshold": 1024,
+      "chunk": 512,
+      "geomean_regret": 1.5120668045333867
+    },
+    {
+      "threshold": 1024,
+      "chunk": 1024,
+      "geomean_regret": 1.6407597437478227
+    }
+  ],
+  "training_lengths": [
+    192,
+    768,
+    3072
+  ],
+  "selection_metric": "minimum geometric mean graph latency / best custom candidate",
+  "frozen_before_test": true
+}

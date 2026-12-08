@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:02<15:08,  2.69s/it]Loading weights:  51%|█████     | 171/338 [00:02<00:02, 83.36it/s]Loading weights:  69%|██████▉   | 233/338 [00:03<00:01, 82.27it/s]Loading weights:  80%|████████  | 271/338 [00:04<00:00, 82.77it/s]Loading weights:  88%|████████▊ | 297/338 [00:04<00:00, 81.81it/s]Loading weights:  94%|█████████▍| 317/338 [00:04<00:00, 78.78it/s]Loading weights:  99%|█████████▊| 333/338 [00:04<00:00, 81.84it/s]Loading weights: 100%|██████████| 338/338 [00:04<00:00, 69.39it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<05:45,  1.19s/it]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 230.71it/s]
+USDT:2026-12-03 23:52:53 397:397 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-03 23:52:53 397:397 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-03 23:52:56 397:397 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-03 23:52:57 397:397 SyncActivityProfilerHandler.cpp:46] profiler_stop
+{
+  "direct": {
+    "profiled_latency_ms": 280.9671610000066,
+    "gpu_kernel_events": 9244,
+    "sum_gpu_activity_ms": 107.40226000000082
+  },
+  "fixed": {
+    "profiled_latency_ms": 584.0163069999846,
+    "gpu_kernel_events": 17493,
+    "sum_gpu_activity_ms": 246.59470399999876
+  }
+}

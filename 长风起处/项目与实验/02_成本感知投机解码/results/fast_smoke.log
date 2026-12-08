@@ -1,0 +1,23 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:02<13:07,  2.34s/it]Loading weights:  51%|█████     | 171/338 [00:02<00:01, 96.09it/s]Loading weights:  72%|███████▏  | 243/338 [00:03<00:00, 97.92it/s]Loading weights:  85%|████████▍ | 287/338 [00:03<00:00, 97.17it/s]Loading weights:  94%|█████████▍| 317/338 [00:04<00:00, 89.74it/s]Loading weights: 100%|██████████| 338/338 [00:04<00:00, 79.86it/s]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<06:21,  1.32s/it]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 210.43it/s]
+graphs ready in 1.61s
+tune_text_short direct 1 519.29
+tune_text_short fixed 1 521.17
+tune_text_short fixed 2 563.15
+tune_text_short fixed 4 638.28
+tune_text_short cost 4 501.15
+tune_code_short direct 1 549.72
+tune_code_short fixed 1 475.64
+tune_code_short fixed 2 424.57
+tune_code_short fixed 4 374.83
+tune_code_short cost 4 531.23
+tune_text_long direct 1 516.9
+tune_text_long fixed 1 497.24
+tune_text_long fixed 2 481.9
+tune_text_long fixed 4 568.58
+tune_text_long cost 4 563.08
+tune_code_long direct 1 524.37
+tune_code_long fixed 1 479.01
+tune_code_long fixed 2 457.01
+tune_code_long fixed 4 457.36
+tune_code_long cost 4 582.62

@@ -1,0 +1,106 @@
+{
+  "records": [
+    {
+      "name": "sanitizer_memcheck",
+      "command": [
+        "/home/dev/cuda-12.6/compute-sanitizer/compute-sanitizer",
+        "--tool",
+        "memcheck",
+        "--error-exitcode",
+        "99",
+        "/home/dev/venvs/llm-engine/bin/python",
+        "profile_attention.py",
+        "--target",
+        "sanitize"
+      ],
+      "returncode": 99,
+      "log": "sanitizer_memcheck.log"
+    },
+    {
+      "name": "sanitizer_racecheck",
+      "command": [
+        "/home/dev/cuda-12.6/compute-sanitizer/compute-sanitizer",
+        "--tool",
+        "racecheck",
+        "--error-exitcode",
+        "99",
+        "/home/dev/venvs/llm-engine/bin/python",
+        "profile_attention.py",
+        "--target",
+        "sanitize"
+      ],
+      "returncode": 99,
+      "log": "sanitizer_racecheck.log"
+    },
+    {
+      "name": "sanitizer_synccheck",
+      "command": [
+        "/home/dev/cuda-12.6/compute-sanitizer/compute-sanitizer",
+        "--tool",
+        "synccheck",
+        "--error-exitcode",
+        "99",
+        "/home/dev/venvs/llm-engine/bin/python",
+        "profile_attention.py",
+        "--target",
+        "sanitize"
+      ],
+      "returncode": 99,
+      "log": "sanitizer_synccheck.log"
+    },
+    {
+      "name": "nsight_single",
+      "command": [
+        "/home/dev/p3-profilers/opt/nvidia/nsight-compute/2024.3.2/ncu",
+        "--target-processes",
+        "all",
+        "--kernel-name",
+        "regex:attention_partial",
+        "--launch-count",
+        "1",
+        "--section",
+        "LaunchStats",
+        "--section",
+        "Occupancy",
+        "--section",
+        "SpeedOfLight",
+        "--section",
+        "MemoryWorkloadAnalysis",
+        "--csv",
+        "/home/dev/venvs/llm-engine/bin/python",
+        "profile_attention.py",
+        "--target",
+        "single"
+      ],
+      "returncode": 1,
+      "log": "nsight_single.log"
+    },
+    {
+      "name": "nsight_split128",
+      "command": [
+        "/home/dev/p3-profilers/opt/nvidia/nsight-compute/2024.3.2/ncu",
+        "--target-processes",
+        "all",
+        "--kernel-name",
+        "regex:attention_partial",
+        "--launch-count",
+        "1",
+        "--section",
+        "LaunchStats",
+        "--section",
+        "Occupancy",
+        "--section",
+        "SpeedOfLight",
+        "--section",
+        "MemoryWorkloadAnalysis",
+        "--csv",
+        "/home/dev/venvs/llm-engine/bin/python",
+        "profile_attention.py",
+        "--target",
+        "split128"
+      ],
+      "returncode": 1,
+      "log": "nsight_split128.log"
+    }
+  ]
+}

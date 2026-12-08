@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:   0%|          | 1/290 [00:01<06:01,  1.25s/it]Loading weights:  92%|█████████▏| 267/290 [00:01<00:00, 265.90it/s]Loading weights: 100%|██████████| 290/290 [00:01<00:00, 203.28it/s]
+[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+forward 0 {'input_ids': ((1, 38), ''), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 38), ''), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 26288
+forward 1 {'input_ids': ((1, 1), [[26288]]), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 1), [[38]]), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 102064
+forward 2 {'input_ids': ((1, 1), [[102064]]), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 1), [[39]]), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 104949
+forward 3 {'input_ids': ((1, 1), [[104949]]), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 1), [[40]]), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 101158
+forward 4 {'input_ids': ((1, 1), [[101158]]), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 1), [[41]]), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 104455
+forward 5 {'input_ids': ((1, 1), [[104455]]), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 1), [[42]]), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 99361
+forward 6 {'input_ids': ((1, 1), [[99361]]), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 1), [[43]]), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 3837
+forward 7 {'input_ids': ((1, 1), [[3837]]), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 1), [[44]]), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 100006
+forward 8 {'input_ids': ((1, 1), [[100006]]), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 1), [[45]]), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 43959
+forward 9 {'input_ids': ((1, 1), [[43959]]), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 1), [[46]]), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 5373
+forward 10 {'input_ids': ((1, 1), [[5373]]), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 1), [[47]]), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 101128
+forward 11 {'input_ids': ((1, 1), [[101128]]), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 1), [[48]]), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 5373
+forward 12 {'input_ids': ((1, 1), [[62926]]), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 1), [[49]]), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 102124
+forward 13 {'input_ids': ((1, 1), [[102124]]), 'cache': ('DynamicCache', 'DynamicCache(layers=[DynamicLayer, DynamicLayer, DynamicLayer, DynamicLayer, Dyn'), 'position_ids': ((1, 1), [[50]]), 'logits_to_keep': ('int', '1'), 'use_cache': ('bool', 'True'), 'return_dict': ('bool', 'True')} argmax 103971
+effective config GenerationConfig {
+  "do_sample": false,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "max_new_tokens": 64,
+  "num_beams": 1,
+  "pad_token_id": 151643,
+  "use_cache": true
+}
+
+mask False keep False equal False tokens [[26288, 102064, 104949, 101158, 104455, 99361, 3837, 100006, 43959, 5373, 101128, 5373, 102124, 33108, 43959, 103971, 102064, 9370, 104564, 74220, 57191, 104949, 1773, 151645]]
+mask True keep False equal False tokens [[26288, 102064, 104949, 101158, 104455, 99361, 3837, 100006, 43959, 5373, 101128, 5373, 102124, 33108, 43959, 103971, 102064, 9370, 104564, 74220, 57191, 104949, 1773, 151645]]
+mask False keep True equal False tokens [[26288, 102064, 104949, 101158, 104455, 99361, 3837, 100006, 43959, 5373, 101128, 5373, 102124, 33108, 43959, 103971, 102064, 9370, 104564, 74220, 57191, 104949, 1773, 151645]]
+mask True keep True equal False tokens [[26288, 102064, 104949, 101158, 104455, 99361, 3837, 100006, 43959, 5373, 101128, 5373, 102124, 33108, 43959, 103971, 102064, 9370, 104564, 74220, 57191, 104949, 1773, 151645]]

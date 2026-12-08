@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "wsl_initial": "Stopped",
+  "wsl_final": "Stopped",
+  "gpu_workers_remaining": 0,
+  "application_listener_ports_created": 0,
+  "download_staging_removed": true,
+  "unrelated_processes_stopped": false
+}

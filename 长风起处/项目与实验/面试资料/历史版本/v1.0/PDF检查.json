@@ -1,0 +1,25 @@
+{
+  "pages": 43,
+  "questions": 72,
+  "body_pages": 36,
+  "two_questions_per_body_page": true,
+  "outline_entries": 83,
+  "links": 95,
+  "text_bounds_checked": true,
+  "replacement_characters": 0,
+  "outline_targets_checked": true,
+  "visual_review": "passed: cover, contents, project and foundation samples, references; final subset-font page rechecked",
+  "raw_project_metrics_checked": true,
+  "project1_burst_tokens_per_s": {
+    "serial": 36.6,
+    "static": 59.45,
+    "continuous": 76.02
+  },
+  "project2_checked_ratios": {
+    "graph_cost_None_speedup_vs_eager": 1.831,
+    "graph_cost_None_speedup_vs_graph": 1.186,
+    "graph_cost_fresh_speedup_vs_eager": 1.934,
+    "graph_cost_fresh_speedup_vs_graph": 1.256
+  },
+  "pdf_sha256": "0c1431974f6c8cd41fba58e76e9e75903fa1ae1b87cc4617289d7f2f02f4eebb"
+}

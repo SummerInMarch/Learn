@@ -1,0 +1,254 @@
+{
+  "linear": {
+    "datasets": {
+      "1": {
+        "c_metrics": [
+          {
+            "C": 0.01,
+            "train_error": 0.0,
+            "test_error": 0.0,
+            "margin_width": 11.55674074358353,
+            "support_vectors": 4
+          },
+          {
+            "C": 0.1,
+            "train_error": 0.0,
+            "test_error": 0.0,
+            "margin_width": 11.243186717616487,
+            "support_vectors": 3
+          },
+          {
+            "C": 1.0,
+            "train_error": 0.0,
+            "test_error": 0.0,
+            "margin_width": 11.243186717616487,
+            "support_vectors": 3
+          },
+          {
+            "C": 10.0,
+            "train_error": 0.0,
+            "test_error": 0.0,
+            "margin_width": 11.243186717616487,
+            "support_vectors": 3
+          },
+          {
+            "C": 100.0,
+            "train_error": 0.0,
+            "test_error": 0.0,
+            "margin_width": 11.243186717616487,
+            "support_vectors": 3
+          }
+        ],
+        "best_test_C": 0.01
+      },
+      "2": {
+        "c_metrics": [
+          {
+            "C": 0.01,
+            "train_error": 0.0,
+            "test_error": 0.0,
+            "margin_width": 4.211689420473535,
+            "support_vectors": 35
+          },
+          {
+            "C": 0.1,
+            "train_error": 0.0,
+            "test_error": 0.0,
+            "margin_width": 2.411928022789026,
+            "support_vectors": 10
+          },
+          {
+            "C": 1.0,
+            "train_error": 0.0,
+            "test_error": 0.0,
+            "margin_width": 1.3257389832735391,
+            "support_vectors": 5
+          },
+          {
+            "C": 10.0,
+            "train_error": 0.0,
+            "test_error": 0.0,
+            "margin_width": 1.181296354118978,
+            "support_vectors": 3
+          },
+          {
+            "C": 100.0,
+            "train_error": 0.0,
+            "test_error": 0.0,
+            "margin_width": 1.181296354118978,
+            "support_vectors": 3
+          }
+        ],
+        "best_test_C": 0.01
+      }
+    }
+  },
+  "digits": {
+    "samples": {
+      "train": 12665,
+      "test": 2115
+    },
+    "label_meaning": {
+      "1": "数字 1",
+      "-1": "数字 0"
+    },
+    "hard_margin_C": 1000000.0,
+    "hard_margin_train_error": 0.0,
+    "hard_margin_test_error": 0.0009456264775413711,
+    "hard_margin_test_misclassified": 2,
+    "hard_margin_support_vectors": 84,
+    "c_metrics": [
+      {
+        "C": 0.01,
+        "train_error": 0.0007106198183971576,
+        "test_error": 0.00047281323877068556,
+        "support_vectors": 151
+      },
+      {
+        "C": 0.1,
+        "train_error": 0.00015791551519936834,
+        "test_error": 0.0009456264775413711,
+        "support_vectors": 89
+      },
+      {
+        "C": 1.0,
+        "train_error": 0.0,
+        "test_error": 0.0009456264775413711,
+        "support_vectors": 84
+      },
+      {
+        "C": 10.0,
+        "train_error": 0.0,
+        "test_error": 0.0009456264775413711,
+        "support_vectors": 84
+      },
+      {
+        "C": 100.0,
+        "train_error": 0.0,
+        "test_error": 0.0009456264775413711,
+        "support_vectors": 84
+      },
+      {
+        "C": 1000.0,
+        "train_error": 0.0,
+        "test_error": 0.0009456264775413711,
+        "support_vectors": 84
+      }
+    ],
+    "low_c_misclassified": {
+      "C": 0.01,
+      "count": 9,
+      "indices": [
+        314,
+        2823,
+        4495,
+        4611,
+        6030,
+        6626,
+        8184,
+        8546,
+        9326
+      ]
+    },
+    "best_train_C": 1.0,
+    "best_test_C": 0.01
+  },
+  "rbf": {
+    "linear_separable": false,
+    "linear_train_error": 0.07582938388625593,
+    "gamma_metrics": [
+      {
+        "gamma": 1.0,
+        "train_error": 0.08056872037914692,
+        "support_vectors": 94
+      },
+      {
+        "gamma": 10.0,
+        "train_error": 0.06635071090047394,
+        "support_vectors": 73
+      },
+      {
+        "gamma": 100.0,
+        "train_error": 0.05687203791469194,
+        "support_vectors": 126
+      },
+      {
+        "gamma": 1000.0,
+        "train_error": 0.0,
+        "support_vectors": 208
+      }
+    ]
+  },
+  "smo": {
+    "two_dimensional": {
+      "dataset_1": {
+        "C": 1.0,
+        "kernel": "linear",
+        "gamma": null,
+        "smo_train_error": 0.0,
+        "sklearn_train_error": 0.0,
+        "smo_support_vectors": 3,
+        "sklearn_support_vectors": 3,
+        "smo_updates": 79,
+        "smo_seconds": 0.013244099998701131,
+        "smo_optimality_gap": 4.9250168163261776e-05,
+        "smo_bias": -0.29794370646825874,
+        "sklearn_bias": -0.29818966331724767,
+        "smo_test_error": 0.0,
+        "sklearn_test_error": 0.0,
+        "prediction_agreement": 1.0
+      },
+      "dataset_2": {
+        "C": 1.0,
+        "kernel": "linear",
+        "gamma": null,
+        "smo_train_error": 0.0,
+        "sklearn_train_error": 0.0,
+        "smo_support_vectors": 5,
+        "sklearn_support_vectors": 5,
+        "smo_updates": 6306,
+        "smo_seconds": 0.4339201000002504,
+        "smo_optimality_gap": 0.0009978135888053519,
+        "smo_bias": -2.7675775900891253,
+        "sklearn_bias": -2.761906345010189,
+        "smo_test_error": 0.0,
+        "sklearn_test_error": 0.0,
+        "prediction_agreement": 1.0
+      },
+      "dataset_3_rbf": {
+        "C": 1.0,
+        "kernel": "rbf",
+        "gamma": 100.0,
+        "smo_train_error": 0.05687203791469194,
+        "sklearn_train_error": 0.05687203791469194,
+        "smo_support_vectors": 128,
+        "sklearn_support_vectors": 126,
+        "smo_updates": 624,
+        "smo_seconds": 0.02975019999939832,
+        "smo_optimality_gap": 0.0009907906477788497,
+        "smo_bias": 0.003323487314051762,
+        "sklearn_bias": 0.0031691799901957087,
+        "prediction_agreement": 1.0
+      }
+    },
+    "digits": {
+      "samples_used": 12665,
+      "full_dataset": true,
+      "C": 1.0,
+      "smo_train_error": 0.0,
+      "smo_test_error": 0.0009456264775413711,
+      "sklearn_train_error": 0.0,
+      "sklearn_test_error": 0.0009456264775413711,
+      "smo_test_misclassified": 2,
+      "sklearn_test_misclassified": 2,
+      "smo_support_vectors": 84,
+      "sklearn_support_vectors": 84,
+      "smo_updates": 1193,
+      "smo_seconds": 1.8177786000014748,
+      "smo_optimality_gap": 0.0009355625161271419,
+      "smo_bias": 1.3162903316971029,
+      "sklearn_bias": 1.3161976686034973,
+      "prediction_agreement_test": 1.0
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-03T16:46:24.352234+00:00",
+  "owned_processes_remaining": [],
+  "other_user_work_detected": [],
+  "compute_processes": "pid, process_name, used_gpu_memory [MiB]\n",
+  "listening_tcp_sockets": "State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess\nLISTEN 0      1000   10.255.255.254:53        0.0.0.0:*          \nLISTEN 0      4096       127.0.0.54:53        0.0.0.0:*          \nLISTEN 0      4096    127.0.0.53%lo:53        0.0.0.0:*          \n",
+  "application_ports_started": [],
+  "download_temp_paths_remaining": [],
+  "kernel_demo_exit": 0,
+  "graph_demo_exit": 0,
+  "cleanup_complete": true,
+  "wsl_policy": "Shared existing environment retained; no distribution or unrelated process forcibly stopped.",
+  "retained": [
+    "existing models and environment",
+    "compiler/profiler assets",
+    "Triton/CUDA JIT caches",
+    "licensed reference sources"
+  ],
+  "rejected_lookup": "Experimental modules archived and removed from active project-two directory after failed GPU ID checks."
+}

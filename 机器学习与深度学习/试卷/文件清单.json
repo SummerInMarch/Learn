@@ -1,0 +1,82 @@
+[
+  {
+    "file": "山东大学《机器学习》2023-2024第一学期期末试卷.pdf",
+    "group": "主卷",
+    "url": "用户已有文件（本次未重新下载）",
+    "notes": "保留原文件；卷内标注2023—2024，来源和官方真实性未独立核实。",
+    "sha256": "02376f3a659a9f9a185e5c6bd94c8e999ee4e5aad82b4482732d04ad04ebc9e1",
+    "size": 131958,
+    "pages": 7
+  },
+  {
+    "file": "04_河南大学_2023-2024第二学期_机器学习与智能数据处理_A卷实拍含答案.pdf",
+    "group": "主卷",
+    "url": "https://raw.githubusercontent.com/jry21223/HENU-Final-Review/c59333e1bf795ad27ac1340c7cb3257f1aec6a7c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%99%BA%E8%83%BD%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86/%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%99%BA%E8%83%BD%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86_%E7%9C%9F%E9%A2%98_2023-2024%E5%AD%A6%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9FA%E5%8D%B7_%E5%8E%9F%E5%8D%B7%E5%AE%9E%E6%8B%8D.docx",
+    "notes": "原卷实拍，含选择、判断、PCA、决策树与答案照片；同一套原卷导出PDF，DOCX保留在配套附件。",
+    "sha256": "45f4dbe3802d0e0406c0205c263dd20a7759d386eab238d4dea9b5d9df6308b5",
+    "size": 8617663,
+    "pages": 6
+  },
+  {
+    "file": "配套附件/河南大学_2023-2024第二学期_机器学习_A卷_原始实拍.docx",
+    "group": "配套附件",
+    "url": "https://raw.githubusercontent.com/jry21223/HENU-Final-Review/c59333e1bf795ad27ac1340c7cb3257f1aec6a7c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%99%BA%E8%83%BD%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86/%E5%BE%80%E5%B9%B4%E7%9C%9F%E9%A2%98/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E6%99%BA%E8%83%BD%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86_%E7%9C%9F%E9%A2%98_2023-2024%E5%AD%A6%E5%B9%B4%E7%AC%AC%E4%BA%8C%E5%AD%A6%E6%9C%9FA%E5%8D%B7_%E5%8E%9F%E5%8D%B7%E5%AE%9E%E6%8B%8D.docx",
+    "notes": "与主卷PDF为同一套，不重复计数。",
+    "sha256": "e5a86dbbb4e140e80f48a717bc048c640e619c005ba7f3c2e5f8d36c7774990c",
+    "size": 8623959
+  },
+  {
+    "file": "05_加州大学伯克利分校_2024春_机器学习_CS189_期中_英文.pdf",
+    "group": "主卷",
+    "url": "https://eecs189.org/fa26/resources/assets/exams/midterm/exams/sp24-midterm.pdf",
+    "notes": "官方机器学习课程试卷，非深度学习课程；以线性模型、分类、损失、泛化与统计基础为主，数学要求偏高，按章节选做。",
+    "sha256": "f9f64fc1a7d03549f114283e95aba7ffe42eb01c57e242dba7729c4359e3c9dc",
+    "size": 372734,
+    "pages": 7
+  },
+  {
+    "file": "06_加州大学伯克利分校_2025秋_机器学习_CS189_期中_英文.pdf",
+    "group": "主卷",
+    "url": "https://eecs189.org/fa26/resources/assets/exams/midterm/exams/fa25-midterm.pdf",
+    "notes": "官方机器学习课程试卷，非深度学习课程；以线性模型、分类、损失、泛化与统计基础为主，数学要求偏高，按章节选做。",
+    "sha256": "97569a31f11ee17dbba77d4400e690ff78cf6c3664601e57e7eefaa7c4ad1fa6",
+    "size": 798933,
+    "pages": 18
+  },
+  {
+    "file": "07_加州大学伯克利分校_2026春_机器学习_CS189_期中_英文.pdf",
+    "group": "主卷",
+    "url": "https://eecs189.org/fa26/resources/assets/exams/midterm/exams/sp26-midterm.pdf",
+    "notes": "官方机器学习课程试卷，非深度学习课程；以线性模型、分类、损失、泛化与统计基础为主，数学要求偏高，按章节选做。",
+    "sha256": "4a1c7ec4ed70a186c4b3659a160cd0daf2666ffa2893a3097677785bb5a45f67",
+    "size": 257476,
+    "pages": 18
+  },
+  {
+    "file": "08_加州大学伯克利分校_2024春_机器学习_CS189_期末_英文.pdf",
+    "group": "主卷",
+    "url": "https://eecs189.org/fa26/resources/assets/exams/final/exams/sp24-final.pdf",
+    "notes": "官方机器学习课程期末；含PCA、聚类和模型评估，也含课程内的基础神经网络题，神经网络部分可暂跳过；不是深度学习专门试卷。",
+    "sha256": "2106c29eee1de0796c3edf65d0b1eae9290665ba8d269beedce66d67571ebe25",
+    "size": 117155,
+    "pages": 12
+  },
+  {
+    "file": "补充回忆/02_山东大学_2020-01_机器学习_试题整理.pdf",
+    "group": "补充回忆",
+    "url": "https://raw.githubusercontent.com/fgmn/my-sdu/cc0c3b98dac203929fdad4211659671f38ef65ef/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/%E7%9C%9F%E9%A2%98/2020%E5%B9%B41%E6%9C%88%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%9C%9F%E6%9C%AB%E8%80%83%E8%AF%95%E9%A2%98%E7%9B%AE%E6%95%B4%E7%90%86.pdf",
+    "notes": "原文件本身是回忆版，题干和数据不全；供山大考试侧重点参考，不计整套。",
+    "sha256": "ef4d1dbece4cf21ebefff289f54887617d48a72e1ba131e5daf0f7e9465e8670",
+    "size": 372191,
+    "pages": 3
+  },
+  {
+    "file": "补充回忆/山东大学_2021课程_机器学习_回忆版_网页存档.pdf",
+    "group": "补充回忆",
+    "url": "https://modelers.csdn.net/699d5ab77bbde9200b98b4cc.html",
+    "notes": "公开考后回忆；缺失具体数据或图示，不计整套；2021机器学习文章发布于2022-01-07，不能把发布日期当考试年份。",
+    "sha256": "ac134be80f6958fec541ce765f35bdf350a6e3e5eb7deae849001912768e6339",
+    "size": 30002,
+    "pages": 1
+  }
+]

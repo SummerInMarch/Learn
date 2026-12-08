@@ -1,0 +1,9 @@
+test_eos_including_multiple_stop_ids (test_generate.GenerationTests.test_eos_including_multiple_stop_ids) ... ok
+test_matches_framework_and_full_prefix_recompute (test_generate.GenerationTests.test_matches_framework_and_full_prefix_recompute) ... ok
+test_prefill_then_single_token_and_fresh_request_cache (test_generate.GenerationTests.test_prefill_then_single_token_and_fresh_request_cache) ... ok
+test_rejects_unsupported_inputs (test_generate.GenerationTests.test_rejects_unsupported_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.155s
+
+OK
